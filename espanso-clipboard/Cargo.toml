@@ -15,18 +15,13 @@ wayland = ["wait-timeout"]
 avoid-gdi = []
 
 [dependencies]
+wait-timeout = { version = "0.2.0", optional = true }
 log.workspace = true
 anyhow.workspace = true
 thiserror.workspace = true
 
 [lints]
 workspace = true
-
-[target.'cfg(windows)'.dependencies]
-widestring.workspace = true
-
-[target.'cfg(target_os = "linux")'.dependencies]
-wait-timeout = { version = "0.2.0", optional = true }
 
 [build-dependencies]
 cc.workspace = true

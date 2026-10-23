@@ -22,19 +22,11 @@ use std::path::Path;
 use anyhow::Result;
 use log::info;
 
-#[cfg(target_os = "windows")]
-mod win32;
-
-#[cfg(target_os = "linux")]
 #[cfg(not(feature = "wayland"))]
 mod x11;
 
-#[cfg(target_os = "linux")]
 #[cfg(feature = "wayland")]
 mod wayland;
-
-#[cfg(target_os = "macos")]
-mod cocoa;
 
 pub trait Clipboard {
     fn get_text(&self, options: &ClipboardOperationOptions) -> Option<String>;
@@ -70,26 +62,12 @@ impl Default for ClipboardOptions {
     }
 }
 
-#[cfg(target_os = "windows")]
-pub fn get_clipboard(_: ClipboardOptions) -> Result<Box<dyn Clipboard>> {
-    info!("using Win32Clipboard");
-    Ok(Box::new(win32::Win32Clipboard::new()))
-}
-
-#[cfg(target_os = "macos")]
-pub fn get_clipboard(_: ClipboardOptions) -> Result<Box<dyn Clipboard>> {
-    info!("using CocoaClipboard");
-    Ok(Box::new(cocoa::CocoaClipboard::new()?))
-}
-
-#[cfg(target_os = "linux")]
 #[cfg(not(feature = "wayland"))]
 pub fn get_clipboard(_: ClipboardOptions) -> Result<Box<dyn Clipboard>> {
     info!("using X11Clipboard");
     Ok(Box::new(x11::X11Clipboard::new()?))
 }
 
-#[cfg(target_os = "linux")]
 #[cfg(feature = "wayland")]
 pub fn get_clipboard(options: ClipboardOptions) -> Result<Box<dyn Clipboard>> {
     // TODO: On some Wayland compositors (currently sway), the "wlr-data-control" protocol

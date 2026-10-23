@@ -14,5 +14,3 @@ serde_json.workspace = true
 [lints]
 workspace = true
 
-[target.'cfg(windows)'.dependencies]
-named_pipe = "0.4.1"

@@ -22,10 +22,6 @@ use serde::{de::DeserializeOwned, Serialize};
 use std::path::Path;
 use thiserror::Error;
 
-#[cfg(target_os = "windows")]
-pub mod windows;
-
-#[cfg(not(target_os = "windows"))]
 pub mod unix;
 
 mod util;
@@ -48,7 +44,6 @@ pub trait IPCClient<Event> {
     fn send_async(&mut self, event: Event) -> Result<()>;
 }
 
-#[cfg(not(target_os = "windows"))]
 pub fn server<Event: Send + Sync + DeserializeOwned + Serialize>(
     id: &str,
     parent_dir: &Path,
@@ -57,7 +52,6 @@ pub fn server<Event: Send + Sync + DeserializeOwned + Serialize>(
     Ok(server)
 }
 
-#[cfg(not(target_os = "windows"))]
 pub fn client<Event: Serialize + DeserializeOwned>(
     id: &str,
     parent_dir: &Path,
@@ -66,23 +60,6 @@ pub fn client<Event: Serialize + DeserializeOwned>(
     Ok(client)
 }
 
-#[cfg(target_os = "windows")]
-pub fn server<Event: Send + Sync + DeserializeOwned + Serialize>(
-    id: &str,
-    _: &Path,
-) -> Result<impl IPCServer<Event>> {
-    let server = windows::WinIPCServer::new(id)?;
-    Ok(server)
-}
-
-#[cfg(target_os = "windows")]
-pub fn client<Event: Serialize + DeserializeOwned>(
-    id: &str,
-    _: &Path,
-) -> Result<impl IPCClient<Event>> {
-    let client = windows::WinIPCClient::new(id)?;
-    Ok(client)
-}
 
 #[derive(Error, Debug)]
 pub enum IPCServerError {

@@ -128,12 +128,6 @@ pub struct YAMLConfig {
     pub emulate_alt_codes: Option<bool>,
 
     #[serde(default)]
-    pub win32_exclude_orphan_events: Option<bool>,
-
-    #[serde(default)]
-    pub win32_keyboard_layout_cache_interval: Option<i64>,
-
-    #[serde(default)]
     pub max_regex_buffer_size: Option<usize>,
 
     #[serde(default)]
@@ -244,8 +238,6 @@ impl TryFrom<YAMLConfig> for ParsedConfig {
 
             max_regex_buffer_size: yaml_config.max_regex_buffer_size,
 
-            win32_exclude_orphan_events: yaml_config.win32_exclude_orphan_events,
-            win32_keyboard_layout_cache_interval: yaml_config.win32_keyboard_layout_cache_interval,
             x11_use_xclip_backend: yaml_config.x11_use_xclip_backend,
             x11_use_xdotool_backend: yaml_config.x11_use_xdotool_backend,
 
@@ -326,8 +318,6 @@ mod tests {
     post_search_delay: 400
     emulate_alt_codes: true
     max_regex_buffer_size: 30
-    win32_exclude_orphan_events: false
-    win32_keyboard_layout_cache_interval: 300
     x11_use_xclip_backend: true
     x11_use_xdotool_backend: true
 
@@ -388,8 +378,6 @@ mod tests {
                 max_form_width: Some(700),
                 max_form_height: Some(500),
                 post_search_delay: Some(400),
-                win32_exclude_orphan_events: Some(false),
-                win32_keyboard_layout_cache_interval: Some(300),
                 x11_use_xclip_backend: Some(true),
                 x11_use_xdotool_backend: Some(true),
 

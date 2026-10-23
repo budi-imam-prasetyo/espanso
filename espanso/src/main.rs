@@ -17,12 +17,8 @@
  * along with espanso.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// This is needed to avoid showing a console window when starting espanso on Windows
-#![windows_subsystem = "windows"]
-
 use std::path::PathBuf;
 
-#[cfg(target_os = "linux")]
 #[allow(unused_imports)] // only used when wayland feature is enabled
 use std::process::Command;
 
@@ -522,14 +518,6 @@ SubCommand::with_name("install")
         .find(|cli| matches.subcommand_matches(&cli.subcommand).is_some());
 
     if handler.is_none() {
-        // When started from the macOS App Bundle, override the default
-        // handler with "launcher" if not present, otherwise the GUI could not be started.
-        if let Some(context) = std::env::var_os("MAC_LAUNCH_CONTEXT") {
-            if context == "bundle" {
-                handler = CLI_HANDLERS.iter().find(|cli| cli.subcommand == "launcher");
-            }
-        }
-
         // When started from a Linux app image, override the default handler with the launcher
         // to start espanso when launching it directly
         if std::env::var_os("APPIMAGE").is_some() {
@@ -572,14 +560,6 @@ SubCommand::with_name("install")
             if let Err(err) = crate::capabilities::clear_capabilities() {
                 error!("unable to clear linux capabilities: {err}");
             }
-        }
-
-        // If explicitly requested, we show the Dock icon on macOS
-        // We need to enable this selectively, otherwise we would end up with multiple
-        // dock icons due to the multi-process nature of espanso.
-        #[cfg(target_os = "macos")]
-        if handler.show_in_dock {
-            espanso_mac_utils::convert_to_foreground_app();
         }
 
         let mut cli_args: CliModuleArgs = CliModuleArgs::default();
@@ -630,7 +610,6 @@ SubCommand::with_name("install")
         }
 
         // try to invoke `kdotool` to see if you have it or not.
-        #[cfg(target_os = "linux")]
         #[cfg(feature = "wayland")]
         if Command::new("kdotool")
             .arg("getactivewindow")

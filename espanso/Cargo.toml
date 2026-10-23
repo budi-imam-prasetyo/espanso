@@ -73,16 +73,11 @@ sysinfo = "0.28.4"
 rusqlite = { version = "0.29.0", features = ["bundled"] }
 
 [target.'cfg(windows)'.dependencies]
-widestring.workspace = true
-windows.workspace = true
 named_pipe = "0.4.1"
 winreg = "0.9.0"
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2.98"
-
-[target.'cfg(target_os="macos")'.dependencies]
-espanso-mac-utils = { path = "../espanso-mac-utils" }
 
 [target.'cfg(target_os="linux")'.dependencies]
 caps = "0.5.2"

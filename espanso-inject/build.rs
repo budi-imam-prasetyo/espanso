@@ -17,23 +17,6 @@
  * along with espanso.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#[cfg(target_os = "windows")]
-fn cc_config() {
-    println!("cargo:rerun-if-changed=src/win32/native.cpp");
-    println!("cargo:rerun-if-changed=src/win32/native.h");
-    cc::Build::new()
-        .cpp(true)
-        .include("src/win32/native.h")
-        .file("src/win32/native.cpp")
-        .compile("espansoinject");
-
-    println!("cargo:rustc-link-lib=static=espansoinject");
-    println!("cargo:rustc-link-lib=dylib=user32");
-    #[cfg(target_env = "gnu")]
-    println!("cargo:rustc-link-lib=dylib=stdc++");
-}
-
-#[cfg(target_os = "linux")]
 fn cc_config() {
     println!("cargo:rerun-if-changed=src/evdev/native.h");
     println!("cargo:rerun-if-changed=src/evdev/native.c");
@@ -61,21 +44,6 @@ fn cc_config() {
         println!("cargo:rustc-link-lib=dylib=X11");
         println!("cargo:rustc-link-lib=dylib=Xtst");
     }
-}
-
-#[cfg(target_os = "macos")]
-fn cc_config() {
-    println!("cargo:rerun-if-changed=src/mac/native.mm");
-    println!("cargo:rerun-if-changed=src/mac/native.h");
-    cc::Build::new()
-        .cpp(true)
-        .include("src/mac/native.h")
-        .file("src/mac/native.mm")
-        .compile("espansoinject");
-    println!("cargo:rustc-link-lib=dylib=c++");
-    println!("cargo:rustc-link-lib=static=espansoinject");
-    println!("cargo:rustc-link-lib=framework=Cocoa");
-    println!("cargo:rustc-link-lib=framework=CoreGraphics");
 }
 
 fn main() {

@@ -11,6 +11,9 @@ build = "build.rs"
 wayland = []
 
 [dependencies]
+libc = "0.2.85"
+scopeguard = "1.1.0"
+itertools = "0.10.0"
 espanso-info = { path = "../espanso-info" }
 log.workspace = true
 anyhow.workspace = true
@@ -22,14 +25,6 @@ enum-as-inner.workspace = true
 
 [lints]
 workspace = true
-
-[target.'cfg(windows)'.dependencies]
-widestring.workspace = true
-
-[target.'cfg(target_os="linux")'.dependencies]
-libc = "0.2.85"
-scopeguard = "1.1.0"
-itertools = "0.10.0"
 
 [build-dependencies]
 cc.workspace = true

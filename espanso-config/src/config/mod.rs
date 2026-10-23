@@ -194,18 +194,6 @@ pub trait Config: Send + Sync {
     // This might improve the situation for certain locales/layouts on X11.
     fn x11_use_xdotool_backend(&self) -> bool;
 
-    // If true, filter out keyboard events without an explicit HID device source on Windows.
-    // This is needed to filter out the software-generated events, including
-    // those from espanso, but might need to be disabled when using some software-level keyboards.
-    // Disabling this option might conflict with the undo feature.
-    fn win32_exclude_orphan_events(&self) -> bool;
-
-    // The maximum interval (in milliseconds) for which a keyboard layout
-    // can be cached. If switching often between different layouts, you
-    // could lower this amount to avoid the "lost detection" effect described
-    // in this issue: https://github.com/espanso/espanso/issues/745
-    fn win32_keyboard_layout_cache_interval(&self) -> i64;
-
     #[allow(clippy::elidable_lifetime_names)]
     fn is_match<'a>(&self, app: &AppProperties<'a>) -> bool;
 
@@ -246,8 +234,6 @@ pub trait Config: Send + Sync {
 
         x11_use_xclip_backend: {:?}
         x11_use_xdotool_backend: {:?}
-        win32_exclude_orphan_events: {:?}
-        win32_keyboard_layout_cache_interval: {:?}
 
         match_paths: {:#?}
       ",
@@ -285,8 +271,6 @@ pub trait Config: Send + Sync {
 
           self.x11_use_xclip_backend(),
           self.x11_use_xdotool_backend(),
-          self.win32_exclude_orphan_events(),
-          self.win32_keyboard_layout_cache_interval(),
 
           self.match_paths(),
         }

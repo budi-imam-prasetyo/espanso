@@ -20,19 +20,11 @@
 use anyhow::Result;
 use log::info;
 
-#[cfg(target_os = "windows")]
-mod win32;
-
-#[cfg(target_os = "linux")]
 #[cfg(not(feature = "wayland"))]
 mod x11;
 
-#[cfg(target_os = "linux")]
 #[cfg(feature = "wayland")]
 mod wayland;
-
-#[cfg(target_os = "macos")]
-mod cocoa;
 
 pub trait AppInfoProvider {
     fn get_info(&self) -> AppInfo;
@@ -45,26 +37,12 @@ pub struct AppInfo {
     pub class: Option<String>,
 }
 
-#[cfg(target_os = "windows")]
-pub fn get_provider() -> Result<Box<dyn AppInfoProvider>> {
-    info!("using Win32AppInfoProvider");
-    Ok(Box::new(win32::WinAppInfoProvider::new()))
-}
-
-#[cfg(target_os = "macos")]
-pub fn get_provider() -> Result<Box<dyn AppInfoProvider>> {
-    info!("using CocoaAppInfoProvider");
-    Ok(Box::new(cocoa::CocoaAppInfoProvider::new()))
-}
-
-#[cfg(target_os = "linux")]
 #[cfg(not(feature = "wayland"))]
 pub fn get_provider() -> Result<Box<dyn AppInfoProvider>> {
     info!("using X11AppInfoProvider");
     Ok(Box::new(x11::X11AppInfoProvider::new()))
 }
 
-#[cfg(target_os = "linux")]
 #[cfg(feature = "wayland")]
 #[allow(clippy::match_str_case_mismatch)]
 pub fn get_provider() -> Result<Box<dyn AppInfoProvider>> {
@@ -125,25 +103,4 @@ pub fn get_provider() -> Result<Box<dyn AppInfoProvider>> {
 
     info!("no appropriate WaylandAppInfoProvider found for current DE/WM");
     Ok(Box::new(wayland::WaylandEmptyAppInfoProvider::new()))
-}
-
-#[cfg(target_os = "windows")]
-use std::sync::atomic::{AtomicUsize, Ordering::SeqCst};
-#[cfg(target_os = "windows")]
-static EXPANSION_NUM_EVENTS_REMAINING: AtomicUsize = AtomicUsize::new(0);
-#[cfg(target_os = "windows")]
-pub fn add_expansion_events(ev_count: usize) {
-    EXPANSION_NUM_EVENTS_REMAINING.fetch_add(ev_count, SeqCst);
-}
-#[cfg(target_os = "windows")]
-pub fn decr_expansion_events() {
-    if EXPANSION_NUM_EVENTS_REMAINING.fetch_sub(1, SeqCst) == 0 {
-        // Defensively do saturating subtract. Events may have been added, so can't unconditionally
-        // store 0.
-        let _ = EXPANSION_NUM_EVENTS_REMAINING.compare_exchange(usize::MAX, 0, SeqCst, SeqCst);
-    }
-}
-#[cfg(target_os = "windows")]
-pub fn expansion_is_in_progress() -> bool {
-    EXPANSION_NUM_EVENTS_REMAINING.load(SeqCst) > 0
 }

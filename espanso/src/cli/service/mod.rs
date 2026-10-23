@@ -30,29 +30,16 @@ use crate::{
     lock::acquire_worker_lock,
 };
 
-#[cfg(target_os = "macos")]
-mod macos;
-use crate::path::Paths;
-use clap::ArgMatches;
-#[cfg(target_os = "macos")]
-use macos::*;
-
-#[cfg(not(target_os = "windows"))]
 mod unix;
-#[cfg(not(target_os = "windows"))]
 use unix::*;
 
-#[cfg(target_os = "windows")]
-mod win;
-#[cfg(target_os = "windows")]
-use win::*;
-
-#[cfg(target_os = "linux")]
 mod linux;
-#[cfg(target_os = "linux")]
 use linux::*;
 
 mod stop;
+
+use crate::path::Paths;
+use clap::ArgMatches;
 
 pub fn new() -> CliModule {
     CliModule {
@@ -116,18 +103,11 @@ fn start_main(paths: &Paths, _paths_overrides: &PathsOverrides, args: &ArgMatche
     }
     drop(lock_file);
 
-    if args.is_present("unmanaged") && !cfg!(target_os = "windows") {
+    if args.is_present("unmanaged") {
         // Unmanaged service
-        #[cfg(unix)]
-        {
-            if let Err(err) = fork_daemon(_paths_overrides) {
-                error_eprintln!("unable to start service (unmanaged): {}", err);
-                return SERVICE_FAILURE;
-            }
-        }
-        #[cfg(windows)]
-        {
-            unreachable!();
+        if let Err(err) = fork_daemon(_paths_overrides) {
+            error_eprintln!("unable to start service (unmanaged): {}", err);
+            return SERVICE_FAILURE;
         }
     } else {
         // Managed service

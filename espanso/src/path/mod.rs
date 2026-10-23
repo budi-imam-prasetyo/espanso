@@ -17,31 +17,9 @@
  * along with espanso.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#[cfg(target_os = "macos")]
-mod macos;
-#[cfg(target_os = "macos")]
-pub use macos::add_espanso_to_path;
-#[cfg(target_os = "macos")]
-pub use macos::is_espanso_in_path;
-#[cfg(target_os = "macos")]
-pub use macos::remove_espanso_from_path;
-
-#[cfg(target_os = "windows")]
-mod win;
-#[cfg(target_os = "windows")]
-pub use win::add_espanso_to_path;
-#[cfg(target_os = "windows")]
-pub use win::is_espanso_in_path;
-#[cfg(target_os = "windows")]
-pub use win::remove_espanso_from_path;
-
-#[cfg(target_os = "linux")]
 mod linux;
-#[cfg(target_os = "linux")]
 pub use linux::add_espanso_to_path;
-#[cfg(target_os = "linux")]
 pub use linux::is_espanso_in_path;
-#[cfg(target_os = "linux")]
 pub use linux::remove_espanso_from_path;
 
 use log::{debug, info};
@@ -131,13 +109,6 @@ fn get_config_dir() -> Option<PathBuf> {
         // $HOME/.config/espanso
         debug!("detected config directory in $HOME/.config/espanso");
         Some(config_dir)
-    } else if let Some(legacy_mac_dir) = get_legacy_mac_dir() {
-        // Legacy macOS location in ~/Library/Preferences/espanso
-        debug!(
-            "detected legacy config directory location at {}",
-            legacy_mac_dir.display()
-        );
-        Some(legacy_mac_dir)
     } else if let Some(config_dir) = get_default_config_dir() {
         debug!(
             "detected default config directory at {}",
@@ -192,22 +163,6 @@ fn get_default_config_dir() -> Option<PathBuf> {
 fn get_default_config_path() -> PathBuf {
     let config_dir = dirs::config_dir().expect("unable to obtain dirs::config_dir()");
     config_dir.join("espanso")
-}
-
-// Due to the original behavior of the dirs crate, espanso placed the config
-// directory in the Preferences folder on macOS, but this is not an optimal
-// approach.
-// For more context, see: https://github.com/espanso/espanso/issues/611
-fn get_legacy_mac_dir() -> Option<PathBuf> {
-    if cfg!(target_os = "macos") {
-        if let Some(preferences_dir) = dirs::preference_dir() {
-            let espanso_dir = preferences_dir.join("espanso");
-            if espanso_dir.is_dir() {
-                return Some(espanso_dir);
-            }
-        }
-    }
-    None
 }
 
 fn get_runtime_dir() -> Option<PathBuf> {

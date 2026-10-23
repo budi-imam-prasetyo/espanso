@@ -18,10 +18,7 @@
  */
 
 use super::{CliModule, CliModuleArgs};
-use crate::{error_eprintln, exit_code::WORKAROUND_SUCCESS};
-
-#[cfg(target_os = "macos")]
-mod secure_input;
+use crate::{error_eprintln, exit_code::WORKAROUND_NOT_AVAILABLE};
 
 pub fn new() -> CliModule {
     CliModule {
@@ -35,20 +32,9 @@ fn workaround_main(args: CliModuleArgs) -> i32 {
     let cli_args = args.cli_args.expect("missing cli_args");
 
     if cli_args.subcommand_matches("secure-input").is_some() {
-        #[cfg(target_os = "macos")]
-        {
-            use crate::exit_code::WORKAROUND_FAILURE;
-            if let Err(err) = secure_input::run_secure_input_workaround() {
-                error_eprintln!("secure-input workaround reported error: {}", err);
-                return WORKAROUND_FAILURE;
-            }
-        }
-        #[cfg(not(target_os = "macos"))]
-        {
-            error_eprintln!("secure-input workaround is only available on macOS");
-            return crate::exit_code::WORKAROUND_NOT_AVAILABLE;
-        }
+        error_eprintln!("secure-input workaround is not available on Linux");
+        return WORKAROUND_NOT_AVAILABLE;
     }
 
-    WORKAROUND_SUCCESS
+    crate::exit_code::WORKAROUND_SUCCESS
 }

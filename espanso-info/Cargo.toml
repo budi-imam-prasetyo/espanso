@@ -17,8 +17,6 @@ espanso-package = { path = "../espanso-package" }
 [lints]
 workspace = true
 
-[target.'cfg(windows)'.dependencies]
-widestring.workspace = true
-
 [build-dependencies]
 cc.workspace = true
+

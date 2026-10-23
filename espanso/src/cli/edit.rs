@@ -22,17 +22,8 @@ use std::process::Command;
 
 use super::{CliModule, CliModuleArgs};
 
-#[cfg(target_os = "linux")]
 fn default_editor() -> String {
     "/bin/nano".to_owned()
-}
-#[cfg(target_os = "macos")]
-fn default_editor() -> String {
-    "/usr/bin/nano".to_owned()
-}
-#[cfg(target_os = "windows")]
-fn default_editor() -> String {
-    "C:\\Windows\\System32\\notepad.exe".to_owned()
 }
 
 pub fn new() -> CliModule {
@@ -171,16 +162,12 @@ pub fn open_editor(file_path: &Path) -> bool {
     };
 
     // Start the editor and wait for its termination
-    let status = if cfg!(target_os = "windows") {
-        Command::new(&editor).arg(file_path).spawn()
-    } else {
-        // On Unix, spawn the editor using the shell so that it can
-        // accept parameters. See issue #245
-        Command::new("/bin/bash")
-            .arg("-c")
-            .arg(format!("{} '{}'", editor, file_path.to_string_lossy()))
-            .spawn()
-    };
+    // On Unix, spawn the editor using the shell so that it can
+    // accept parameters. See issue #245
+    let status = Command::new("/bin/bash")
+        .arg("-c")
+        .arg(format!("{} '{}'", editor, file_path.to_string_lossy()))
+        .spawn();
 
     if let Ok(mut child) = status {
         // Wait for the user to edit the configuration

@@ -22,9 +22,6 @@ use log::info;
 
 pub mod keys;
 
-#[cfg(target_os = "windows")]
-mod win32;
-
 #[cfg(target_os = "linux")]
 #[cfg(not(feature = "wayland"))]
 mod x11;
@@ -34,9 +31,6 @@ mod evdev;
 
 #[cfg(target_os = "linux")]
 mod linux;
-
-#[cfg(target_os = "macos")]
-mod mac;
 
 pub trait Injector {
     fn send_string(&self, string: &str, options: InjectionOptions) -> Result<()>;
@@ -67,19 +61,10 @@ pub struct InjectionOptions {
 impl Default for InjectionOptions {
     fn default() -> Self {
         // #[allow(clippy::if_same_then_else)]
-        let default_delay = if cfg!(target_os = "windows") {
-            0
-        } else if cfg!(target_os = "macos") {
+        let default_delay = if cfg!(feature = "wayland") {
             1
-        } else if cfg!(target_os = "linux") {
-            #[allow(clippy::bool_to_int_with_if)]
-            if cfg!(feature = "wayland") {
-                1
-            } else {
-                0
-            }
         } else {
-            panic!("unsupported OS");
+            0
         };
 
         Self {
@@ -132,19 +117,6 @@ pub trait KeyboardStateProvider {
     fn is_key_pressed(&self, code: u32) -> bool;
 }
 
-#[cfg(target_os = "windows")]
-pub fn get_injector(_options: InjectorCreationOptions) -> Result<Box<dyn Injector>> {
-    info!("using Win32Injector");
-    Ok(Box::new(win32::Win32Injector::new()))
-}
-
-#[cfg(target_os = "macos")]
-pub fn get_injector(_options: InjectorCreationOptions) -> Result<Box<dyn Injector>> {
-    info!("using MacInjector");
-    Ok(Box::new(mac::MacInjector::new()))
-}
-
-#[cfg(target_os = "linux")]
 #[cfg(not(feature = "wayland"))]
 pub fn get_injector(options: InjectorCreationOptions) -> Result<Box<dyn Injector>> {
     if options.use_evdev {
@@ -156,7 +128,6 @@ pub fn get_injector(options: InjectorCreationOptions) -> Result<Box<dyn Injector
     }
 }
 
-#[cfg(target_os = "linux")]
 #[cfg(feature = "wayland")]
 pub fn get_injector(options: InjectorCreationOptions) -> Result<Box<dyn Injector>> {
     info!("using EVDEVInjector");

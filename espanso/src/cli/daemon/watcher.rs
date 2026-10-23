@@ -132,22 +132,5 @@ fn is_file_hidden(path: &Path) -> bool {
         .to_string_lossy()
         .starts_with('.');
 
-    starts_with_dot || has_hidden_attribute(path)
-}
-
-#[cfg(windows)]
-fn has_hidden_attribute(path: &Path) -> bool {
-    use std::os::windows::prelude::*;
-    let metadata = std::fs::metadata(path);
-    if metadata.is_err() {
-        return false;
-    }
-    let attributes = metadata.unwrap().file_attributes();
-
-    (attributes & 0x2) > 0
-}
-
-#[cfg(not(windows))]
-fn has_hidden_attribute(_: &Path) -> bool {
-    false
+    starts_with_dot
 }

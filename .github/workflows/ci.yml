@@ -5,8 +5,6 @@ on:
     paths-ignore:
       - ".claude/**"
       - ".devcontainer/**"
-      - ".github/workflows/nix-build.yml"
-      - ".github/workflows/update-flake.yml"
       - ".vscode/**"
       - "docs/**"
       - "images/**"
@@ -68,14 +66,6 @@ jobs:
             --features vendored-tls
       - name: Clippy
         run: cargo clippy --all-targets --features=modulo,vendored-tls -- --deny warnings
-      - uses: cachix/install-nix-action@v31
-      - name: nix fmt
-        run: nix fmt -- --check **/*.nix
-      # This step fails to find `xcb/xcb.h`
-      #
-      #  xcb/xcb.h: No such file or directory
-      # - name: nix build
-      #   run: nix build
 
   linux-wayland:
     runs-on: ubuntu-latest
@@ -116,52 +106,3 @@ jobs:
             --features vendored-tls,wayland
       - name: Clippy
         run: cargo clippy --features=modulo,vendored-tls,wayland -- --deny warnings
-      # leaving this nix because is quite fast. macOS in the other hand takes
-      # an hour to complete
-      - uses: cachix/install-nix-action@v31
-      - name: nix build
-        run: nix build .#espanso-wayland
-
-  macos:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/cache@main
-        with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-            target
-          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
-      - uses: actions/checkout@main
-      - name: Format
-        run: cargo fmt --all -- --check
-      - name: Build
-        run: |
-          cargo build --target aarch64-apple-darwin
-          rustup target add x86_64-apple-darwin
-          cargo build --target x86_64-apple-darwin
-      - name: Test
-        run: cargo test --workspace
-      - name: Clippy
-        run: |
-          cargo clippy --target=aarch64-apple-darwin -- --deny warnings
-          cargo clippy --target=x86_64-apple-darwin -- --deny warnings
-
-  windows:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/cache@main
-        with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-            target
-          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
-      - uses: actions/checkout@main
-      - name: Format
-        run: cargo fmt --all -- --check
-      - name: Build
-        run: |
-          cargo build
-      - name: Clippy
-        run: cargo clippy -- --deny warnings

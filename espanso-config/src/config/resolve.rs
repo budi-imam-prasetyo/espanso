@@ -313,7 +313,7 @@ impl Config for ResolvedConfig {
     fn emulate_alt_codes(&self) -> bool {
         self.parsed
             .emulate_alt_codes
-            .unwrap_or(cfg!(target_os = "windows"))
+            .unwrap_or(false)
     }
 
     fn post_form_delay(&self) -> usize {
@@ -342,18 +342,8 @@ impl Config for ResolvedConfig {
             .unwrap_or(DEFAULT_POST_SEARCH_DELAY)
     }
 
-    fn win32_exclude_orphan_events(&self) -> bool {
-        self.parsed.win32_exclude_orphan_events.unwrap_or(true)
-    }
-
     fn evdev_modifier_delay(&self) -> Option<usize> {
         self.parsed.evdev_modifier_delay
-    }
-
-    fn win32_keyboard_layout_cache_interval(&self) -> i64 {
-        self.parsed
-            .win32_keyboard_layout_cache_interval
-            .unwrap_or(2000)
     }
 
     fn x11_use_xclip_backend(&self) -> bool {
@@ -451,8 +441,6 @@ impl ResolvedConfig {
             max_form_height,
             max_regex_buffer_size,
             post_search_delay,
-            win32_exclude_orphan_events,
-            win32_keyboard_layout_cache_interval,
             x11_use_xclip_backend,
             x11_use_xdotool_backend,
             includes,
@@ -953,15 +941,7 @@ mod tests {
 
     #[test]
     fn is_match_filter_os() {
-        let (current, another) = if cfg!(target_os = "windows") {
-            ("windows", "macos")
-        } else if cfg!(target_os = "macos") {
-            ("macos", "windows")
-        } else if cfg!(target_os = "linux") {
-            ("linux", "macos")
-        } else {
-            ("invalid", "invalid")
-        };
+        let (current, another) = ("linux", "macos");
 
         assert!(test_filter_is_match(
             &format!("filter_os: {current}"),
