@@ -1,177 +1,214 @@
- M .devcontainer/devcontainer.json
- D .devcontainer/features/x11-dependencies/devcontainer-feature.json
- D .devcontainer/features/x11-dependencies/install.sh
- M .github/scripts/Dockerfile
- M .github/scripts/fedora/build_rpm.sh
- M .github/scripts/ubuntu/build_appimage.sh
- M .github/scripts/ubuntu/build_deb.sh
- M .github/workflows/ci-arm.yml
- M .github/workflows/ci.yml
- M .github/workflows/create-release-draft.yml
- M .github/workflows/dev-release.yml
- M .gitignore
- M .vscode/launch.json
- M .vscode/tasks.json
- M CHANGELOG.md
- M Cargo.lock
- M Cargo.toml
- M Compilation.md
- M README.md
- M SECURITY.md
- M docs/README.md
- M docs/src/ch03-03-linux.md
- M docs/wayland/README.md
- M docs/wayland/RESULTS.md
- D docs/wayland/examples/matches.yml
- D docs/wayland/examples/workflow.yml
- D espanso-automation/Cargo.toml
- D espanso-automation/examples/dispatch_latency.rs
- D espanso-automation/src/lib.rs
- D espanso-automation/src/model.rs
- D espanso-automation/src/portal.rs
- D espanso-automation/src/runtime.rs
- D espanso-automation/src/x11.rs
- M espanso-clipboard/Cargo.toml
- D espanso-clipboard/build.rs
- M espanso-clipboard/src/lib.rs
- D espanso-clipboard/src/x11/mod.rs
- D espanso-clipboard/src/x11/native/clip/LICENSE.txt
- D espanso-clipboard/src/x11/native/clip/clip.cpp
- D espanso-clipboard/src/x11/native/clip/clip.h
- D espanso-clipboard/src/x11/native/clip/clip_common.h
- D espanso-clipboard/src/x11/native/clip/clip_lock_impl.h
- D espanso-clipboard/src/x11/native/clip/clip_x11.cpp
- D espanso-clipboard/src/x11/native/clip/clip_x11_png.h
- D espanso-clipboard/src/x11/native/clip/image.cpp
- D espanso-clipboard/src/x11/native/ffi.rs
- D espanso-clipboard/src/x11/native/mod.rs
- D espanso-clipboard/src/x11/native/native.cpp
- D espanso-clipboard/src/x11/native/native.h
- D espanso-clipboard/src/x11/xclip/mod.rs
- M espanso-config/Cargo.toml
- M espanso-config/src/config/mod.rs
- M espanso-config/src/config/parse/mod.rs
- M espanso-config/src/config/parse/yaml.rs
- M espanso-config/src/config/path.rs
- M espanso-config/src/config/resolve.rs
- M espanso-config/src/lib.rs
- M espanso-config/src/matches/group/loader/yaml/mod.rs
- M espanso-config/src/matches/group/loader/yaml/parse.rs
- M espanso-config/src/matches/group/path.rs
- M espanso-config/src/matches/mod.rs
- M espanso-config/src/util.rs
- M espanso-detect/Cargo.toml
- M espanso-detect/build.rs
- M espanso-detect/src/evdev/sync/mod.rs
- M espanso-detect/src/layout/mod.rs
- D espanso-detect/src/layout/x11.rs
- M espanso-detect/src/lib.rs
- D espanso-detect/src/x11/mod.rs
- D espanso-detect/src/x11/native.cpp
- D espanso-detect/src/x11/native.h
- M espanso-engine/src/process/middleware/image_resolve.rs
- M espanso-engine/src/process/middleware/matcher.rs
- M espanso-info/Cargo.toml
- D espanso-info/build.rs
- M espanso-info/src/lib.rs
- D espanso-info/src/x11/ffi.rs
- D espanso-info/src/x11/mod.rs
- D espanso-info/src/x11/native.cpp
- D espanso-info/src/x11/native.h
- M espanso-inject/Cargo.toml
- M espanso-inject/build.rs
- M espanso-inject/src/lib.rs
- D espanso-inject/src/x11/default/mod.rs
- D espanso-inject/src/x11/ffi.rs
- D espanso-inject/src/x11/mod.rs
- D espanso-inject/src/x11/xdotool/ffi.rs
- D espanso-inject/src/x11/xdotool/mod.rs
- D espanso-inject/src/x11/xdotool/vendor/COPYRIGHT
- D espanso-inject/src/x11/xdotool/vendor/xdo.c
- D espanso-inject/src/x11/xdotool/vendor/xdo.h
- D espanso-inject/src/x11/xdotool/vendor/xdo_util.h
- D espanso-modulo/res/win.manifest
- M espanso-modulo/src/sys/wizard/wizard.fbp
- M espanso-modulo/src/sys/wizard/wizard_gui.cpp
- D espanso-modulo/vendor/README.md
- D espanso-modulo/vendor/apply.patch
- D espanso-modulo/vendor/wxWidgets-3.1.5-patched-version-3.zip
- D espanso-render/src/extension/exec_util.rs
- M espanso-render/src/extension/mod.rs
- M espanso-render/src/extension/script.rs
- M espanso-render/src/extension/shell.rs
- M espanso-render/src/extension/util.rs
- M espanso-ui/Cargo.toml
- D espanso-ui/build.rs
- M espanso/Cargo.toml
- D espanso/src/cli/automation.rs
- M espanso/src/cli/daemon/keyboard_layout_watcher.rs
- D espanso/src/cli/launcher/edition_check.rs
- M espanso/src/cli/launcher/mod.rs
- M espanso/src/cli/launcher/util.rs
- M espanso/src/cli/match_cli/list.rs
- M espanso/src/cli/match_cli/mod.rs
- M espanso/src/cli/mod.rs
- M espanso/src/cli/service/stop.rs
- M espanso/src/cli/worker/config.rs
- M espanso/src/cli/worker/engine/dispatch/executor/clipboard_injector.rs
- M espanso/src/cli/worker/engine/dispatch/executor/event_injector.rs
- M espanso/src/cli/worker/engine/dispatch/executor/key_injector.rs
- M espanso/src/cli/worker/engine/dispatch/executor/mod.rs
- M espanso/src/cli/worker/engine/funnel/mod.rs
- D espanso/src/cli/worker/engine/funnel/secure_input.rs
- M espanso/src/cli/worker/engine/keyboard_layout_util.rs
- M espanso/src/cli/worker/engine/mod.rs
- M espanso/src/cli/worker/engine/process/middleware/matcher/convert.rs
- M espanso/src/cli/worker/engine/process/middleware/multiplex.rs
- M espanso/src/cli/worker/match_cache.rs
- M espanso/src/cli/worker/mod.rs
- D espanso/src/cli/worker/secure_input.rs
- M espanso/src/cli/worker/ui/notification.rs
- M espanso/src/config.rs
- M espanso/src/gui/modulo/manager.rs
- M espanso/src/main.rs
- D espanso/src/patch/config_store.rs
- D espanso/src/patch/mod.rs
- D espanso/src/patch/patches/linux/alacritty_terminal_x11.rs
- D espanso/src/patch/patches/linux/emacs_x11.rs
- D espanso/src/patch/patches/linux/gedit_x11.rs
- D espanso/src/patch/patches/linux/generic_terminal_x11.rs
- D espanso/src/patch/patches/linux/kitty_terminal_x11.rs
- D espanso/src/patch/patches/linux/konsole_terminal_x11.rs
- D espanso/src/patch/patches/linux/libreoffice_writer_x11.rs
- D espanso/src/patch/patches/linux/mod.rs
- D espanso/src/patch/patches/linux/simple_terminal_2_x11.rs
- D espanso/src/patch/patches/linux/simple_terminal_x11.rs
- D espanso/src/patch/patches/linux/terminator_terminal_x11.rs
- D espanso/src/patch/patches/linux/termite_terminal_x11.rs
- D espanso/src/patch/patches/linux/thunderbird_x11.rs
- D espanso/src/patch/patches/linux/tilix_terminal_x11.rs
- D espanso/src/patch/patches/linux/urxvt_terminal_x11.rs
- D espanso/src/patch/patches/linux/util.rs
- D espanso/src/patch/patches/linux/virtualbox_x11.rs
- D espanso/src/patch/patches/linux/xterm_terminal_x11.rs
- D espanso/src/patch/patches/linux/yakuake_terminal_x11.rs
- D espanso/src/patch/patches/macros.rs
- D espanso/src/patch/patches/mod.rs
- M espanso/src/path/linux.rs
- M espanso/src/path/mod.rs
- M espanso/src/preferences/default.rs
- M espanso/src/preferences/mod.rs
- M espanso/src/util.rs
- D schemas/automation.schema.json
- M schemas/config.schema.json
- M schemas/match.schema.json
- D scripts/benchmark_build.py
- D scripts/benchmark_worker.py
- D scripts/check_automation_schemas.py
- D scripts/check_keyboard_automation.py
- D scripts/check_linux_daemon.py
- D scripts/test_xdo_memory.c
- D scripts/test_xdo_memory.sh
- D scripts/x11_expansion_probe.c
- M tarpaulin.toml
-?? .devcontainer/features/wayland-dependencies/
-?? docs/WAYLAND_ONLY.md
-?? docs/wayland-only/
-?? scripts/check_wayland_only.py
+M	.devcontainer/devcontainer.json
+A	.devcontainer/features/wayland-dependencies/devcontainer-feature.json
+A	.devcontainer/features/wayland-dependencies/install.sh
+D	.devcontainer/features/x11-dependencies/devcontainer-feature.json
+D	.devcontainer/features/x11-dependencies/install.sh
+M	.github/scripts/Dockerfile
+M	.github/scripts/fedora/build_rpm.sh
+M	.github/scripts/ubuntu/build_appimage.sh
+M	.github/scripts/ubuntu/build_deb.sh
+M	.github/workflows/ci-arm.yml
+M	.github/workflows/ci.yml
+M	.github/workflows/create-release-draft.yml
+M	.github/workflows/dev-release.yml
+M	.gitignore
+M	.vscode/launch.json
+M	.vscode/tasks.json
+M	CHANGELOG.md
+M	Cargo.lock
+M	Cargo.toml
+M	Compilation.md
+M	README.md
+M	SECURITY.md
+M	docs/README.md
+A	docs/WAYLAND_ONLY.md
+M	docs/src/ch03-03-linux.md
+A	docs/wayland-only/raw/build-default.log
+A	docs/wayland-only/raw/build-final.log
+A	docs/wayland-only/raw/build-no-modulo.log
+A	docs/wayland-only/raw/build-release.log
+A	docs/wayland-only/raw/build-restored-rustls.log
+A	docs/wayland-only/raw/build-variants.json
+A	docs/wayland-only/raw/cargo-audit-linux.json
+A	docs/wayland-only/raw/changed-files.txt
+A	docs/wayland-only/raw/check-initial.log
+A	docs/wayland-only/raw/cli-benchmark-before-dunce.json
+A	docs/wayland-only/raw/cli-benchmark-before-dunce.log
+A	docs/wayland-only/raw/cli-benchmark.json
+A	docs/wayland-only/raw/cli-benchmark.log
+A	docs/wayland-only/raw/cli-errors.json
+A	docs/wayland-only/raw/cli-errors.log
+A	docs/wayland-only/raw/clippy-2.log
+A	docs/wayland-only/raw/clippy-3.log
+A	docs/wayland-only/raw/clippy-final.log
+A	docs/wayland-only/raw/clippy-initial.log
+A	docs/wayland-only/raw/contracts.json
+A	docs/wayland-only/raw/contracts.log
+A	docs/wayland-only/raw/dependencies-linux-default.txt
+A	docs/wayland-only/raw/dependencies-linux-rustls.txt
+A	docs/wayland-only/raw/dependency-changes.json
+A	docs/wayland-only/raw/dependency-edge-check.log
+A	docs/wayland-only/raw/elf-dynamic.txt
+A	docs/wayland-only/raw/environment.json
+A	docs/wayland-only/raw/ldd.txt
+A	docs/wayland-only/raw/opt-in-espanso_ipc.log
+A	docs/wayland-only/raw/opt-in-espanso_package.log
+A	docs/wayland-only/raw/opt-in-tests.json
+A	docs/wayland-only/raw/security-status.json
+A	docs/wayland-only/raw/source-checksums.sha256
+A	docs/wayland-only/raw/test-final.log
+A	docs/wayland-only/raw/test-release.log
+A	docs/wayland-only/raw/verification.json
+A	docs/wayland-only/raw/wx-elf-dynamic.txt
+M	docs/wayland/README.md
+M	docs/wayland/RESULTS.md
+D	docs/wayland/examples/matches.yml
+D	docs/wayland/examples/workflow.yml
+D	espanso-automation/Cargo.toml
+D	espanso-automation/examples/dispatch_latency.rs
+D	espanso-automation/src/lib.rs
+D	espanso-automation/src/model.rs
+D	espanso-automation/src/portal.rs
+D	espanso-automation/src/runtime.rs
+D	espanso-automation/src/x11.rs
+M	espanso-clipboard/Cargo.toml
+D	espanso-clipboard/build.rs
+M	espanso-clipboard/src/lib.rs
+D	espanso-clipboard/src/x11/mod.rs
+D	espanso-clipboard/src/x11/native/clip/LICENSE.txt
+D	espanso-clipboard/src/x11/native/clip/clip.cpp
+D	espanso-clipboard/src/x11/native/clip/clip.h
+D	espanso-clipboard/src/x11/native/clip/clip_common.h
+D	espanso-clipboard/src/x11/native/clip/clip_lock_impl.h
+D	espanso-clipboard/src/x11/native/clip/clip_x11.cpp
+D	espanso-clipboard/src/x11/native/clip/clip_x11_png.h
+D	espanso-clipboard/src/x11/native/clip/image.cpp
+D	espanso-clipboard/src/x11/native/ffi.rs
+D	espanso-clipboard/src/x11/native/mod.rs
+D	espanso-clipboard/src/x11/native/native.cpp
+D	espanso-clipboard/src/x11/native/native.h
+D	espanso-clipboard/src/x11/xclip/mod.rs
+M	espanso-config/Cargo.toml
+M	espanso-config/src/config/mod.rs
+M	espanso-config/src/config/parse/mod.rs
+M	espanso-config/src/config/parse/yaml.rs
+M	espanso-config/src/config/path.rs
+M	espanso-config/src/config/resolve.rs
+M	espanso-config/src/lib.rs
+M	espanso-config/src/matches/group/loader/yaml/mod.rs
+M	espanso-config/src/matches/group/loader/yaml/parse.rs
+M	espanso-config/src/matches/group/path.rs
+M	espanso-config/src/matches/mod.rs
+M	espanso-config/src/util.rs
+M	espanso-detect/Cargo.toml
+M	espanso-detect/build.rs
+M	espanso-detect/src/evdev/sync/mod.rs
+M	espanso-detect/src/layout/mod.rs
+D	espanso-detect/src/layout/x11.rs
+M	espanso-detect/src/lib.rs
+D	espanso-detect/src/x11/mod.rs
+D	espanso-detect/src/x11/native.cpp
+D	espanso-detect/src/x11/native.h
+M	espanso-engine/src/process/middleware/image_resolve.rs
+M	espanso-engine/src/process/middleware/matcher.rs
+M	espanso-info/Cargo.toml
+D	espanso-info/build.rs
+M	espanso-info/src/lib.rs
+D	espanso-info/src/x11/ffi.rs
+D	espanso-info/src/x11/mod.rs
+D	espanso-info/src/x11/native.cpp
+D	espanso-info/src/x11/native.h
+M	espanso-inject/Cargo.toml
+M	espanso-inject/build.rs
+M	espanso-inject/src/lib.rs
+D	espanso-inject/src/x11/default/mod.rs
+D	espanso-inject/src/x11/ffi.rs
+D	espanso-inject/src/x11/mod.rs
+D	espanso-inject/src/x11/xdotool/ffi.rs
+D	espanso-inject/src/x11/xdotool/mod.rs
+D	espanso-inject/src/x11/xdotool/vendor/COPYRIGHT
+D	espanso-inject/src/x11/xdotool/vendor/xdo.c
+D	espanso-inject/src/x11/xdotool/vendor/xdo.h
+D	espanso-inject/src/x11/xdotool/vendor/xdo_util.h
+D	espanso-modulo/res/win.manifest
+M	espanso-modulo/src/sys/wizard/wizard.fbp
+M	espanso-modulo/src/sys/wizard/wizard_gui.cpp
+D	espanso-modulo/vendor/README.md
+D	espanso-modulo/vendor/apply.patch
+D	espanso-modulo/vendor/wxWidgets-3.1.5-patched-version-3.zip
+D	espanso-render/src/extension/exec_util.rs
+M	espanso-render/src/extension/mod.rs
+M	espanso-render/src/extension/script.rs
+M	espanso-render/src/extension/shell.rs
+M	espanso-render/src/extension/util.rs
+M	espanso-ui/Cargo.toml
+D	espanso-ui/build.rs
+M	espanso/Cargo.toml
+D	espanso/src/cli/automation.rs
+M	espanso/src/cli/daemon/keyboard_layout_watcher.rs
+D	espanso/src/cli/launcher/edition_check.rs
+M	espanso/src/cli/launcher/mod.rs
+M	espanso/src/cli/launcher/util.rs
+M	espanso/src/cli/match_cli/list.rs
+M	espanso/src/cli/match_cli/mod.rs
+M	espanso/src/cli/mod.rs
+M	espanso/src/cli/service/stop.rs
+M	espanso/src/cli/worker/config.rs
+M	espanso/src/cli/worker/engine/dispatch/executor/clipboard_injector.rs
+M	espanso/src/cli/worker/engine/dispatch/executor/event_injector.rs
+M	espanso/src/cli/worker/engine/dispatch/executor/key_injector.rs
+M	espanso/src/cli/worker/engine/dispatch/executor/mod.rs
+M	espanso/src/cli/worker/engine/funnel/mod.rs
+D	espanso/src/cli/worker/engine/funnel/secure_input.rs
+M	espanso/src/cli/worker/engine/keyboard_layout_util.rs
+M	espanso/src/cli/worker/engine/mod.rs
+M	espanso/src/cli/worker/engine/process/middleware/matcher/convert.rs
+M	espanso/src/cli/worker/engine/process/middleware/multiplex.rs
+M	espanso/src/cli/worker/match_cache.rs
+M	espanso/src/cli/worker/mod.rs
+D	espanso/src/cli/worker/secure_input.rs
+M	espanso/src/cli/worker/ui/notification.rs
+M	espanso/src/config.rs
+M	espanso/src/gui/modulo/manager.rs
+M	espanso/src/main.rs
+D	espanso/src/patch/config_store.rs
+D	espanso/src/patch/mod.rs
+D	espanso/src/patch/patches/linux/alacritty_terminal_x11.rs
+D	espanso/src/patch/patches/linux/emacs_x11.rs
+D	espanso/src/patch/patches/linux/gedit_x11.rs
+D	espanso/src/patch/patches/linux/generic_terminal_x11.rs
+D	espanso/src/patch/patches/linux/kitty_terminal_x11.rs
+D	espanso/src/patch/patches/linux/konsole_terminal_x11.rs
+D	espanso/src/patch/patches/linux/libreoffice_writer_x11.rs
+D	espanso/src/patch/patches/linux/mod.rs
+D	espanso/src/patch/patches/linux/simple_terminal_2_x11.rs
+D	espanso/src/patch/patches/linux/simple_terminal_x11.rs
+D	espanso/src/patch/patches/linux/terminator_terminal_x11.rs
+D	espanso/src/patch/patches/linux/termite_terminal_x11.rs
+D	espanso/src/patch/patches/linux/thunderbird_x11.rs
+D	espanso/src/patch/patches/linux/tilix_terminal_x11.rs
+D	espanso/src/patch/patches/linux/urxvt_terminal_x11.rs
+D	espanso/src/patch/patches/linux/util.rs
+D	espanso/src/patch/patches/linux/virtualbox_x11.rs
+D	espanso/src/patch/patches/linux/xterm_terminal_x11.rs
+D	espanso/src/patch/patches/linux/yakuake_terminal_x11.rs
+D	espanso/src/patch/patches/macros.rs
+D	espanso/src/patch/patches/mod.rs
+M	espanso/src/path/linux.rs
+M	espanso/src/path/mod.rs
+M	espanso/src/preferences/default.rs
+M	espanso/src/preferences/mod.rs
+M	espanso/src/util.rs
+D	schemas/automation.schema.json
+M	schemas/config.schema.json
+M	schemas/match.schema.json
+D	scripts/benchmark_build.py
+D	scripts/benchmark_worker.py
+D	scripts/check_automation_schemas.py
+D	scripts/check_keyboard_automation.py
+D	scripts/check_linux_daemon.py
+A	scripts/check_wayland_only.py
+D	scripts/test_xdo_memory.c
+D	scripts/test_xdo_memory.sh
+D	scripts/x11_expansion_probe.c
+M	tarpaulin.toml
