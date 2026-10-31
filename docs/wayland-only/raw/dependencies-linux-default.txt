@@ -1,0 +1,821 @@
+espanso v3.0.0-dev.2 (/home/ryoukaii/data/labs/espanso/espanso)
+anyhow v1.0.38
+caps v0.5.2
+errno v0.2.7
+libc v0.2.174
+libc v0.2.174
+thiserror v1.0.56
+thiserror-impl v1.0.56 (proc-macro)
+proc-macro2 v1.0.94
+unicode-ident v1.0.12
+quote v1.0.40
+proc-macro2 v1.0.94 (*)
+syn v2.0.100
+proc-macro2 v1.0.94 (*)
+quote v1.0.40 (*)
+unicode-ident v1.0.12
+clap v3.2.25
+atty v0.2.14
+libc v0.2.174
+bitflags v1.2.1
+clap_lex v0.2.4
+os_str_bytes v6.6.1
+indexmap v1.9.3
+hashbrown v0.12.3
+autocfg v1.1.0
+strsim v0.10.0
+termcolor v1.1.2
+textwrap v0.16.1
+colored v2.1.0
+lazy_static v1.5.0
+const_format v0.2.14
+const_format_proc_macros v0.2.14 (proc-macro)
+proc-macro2 v1.0.94 (*)
+quote v1.0.40 (*)
+unicode-xid v0.2.1
+crossbeam v0.8.1
+cfg-if v1.0.0
+crossbeam-channel v0.5.0
+cfg-if v1.0.0
+crossbeam-utils v0.8.19
+crossbeam-deque v0.8.1
+cfg-if v1.0.0
+crossbeam-epoch v0.9.8
+cfg-if v1.0.0
+crossbeam-utils v0.8.19
+lazy_static v1.5.0
+memoffset v0.6.5
+autocfg v1.1.0
+scopeguard v1.1.0
+autocfg v1.1.0
+crossbeam-utils v0.8.19
+crossbeam-epoch v0.9.8 (*)
+crossbeam-queue v0.3.5
+cfg-if v1.0.0
+crossbeam-utils v0.8.19
+crossbeam-utils v0.8.19
+dialoguer v0.8.0
+console v0.14.1
+lazy_static v1.5.0
+libc v0.2.174
+regex v1.5.5
+aho-corasick v0.7.19
+memchr v2.5.0
+memchr v2.5.0
+regex-syntax v0.6.27
+terminal_size v0.1.17
+libc v0.2.174
+unicode-width v0.1.8
+lazy_static v1.5.0
+tempfile v3.2.0
+cfg-if v1.0.0
+libc v0.2.174
+rand v0.8.6
+libc v0.2.174
+rand_chacha v0.3.0
+ppv-lite86 v0.2.10
+rand_core v0.6.2
+getrandom v0.2.2
+cfg-if v1.0.0
+libc v0.2.174
+rand_core v0.6.2 (*)
+remove_dir_all v0.5.3
+zeroize v1.3.0
+dirs v3.0.1
+dirs-sys v0.3.5
+libc v0.2.174
+enum-as-inner v0.3.3 (proc-macro)
+heck v0.3.2
+unicode-segmentation v1.12.0
+proc-macro2 v1.0.94 (*)
+quote v1.0.40 (*)
+syn v1.0.67
+proc-macro2 v1.0.94 (*)
+quote v1.0.40 (*)
+unicode-xid v0.2.1
+espanso-clipboard v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-clipboard)
+anyhow v1.0.38
+log v0.4.14
+cfg-if v1.0.0
+thiserror v1.0.56 (*)
+wait-timeout v0.2.0
+libc v0.2.174
+espanso-config v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-config)
+anyhow v1.0.38
+enum-as-inner v0.6.0 (proc-macro)
+heck v0.4.1
+proc-macro2 v1.0.94 (*)
+quote v1.0.40 (*)
+syn v2.0.100 (*)
+glob v0.3.0
+indoc v1.0.3 (proc-macro)
+unindent v0.1.7
+log v0.4.14 (*)
+ordered-float v2.1.1
+num-traits v0.2.14
+autocfg v1.1.0
+regex v1.5.5 (*)
+serde v1.0.219
+serde_derive v1.0.219 (proc-macro)
+proc-macro2 v1.0.94 (*)
+quote v1.0.40 (*)
+syn v2.0.100 (*)
+serde_norway v0.9.42
+indexmap v2.10.0
+equivalent v1.0.1
+hashbrown v0.15.4
+itoa v1.0.6
+ryu v1.0.5
+serde v1.0.219 (*)
+unsafe-libyaml-norway v0.2.15
+thiserror v1.0.56 (*)
+walkdir v2.3.1
+same-file v1.0.6
+espanso-detect v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-detect)
+anyhow v1.0.38
+lazycell v1.3.0
+libc v0.2.174
+log v0.4.14 (*)
+nix v0.29.0
+bitflags v2.9.1
+cfg-if v1.0.0
+libc v0.2.174
+memoffset v0.9.1
+autocfg v1.1.0
+cfg_aliases v0.2.1
+regex v1.5.5 (*)
+scopeguard v1.1.0
+smithay-client-toolkit v0.18.1
+bitflags v2.9.1
+bytemuck v1.15.0
+bytemuck_derive v1.6.0 (proc-macro)
+proc-macro2 v1.0.94 (*)
+quote v1.0.40 (*)
+syn v2.0.100 (*)
+calloop v0.12.4
+bitflags v2.9.1
+log v0.4.14 (*)
+polling v3.6.0
+cfg-if v1.0.0
+rustix v0.38.32
+bitflags v2.9.1
+linux-raw-sys v0.4.13
+tracing v0.1.40
+pin-project-lite v0.2.14
+tracing-attributes v0.1.30 (proc-macro)
+proc-macro2 v1.0.94 (*)
+quote v1.0.40 (*)
+syn v2.0.100 (*)
+tracing-core v0.1.32
+once_cell v1.19.0
+rustix v0.38.32 (*)
+slab v0.4.9
+autocfg v1.1.0
+thiserror v1.0.56 (*)
+calloop-wayland-source v0.2.0
+calloop v0.12.4 (*)
+rustix v0.38.32 (*)
+wayland-backend v0.3.7
+downcast-rs v1.2.0
+rustix v0.38.32 (*)
+scoped-tls v1.0.0
+smallvec v1.13.2
+wayland-sys v0.31.5
+dlib v0.5.2
+libloading v0.7.0
+cfg-if v1.0.0
+log v0.4.14 (*)
+pkg-config v0.3.19
+cc v1.2.45
+find-msvc-tools v0.1.4
+shlex v1.3.0
+wayland-client v0.31.6
+bitflags v2.9.1
+rustix v0.38.32 (*)
+wayland-backend v0.3.7 (*)
+wayland-scanner v0.31.5 (proc-macro)
+proc-macro2 v1.0.94 (*)
+quick-xml v0.36.2
+memchr v2.5.0
+quote v1.0.40 (*)
+cursor-icon v1.1.0
+libc v0.2.174
+log v0.4.14 (*)
+memmap2 v0.9.4
+libc v0.2.174
+rustix v0.38.32 (*)
+thiserror v1.0.56 (*)
+wayland-backend v0.3.7 (*)
+wayland-client v0.31.6 (*)
+wayland-csd-frame v0.3.0
+bitflags v2.9.1
+cursor-icon v1.1.0
+wayland-backend v0.3.7 (*)
+wayland-cursor v0.31.1
+rustix v0.38.32 (*)
+wayland-client v0.31.6 (*)
+xcursor v0.3.3
+nom v6.1.2
+memchr v2.5.0
+version_check v0.9.5
+wayland-protocols v0.31.2
+bitflags v2.9.1
+wayland-backend v0.3.7 (*)
+wayland-client v0.31.6 (*)
+wayland-scanner v0.31.5 (proc-macro) (*)
+wayland-protocols-wlr v0.2.0
+bitflags v2.9.1
+wayland-backend v0.3.7 (*)
+wayland-client v0.31.6 (*)
+wayland-protocols v0.31.2 (*)
+wayland-scanner v0.31.5 (proc-macro) (*)
+wayland-scanner v0.31.5 (proc-macro) (*)
+xkbcommon v0.7.0
+libc v0.2.174
+memmap2 v0.8.0
+libc v0.2.174
+xkeysym v0.2.0
+bytemuck v1.15.0 (*)
+xkeysym v0.2.0 (*)
+pkg-config v0.3.19
+thiserror v1.0.56 (*)
+wayland-client v0.31.6 (*)
+cc v1.2.45 (*)
+espanso-engine v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-engine)
+anyhow v1.0.38
+crossbeam v0.8.1 (*)
+html2text v0.12.0
+dashmap v5.4.0
+cfg-if v1.0.0
+hashbrown v0.12.3
+lock_api v0.4.11
+scopeguard v1.1.0
+autocfg v1.1.0
+once_cell v1.19.0
+parking_lot_core v0.9.9
+cfg-if v1.0.0
+libc v0.2.174
+smallvec v1.13.2
+html5ever v0.26.0
+log v0.4.14 (*)
+mac v0.1.1
+markup5ever v0.11.0
+log v0.4.14 (*)
+phf v0.10.1
+phf_shared v0.10.0
+siphasher v0.3.6
+string_cache v0.8.1
+lazy_static v1.5.0
+new_debug_unreachable v1.0.4
+phf_shared v0.8.0
+siphasher v0.3.6
+precomputed-hash v0.1.1
+serde v1.0.219 (*)
+tendril v0.4.2
+futf v0.1.4
+mac v0.1.1
+new_debug_unreachable v1.0.4
+mac v0.1.1
+utf-8 v0.7.6
+phf_codegen v0.10.0
+phf_generator v0.10.0
+phf_shared v0.10.0
+siphasher v0.3.6
+rand v0.8.6
+libc v0.2.174
+rand_chacha v0.3.0
+ppv-lite86 v0.2.10
+rand_core v0.6.2
+getrandom v0.2.2
+cfg-if v1.0.0
+libc v0.2.174
+rand_core v0.6.2 (*)
+phf_shared v0.10.0 (*)
+string_cache_codegen v0.5.1
+phf_generator v0.8.0
+phf_shared v0.8.0
+siphasher v0.3.6
+rand v0.7.3
+getrandom v0.1.16
+cfg-if v1.0.0
+libc v0.2.174
+libc v0.2.174
+rand_chacha v0.2.2
+ppv-lite86 v0.2.10
+rand_core v0.5.1
+getrandom v0.1.16 (*)
+rand_core v0.5.1 (*)
+rand_pcg v0.2.1
+rand_core v0.5.1 (*)
+phf_shared v0.8.0 (*)
+proc-macro2 v1.0.94 (*)
+quote v1.0.40 (*)
+proc-macro2 v1.0.94 (*)
+quote v1.0.40 (*)
+syn v1.0.67 (*)
+markup5ever v0.11.0 (*)
+tendril v0.4.2 (*)
+thiserror v1.0.56 (*)
+unicode-width v0.1.8
+xml5ever v0.17.0
+log v0.4.14 (*)
+mac v0.1.1
+markup5ever v0.11.0 (*)
+log v0.4.14 (*)
+pulldown-cmark v0.13.0
+bitflags v2.9.1
+getopts v0.2.24
+unicode-width v0.2.1
+memchr v2.5.0
+pulldown-cmark-escape v0.11.0
+unicase v2.6.0
+version_check v0.9.5
+thiserror v1.0.56 (*)
+unicode-segmentation v1.12.0
+espanso-info v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-info)
+anyhow v1.0.38
+log v0.4.14 (*)
+espanso-inject v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-inject)
+anyhow v1.0.38
+itertools v0.10.0
+either v1.6.1
+libc v0.2.174
+log v0.4.14 (*)
+regex v1.5.5 (*)
+scopeguard v1.1.0
+thiserror v1.0.56 (*)
+cc v1.2.45 (*)
+espanso-ipc v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-ipc)
+anyhow v1.0.38
+log v0.4.14 (*)
+serde v1.0.219 (*)
+serde_json v1.0.62
+itoa v0.4.7
+ryu v1.0.5
+serde v1.0.219 (*)
+thiserror v1.0.56 (*)
+espanso-kvs v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-kvs)
+anyhow v1.0.38
+serde v1.0.219 (*)
+serde_json v1.0.62 (*)
+thiserror v1.0.56 (*)
+espanso-match v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-match)
+log v0.4.14 (*)
+regex v1.5.5 (*)
+unicase v2.6.0 (*)
+espanso-modulo v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-modulo)
+anyhow v1.0.38
+regex v1.5.5 (*)
+serde v1.0.219 (*)
+thiserror v1.0.56 (*)
+cc v1.2.45 (*)
+glob v0.3.0
+regex v1.5.5
+aho-corasick v0.7.19
+memchr v2.5.0
+memchr v2.5.0
+regex-syntax v0.6.27
+espanso-package v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-package)
+anyhow v1.0.38
+fs_extra v1.3.0
+glob v0.3.0
+hex v0.4.3
+log v0.4.14 (*)
+natord v1.0.9
+regex v1.5.5 (*)
+reqwest v0.11.17
+base64 v0.21.0
+bytes v1.1.0
+encoding_rs v0.8.28
+cfg-if v1.0.0
+futures-core v0.3.31
+futures-util v0.3.17
+futures-core v0.3.31
+futures-io v0.3.31
+futures-task v0.3.17
+memchr v2.5.0
+pin-project-lite v0.2.14
+pin-utils v0.1.0
+slab v0.4.9 (*)
+autocfg v1.1.0
+h2 v0.3.26
+bytes v1.1.0
+fnv v1.0.7
+futures-core v0.3.31
+futures-sink v0.3.17
+futures-util v0.3.17 (*)
+http v0.2.4
+bytes v1.1.0
+fnv v1.0.7
+itoa v0.4.7
+indexmap v2.10.0 (*)
+slab v0.4.9 (*)
+tokio v1.28.2
+bytes v1.1.0
+libc v0.2.174
+mio v0.8.6
+libc v0.2.174
+log v0.4.14 (*)
+num_cpus v1.13.0
+libc v0.2.174
+pin-project-lite v0.2.14
+socket2 v0.4.9
+libc v0.2.174
+autocfg v1.1.0
+tokio-util v0.7.3
+bytes v1.1.0
+futures-core v0.3.31
+futures-sink v0.3.17
+pin-project-lite v0.2.14
+tokio v1.28.2 (*)
+tracing v0.1.40 (*)
+tracing v0.1.40 (*)
+http v0.2.4 (*)
+http-body v0.4.3
+bytes v1.1.0
+http v0.2.4 (*)
+pin-project-lite v0.2.14
+hyper v0.14.26
+bytes v1.1.0
+futures-channel v0.3.17
+futures-core v0.3.31
+futures-core v0.3.31
+futures-util v0.3.17 (*)
+h2 v0.3.26 (*)
+http v0.2.4 (*)
+http-body v0.4.3 (*)
+httparse v1.8.0
+httpdate v1.0.1
+itoa v1.0.6
+pin-project-lite v0.2.14
+socket2 v0.4.9 (*)
+tokio v1.28.2 (*)
+tower-service v0.3.1
+tracing v0.1.40 (*)
+want v0.3.0
+log v0.4.14 (*)
+try-lock v0.2.3
+hyper-tls v0.5.0
+bytes v1.1.0
+hyper v0.14.26 (*)
+native-tls v0.2.11
+log v0.4.14 (*)
+openssl v0.10.80
+bitflags v2.9.1
+cfg-if v1.0.0
+foreign-types v0.3.2
+foreign-types-shared v0.1.1
+libc v0.2.174
+openssl-macros v0.1.1 (proc-macro)
+proc-macro2 v1.0.94 (*)
+quote v1.0.40 (*)
+syn v2.0.100 (*)
+openssl-sys v0.9.116
+libc v0.2.174
+cc v1.2.45 (*)
+pkg-config v0.3.19
+vcpkg v0.2.15
+openssl-probe v0.1.4
+openssl-sys v0.9.116 (*)
+tokio v1.28.2 (*)
+tokio-native-tls v0.3.0
+native-tls v0.2.11 (*)
+tokio v1.28.2 (*)
+ipnet v2.3.1
+log v0.4.14 (*)
+mime v0.3.16
+native-tls v0.2.11 (*)
+once_cell v1.19.0
+percent-encoding v2.1.0
+pin-project-lite v0.2.14
+serde v1.0.219 (*)
+serde_urlencoded v0.7.1
+form_urlencoded v1.0.1
+matches v0.1.9
+percent-encoding v2.1.0
+itoa v1.0.6
+ryu v1.0.5
+serde v1.0.219 (*)
+tokio v1.28.2 (*)
+tokio-native-tls v0.3.0 (*)
+tower-service v0.3.1
+url v2.2.2
+form_urlencoded v1.0.1 (*)
+idna v0.2.3
+matches v0.1.9
+unicode-bidi v0.3.6
+unicode-normalization v0.1.19
+tinyvec v1.3.1
+tinyvec_macros v0.1.0
+matches v0.1.9
+percent-encoding v2.1.0
+scopeguard v1.1.0
+serde v1.0.219 (*)
+serde_json v1.0.62 (*)
+serde_norway v0.9.42 (*)
+sha2 v0.9.6
+block-buffer v0.9.0
+generic-array v0.14.4
+typenum v1.14.0
+version_check v0.9.5
+cfg-if v1.0.0
+cpufeatures v0.2.1
+digest v0.9.0
+generic-array v0.14.4 (*)
+opaque-debug v0.3.0
+tempdir v0.3.7
+rand v0.4.6
+libc v0.2.174
+remove_dir_all v0.5.3
+thiserror v1.0.56 (*)
+zip v0.5.13
+byteorder v1.4.3
+bzip2 v0.4.4
+bzip2-sys v0.1.11+1.0.8
+libc v0.2.174
+cc v1.2.45 (*)
+pkg-config v0.3.19
+libc v0.2.174
+crc32fast v1.2.1
+cfg-if v1.0.0
+flate2 v1.0.20
+cfg-if v1.0.0
+crc32fast v1.2.1 (*)
+libc v0.2.174
+miniz_oxide v0.4.4
+adler v1.0.2
+autocfg v1.1.0
+thiserror v1.0.56 (*)
+espanso-render v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-render)
+anyhow v1.0.38
+chrono v0.4.41
+iana-time-zone v0.1.63
+num-traits v0.2.14 (*)
+pure-rust-locales v0.8.1
+chrono-tz v0.10.4
+chrono v0.4.41 (*)
+phf v0.12.1
+phf_shared v0.12.1
+siphasher v1.0.1
+enum-as-inner v0.6.0 (proc-macro) (*)
+log v0.4.14 (*)
+rand v0.8.6 (*)
+regex v1.5.5 (*)
+sys-locale v0.1.0
+cstr_core v0.2.5
+cty v0.2.2
+memchr v2.5.0
+libc v0.2.174
+cc v1.2.45 (*)
+thiserror v1.0.56 (*)
+espanso-ui v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-ui)
+anyhow v1.0.38
+crossbeam v0.8.1 (*)
+log v0.4.14 (*)
+notify-rust v4.11.7
+futures-lite v2.6.0
+fastrand v2.3.0
+futures-core v0.3.31
+futures-io v0.3.31
+parking v2.2.1
+pin-project-lite v0.2.14
+log v0.4.14 (*)
+serde v1.0.219 (*)
+zbus v5.9.0
+async-broadcast v0.7.2
+event-listener v5.4.0
+concurrent-queue v2.5.0
+crossbeam-utils v0.8.19
+parking v2.2.1
+pin-project-lite v0.2.14
+event-listener-strategy v0.5.4
+event-listener v5.4.0 (*)
+pin-project-lite v0.2.14
+futures-core v0.3.31
+pin-project-lite v0.2.14
+async-executor v1.11.0
+async-task v4.7.1
+concurrent-queue v2.5.0 (*)
+fastrand v2.3.0
+futures-lite v2.6.0 (*)
+slab v0.4.9 (*)
+async-io v2.5.0
+async-lock v3.4.0
+event-listener v5.4.0 (*)
+event-listener-strategy v0.5.4 (*)
+pin-project-lite v0.2.14
+cfg-if v1.0.0
+concurrent-queue v2.5.0 (*)
+futures-io v0.3.31
+futures-lite v2.6.0 (*)
+parking v2.2.1
+polling v3.6.0 (*)
+rustix v1.0.8
+bitflags v2.9.1
+linux-raw-sys v0.9.4
+slab v0.4.9 (*)
+async-lock v3.4.0 (*)
+async-process v2.4.0
+async-channel v2.5.0
+concurrent-queue v2.5.0 (*)
+event-listener-strategy v0.5.4 (*)
+futures-core v0.3.31
+pin-project-lite v0.2.14
+async-io v2.5.0 (*)
+async-lock v3.4.0 (*)
+async-signal v0.2.12
+async-io v2.5.0 (*)
+cfg-if v1.0.0
+futures-core v0.3.31
+futures-io v0.3.31
+rustix v1.0.8 (*)
+signal-hook-registry v1.4.5
+libc v0.2.174
+async-task v4.7.1
+cfg-if v1.0.0
+event-listener v5.4.0 (*)
+futures-lite v2.6.0 (*)
+rustix v1.0.8 (*)
+async-task v4.7.1
+async-trait v0.1.88 (proc-macro)
+proc-macro2 v1.0.94 (*)
+quote v1.0.40 (*)
+syn v2.0.100 (*)
+blocking v1.6.2
+async-channel v2.5.0 (*)
+async-task v4.7.1
+futures-io v0.3.31
+futures-lite v2.6.0 (*)
+piper v0.2.4
+atomic-waker v1.1.2
+fastrand v2.3.0
+futures-io v0.3.31
+enumflags2 v0.7.12
+enumflags2_derive v0.7.12 (proc-macro)
+proc-macro2 v1.0.94 (*)
+quote v1.0.40 (*)
+syn v2.0.100 (*)
+serde v1.0.219 (*)
+event-listener v5.4.0 (*)
+futures-core v0.3.31
+futures-lite v2.6.0 (*)
+hex v0.4.3
+nix v0.30.1
+bitflags v2.9.1
+cfg-if v1.0.0
+libc v0.2.174
+memoffset v0.9.1 (*)
+cfg_aliases v0.2.1
+ordered-stream v0.2.0
+futures-core v0.3.31
+pin-project-lite v0.2.14
+serde v1.0.219 (*)
+serde_repr v0.1.20 (proc-macro)
+proc-macro2 v1.0.94 (*)
+quote v1.0.40 (*)
+syn v2.0.100 (*)
+tracing v0.1.40 (*)
+winnow v0.7.12
+zbus_macros v5.9.0 (proc-macro)
+proc-macro-crate v3.3.0
+toml_edit v0.22.27
+indexmap v2.10.0
+equivalent v1.0.1
+hashbrown v0.15.4
+toml_datetime v0.6.11
+winnow v0.7.12
+proc-macro2 v1.0.94 (*)
+quote v1.0.40 (*)
+syn v2.0.100 (*)
+zbus_names v4.2.0
+serde v1.0.219
+serde_derive v1.0.219 (proc-macro) (*)
+static_assertions v1.1.0
+winnow v0.7.12
+zvariant v5.6.0
+endi v1.1.0
+enumflags2 v0.7.12
+enumflags2_derive v0.7.12 (proc-macro) (*)
+serde v1.0.219 (*)
+serde v1.0.219 (*)
+winnow v0.7.12
+zvariant_derive v5.6.0 (proc-macro)
+proc-macro-crate v3.3.0 (*)
+proc-macro2 v1.0.94 (*)
+quote v1.0.40 (*)
+syn v2.0.100 (*)
+zvariant_utils v3.2.0
+proc-macro2 v1.0.94 (*)
+quote v1.0.40 (*)
+serde v1.0.219 (*)
+static_assertions v1.1.0
+syn v2.0.100 (*)
+winnow v0.7.12
+zvariant_utils v3.2.0 (*)
+zvariant v5.6.0 (*)
+zvariant_utils v3.2.0 (*)
+zbus_names v4.2.0
+serde v1.0.219 (*)
+static_assertions v1.1.0
+winnow v0.7.12
+zvariant v5.6.0
+endi v1.1.0
+enumflags2 v0.7.12 (*)
+serde v1.0.219 (*)
+winnow v0.7.12
+zvariant_derive v5.6.0 (proc-macro) (*)
+zvariant_utils v3.2.0
+proc-macro2 v1.0.94
+unicode-ident v1.0.12
+quote v1.0.40
+proc-macro2 v1.0.94 (*)
+serde v1.0.219 (*)
+static_assertions v1.1.0
+syn v2.0.100
+proc-macro2 v1.0.94 (*)
+quote v1.0.40 (*)
+unicode-ident v1.0.12
+winnow v0.7.12
+zvariant v5.6.0 (*)
+serde v1.0.219 (*)
+serde_json v1.0.62 (*)
+thiserror v1.0.56 (*)
+fs2 v0.4.3
+libc v0.2.174
+fs_extra v1.3.0
+libc v0.2.174
+log v0.4.14 (*)
+log-panics v2.0.0
+log v0.4.14 (*)
+notify v4.0.17
+bitflags v1.2.1
+filetime v0.2.14
+cfg-if v1.0.0
+libc v0.2.174
+inotify v0.7.1
+bitflags v1.2.1
+inotify-sys v0.1.5
+libc v0.2.174
+libc v0.2.174
+libc v0.2.174
+mio v0.6.23
+cfg-if v0.1.10
+iovec v0.1.4
+libc v0.2.174
+libc v0.2.174
+log v0.4.14 (*)
+net2 v0.2.37
+cfg-if v0.1.10
+libc v0.2.174
+slab v0.4.9 (*)
+mio-extras v2.0.6
+lazycell v1.3.0
+log v0.4.14 (*)
+mio v0.6.23 (*)
+slab v0.4.9 (*)
+walkdir v2.3.1 (*)
+opener v0.5.0
+bstr v0.2.15
+lazy_static v1.5.0
+memchr v2.5.0
+regex-automata v0.1.10
+regex v1.5.5 (*)
+rusqlite v0.29.0
+bitflags v2.9.1
+fallible-iterator v0.2.0
+fallible-streaming-iterator v0.1.9
+hashlink v0.8.4
+hashbrown v0.14.5
+ahash v0.8.12
+cfg-if v1.0.0
+once_cell v1.19.0
+zerocopy v0.8.27
+version_check v0.9.5
+allocator-api2 v0.2.21
+libsqlite3-sys v0.26.0
+cc v1.2.45 (*)
+pkg-config v0.3.19
+vcpkg v0.2.15
+smallvec v1.13.2
+serde v1.0.219 (*)
+serde_json v1.0.62 (*)
+serde_norway v0.9.42 (*)
+simplelog v0.9.0
+chrono v0.4.41 (*)
+log v0.4.14 (*)
+termcolor v1.1.2
+sysinfo v0.28.4
+cfg-if v1.0.0
+libc v0.2.174
+once_cell v1.19.0
+rayon v1.5.3
+crossbeam-deque v0.8.1 (*)
+either v1.6.1
+rayon-core v1.9.3
+crossbeam-channel v0.5.0 (*)
+crossbeam-deque v0.8.1 (*)
+crossbeam-utils v0.8.19
+num_cpus v1.13.0 (*)
+autocfg v1.1.0
+tempdir v0.3.7 (*)
+thiserror v1.0.56 (*)

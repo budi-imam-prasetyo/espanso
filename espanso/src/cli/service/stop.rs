@@ -92,11 +92,7 @@ fn forcefully_terminate_espanso() {
         System::new_with_specifics(RefreshKind::new().with_processes(ProcessRefreshKind::new()));
     sys.refresh_processes_specifics(ProcessRefreshKind::new());
 
-    let target_process_names = if cfg!(target_os = "windows") {
-        vec!["espanso.exe", "espansod.exe"]
-    } else {
-        vec!["espanso"]
-    };
+    let target_process_names = ["espanso"];
 
     let current_pid = std::process::id();
 
@@ -106,13 +102,7 @@ fn forcefully_terminate_espanso() {
             let str_pid = pid.as_u32().to_string();
             info_println!("killing espanso process with PID: {}", str_pid);
 
-            if cfg!(target_os = "windows") {
-                let _ = Command::new("taskkill")
-                    .args(["/pid", &str_pid, "/f"])
-                    .output();
-            } else {
-                let _ = Command::new("kill").args(["-9", &str_pid]).output();
-            }
+            let _ = Command::new("kill").args(["-9", &str_pid]).output();
         }
     }
 }

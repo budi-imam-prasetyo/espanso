@@ -17,34 +17,13 @@
  * along with espanso.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-fn cc_config() {
-    println!("cargo:rerun-if-changed=src/evdev/native.h");
+fn main() {
     println!("cargo:rerun-if-changed=src/evdev/native.c");
-    println!("cargo:rerun-if-changed=src/x11/xdotool/vendor/xdo.c");
-    println!("cargo:rerun-if-changed=src/x11/xdotool/vendor/xdo.h");
-    println!("cargo:rerun-if-changed=src/x11/xdotool/vendor/xdo_util.h");
+    println!("cargo:rerun-if-changed=src/evdev/native.h");
     cc::Build::new()
+        .cpp(false)
         .include("src/evdev")
         .file("src/evdev/native.c")
         .compile("espansoinjectev");
-
-    println!("cargo:rustc-link-search=native=/usr/lib/x86_64-linux-gnu/");
-    println!("cargo:rustc-link-lib=static=espansoinjectev");
     println!("cargo:rustc-link-lib=dylib=xkbcommon");
-
-    if cfg!(not(feature = "wayland")) {
-        cc::Build::new()
-            .cpp(false)
-            .include("src/x11/xdotool/vendor")
-            .file("src/x11/xdotool/vendor/xdo.c")
-            .compile("xdotoolvendor");
-
-        println!("cargo:rustc-link-lib=static=xdotoolvendor");
-        println!("cargo:rustc-link-lib=dylib=X11");
-        println!("cargo:rustc-link-lib=dylib=Xtst");
-    }
-}
-
-fn main() {
-    cc_config();
 }

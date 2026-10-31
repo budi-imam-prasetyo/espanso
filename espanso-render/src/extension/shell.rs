@@ -21,180 +21,45 @@ use std::{
     collections::HashMap,
     path::{Path, PathBuf},
     process::{Command, Output},
-    sync::LazyLock,
 };
 
-use super::exec_util::{determine_default_macos_shell, MacShell};
 use crate::{Extension, ExtensionOutput, ExtensionResult, Params, Value};
-use log::{debug, error, info};
+use log::{error, info};
 use thiserror::Error;
 
-#[allow(clippy::upper_case_acronyms)]
+#[derive(Default)]
 pub enum Shell {
+    #[default]
     Bash,
-    Cmd,
     Fish,
     Nu,
-    Powershell, // Windows PowerShell (v1.0 - v5.1)
-    Pwsh,       // PowerShell Core (v6.0+)
+    Pwsh, // PowerShell Core is also a native Linux shell.
     Sh,
-    WSL,
-    WSL2,
     Zsh,
 }
 
 impl Shell {
-    fn execute_cmd(
-        &self,
-        cmd: &str,
-        vars: &HashMap<String, String>,
-        override_path_on_macos: bool,
-    ) -> std::io::Result<Output> {
-        let mut is_wsl = false;
-
-        let mut command = match self {
-            Self::Bash => {
-                let mut command = Command::new("bash");
-                command.args(["-c", cmd]);
-                command
-            }
-            Self::Cmd => {
-                let mut command = Command::new("cmd");
-                command.args(["/C", cmd]);
-                command
-            }
-            Self::Fish => {
-                let mut command = Command::new("fish");
-                command.args(["-c", cmd]);
-                command
-            }
-            Self::Nu => {
-                let mut command = Command::new("nu");
-                command.args(["--commands", cmd]);
-                command
-            }
-            Self::Powershell => {
-                let mut command = Command::new("powershell");
-                command.args(["-Command", cmd]);
-                command
-            }
-            Self::Pwsh => {
-                let mut command = Command::new("pwsh");
-                command.args(["-Command", cmd]);
-                command
-            }
-            Self::Sh => {
-                let mut command = Command::new("sh");
-                command.args(["-c", cmd]);
-                command
-            }
-            Self::WSL => {
-                is_wsl = true;
-                let mut command = Command::new("bash");
-                command.args(["-c", cmd]);
-                command
-            }
-            Self::WSL2 => {
-                is_wsl = true;
-                let mut command = Command::new("wsl");
-                command.args(["bash", "-c", cmd]);
-                command
-            }
-            Self::Zsh => {
-                let mut command = Command::new("zsh");
-                command.args(["-c", cmd]);
-                command
-            }
+    fn execute_cmd(&self, cmd: &str, vars: &HashMap<String, String>) -> std::io::Result<Output> {
+        let (program, flag) = match self {
+            Self::Bash => ("bash", "-c"),
+            Self::Fish => ("fish", "-c"),
+            Self::Nu => ("nu", "--commands"),
+            Self::Pwsh => ("pwsh", "-Command"),
+            Self::Sh => ("sh", "-c"),
+            Self::Zsh => ("zsh", "-c"),
         };
-
-        // Set the OS-specific flags
-        super::util::set_command_flags(&mut command);
-
-        // Inject all the previous variables
-        for (key, value) in vars {
-            command.env(key, value);
-        }
-
-        // If Espanso is executed as an app bundle on macOS, it doesn't inherit the
-        // PATH environment variables that are available inside a terminal, and this
-        // can be confusing for users.
-        // For example, one might use "jq" inside the terminal but then it throws an
-        // error with "command not found" if launched through the Espanso shell
-        // extension. For this reason, Espanso tries to obtain the same PATH value by
-        // spawning a login shell and extracting the PATH after the processing.
-        if cfg!(target_os = "macos") && override_path_on_macos {
-            let supported_mac_shell = match self {
-                Self::Bash => Some(MacShell::Bash),
-                Self::Fish => Some(MacShell::Fish),
-                Self::Nu => Some(MacShell::Nu),
-                Self::Pwsh => Some(MacShell::Pwsh),
-                Self::Sh => Some(MacShell::Sh),
-                Self::Zsh => Some(MacShell::Zsh),
-                _ => None,
-            };
-            if let Some(path_env_override) =
-                super::exec_util::determine_path_env_variable_override(supported_mac_shell)
-            {
-                debug!("overriding PATH env variable with: {path_env_override}");
-                command.env("PATH", path_env_override);
-            }
-        }
-
-        // In WSL environment, we have to specify which ENV variables should be
-        // passed to linux. For more information:
-        // https://devblogs.microsoft.com/commandline/share-environment-vars-between-wsl-and-windows/
-        if is_wsl {
-            let mut tokens: Vec<&str> = vec!["CONFIG/p"];
-
-            // Add all the previous variables
-            for key in vars.keys() {
-                tokens.push(key);
-            }
-
-            let wsl_env = tokens.join(":");
-            command.env("WSLENV", wsl_env);
-        }
-
-        command.output()
+        Command::new(program).args([flag, cmd]).envs(vars).output()
     }
 
     fn from_string(shell: &str) -> Option<Self> {
         match shell {
             "bash" => Some(Self::Bash),
-            "cmd" => Some(Self::Cmd),
             "fish" => Some(Self::Fish),
             "nu" => Some(Self::Nu),
-            "powershell" => Some(Self::Powershell),
             "pwsh" => Some(Self::Pwsh),
             "sh" => Some(Self::Sh),
-            "wsl" => Some(Self::WSL),
-            "wsl2" => Some(Self::WSL2),
             "zsh" => Some(Self::Zsh),
             _ => None,
-        }
-    }
-}
-
-impl Default for Shell {
-    fn default() -> Self {
-        if cfg!(target_os = "windows") {
-            Self::Powershell
-        } else if cfg!(target_os = "macos") {
-            static DEFAULT_MACOS_SHELL: LazyLock<Option<MacShell>> =
-                LazyLock::new(determine_default_macos_shell);
-
-            match &*DEFAULT_MACOS_SHELL {
-                Some(MacShell::Bash) => Self::Bash,
-                Some(MacShell::Fish) => Self::Fish,
-                Some(MacShell::Nu) => Self::Nu,
-                Some(MacShell::Pwsh) => Self::Pwsh,
-                Some(MacShell::Zsh) => Self::Zsh,
-                None | Some(MacShell::Sh) => Self::Sh,
-            }
-        } else if cfg!(target_os = "linux") {
-            Self::Bash
-        } else {
-            panic!("invalid target os for shell")
         }
     }
 }
@@ -242,13 +107,7 @@ impl Extension for ShellExtension {
                 self.config_path.to_string_lossy().to_string(),
             );
 
-            let macos_override_path = params
-                .get("macos_override_path")
-                .and_then(|v| v.as_bool())
-                .copied()
-                .unwrap_or(true);
-
-            match shell.execute_cmd(cmd, &env_variables, macos_override_path) {
+            match shell.execute_cmd(cmd, &env_variables) {
                 Ok(output) => {
                     let output_str = String::from_utf8_lossy(&output.stdout);
                     let error_str = String::from_utf8_lossy(&output.stderr);
@@ -321,6 +180,15 @@ pub enum ShellExtensionError {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn only_linux_shell_choices_are_supported() {
+        for name in ["bash", "fish", "nu", "pwsh", "sh", "zsh"] {
+            assert!(super::Shell::from_string(name).is_some());
+        }
+        for name in ["cmd", "powershell", "wsl", "wsl2"] {
+            assert!(super::Shell::from_string(name).is_none());
+        }
+    }
     use super::*;
     use crate::Scope;
 
@@ -337,23 +205,14 @@ mod tests {
         ]
         .into_iter()
         .collect::<Params>();
-        if cfg!(target_os = "windows") {
-            assert_eq!(
-                extension
-                    .calculate(&crate::Context::default(), &HashMap::default(), &param)
-                    .into_success()
-                    .unwrap(),
-                ExtensionOutput::Single("hello world\r\n".to_string())
-            );
-        } else {
-            assert_eq!(
-                extension
-                    .calculate(&crate::Context::default(), &HashMap::default(), &param)
-                    .into_success()
-                    .unwrap(),
-                ExtensionOutput::Single("hello world\n".to_string())
-            );
-        }
+
+        assert_eq!(
+            extension
+                .calculate(&crate::Context::default(), &HashMap::default(), &param)
+                .into_success()
+                .unwrap(),
+            ExtensionOutput::Single("hello world\n".to_string())
+        );
     }
 
     #[test]
@@ -377,7 +236,6 @@ mod tests {
     }
 
     #[test]
-    #[cfg(not(target_os = "windows"))]
     fn pipes() {
         let extension = ShellExtension::new(&PathBuf::new());
 
@@ -400,24 +258,12 @@ mod tests {
     fn var_injection() {
         let extension = ShellExtension::new(&PathBuf::new());
 
-        let param = if cfg!(not(target_os = "windows")) {
-            vec![(
-                "cmd".to_string(),
-                Value::String("echo $ESPANSO_VAR1".to_string()),
-            )]
-            .into_iter()
-            .collect::<Params>()
-        } else {
-            vec![
-                (
-                    "cmd".to_string(),
-                    Value::String("echo %ESPANSO_VAR1%".to_string()),
-                ),
-                ("shell".to_string(), Value::String("cmd".to_string())),
-            ]
-            .into_iter()
-            .collect::<Params>()
-        };
+        let param = vec![(
+            "cmd".to_string(),
+            Value::String("echo $ESPANSO_VAR1".to_string()),
+        )]
+        .into_iter()
+        .collect::<Params>();
         let mut scope = Scope::new();
         scope.insert("var1", ExtensionOutput::Single("hello world".to_string()));
         assert_eq!(
@@ -446,7 +292,6 @@ mod tests {
     }
 
     #[test]
-    #[cfg(not(target_os = "windows"))]
     fn exit_error() {
         let extension = ShellExtension::new(&PathBuf::new());
 

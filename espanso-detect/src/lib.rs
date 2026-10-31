@@ -25,9 +25,6 @@ pub mod event;
 pub mod hotkey;
 pub mod layout;
 
-#[cfg(not(feature = "wayland"))]
-pub mod x11;
-
 pub mod evdev;
 
 pub type SourceCallback = Box<dyn Fn(event::InputEvent)>;
@@ -40,15 +37,12 @@ pub trait Source {
 #[allow(dead_code)]
 #[derive(Default)]
 pub struct SourceCreationOptions {
-    // Only relevant in X11 Linux systems, use the EVDEV backend instead of X11.
-    pub use_evdev: bool,
-
     // Can be used to overwrite the keymap configuration
     // used by espanso to inject key presses.
     pub evdev_keyboard_rmlvo: Option<KeyboardConfig>,
 
     // List of global hotkeys the detection module has to register
-    // NOTE: Hotkeys don't work under the EVDEV backend yet (Wayland)
+    // EVDEV handles these with its in-process hotkey filter.
     pub hotkeys: Vec<HotKey>,
 }
 
@@ -64,18 +58,6 @@ pub struct KeyboardConfig {
     pub options: Option<String>,
 }
 
-#[cfg(not(feature = "wayland"))]
-pub fn get_source(options: SourceCreationOptions) -> Result<Box<dyn Source>> {
-    if options.use_evdev {
-        info!("using EVDEVSource");
-        Ok(Box::new(evdev::EVDEVSource::new(options)))
-    } else {
-        info!("using X11Source");
-        Ok(Box::new(x11::X11Source::new(&options.hotkeys)))
-    }
-}
-
-#[cfg(feature = "wayland")]
 pub fn get_source(options: SourceCreationOptions) -> Result<Box<dyn Source>> {
     info!("using EVDEVSource");
     Ok(Box::new(evdev::EVDEVSource::new(options)))

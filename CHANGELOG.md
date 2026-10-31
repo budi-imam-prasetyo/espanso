@@ -1,5 +1,28 @@
 # Changelog
 
+## 3.0.0-dev.2 — unreleased
+
+* Target Linux Wayland exclusively, including builds without default features.
+  Remove the standalone X11 detector, injector, clipboard/app-info backends,
+  native libraries, X11 workarounds and related build/CI/release configurations.
+* Remove explicit keyboard automation: action runtime, portal/XTest injectors,
+  CLI, schema, example workflows and associated tests. Reject old `actions`
+  configurations with a migration diagnostic without echoing their contents.
+* Preserve EVDEV/uinput text expansion, libxkbcommon, wl-clipboard, dynamic
+  variables, Linux shell/script extensions, and wxWidgets/GTK Forms/Search.
+* Remove remaining macOS PATH probing, Windows cmd/WSL shell support, Windows
+  path/line-ending branches, unused platform wrappers and macOS watcher wiring.
+  Remove the unused bundled wxWidgets archive/macOS patch and Windows manifest;
+  retain the system Linux wxWidgets toolkit.
+  Keep native Linux `pwsh` and OS filters for imported package compatibility.
+* Replace platform feature selection with unconditional Wayland dependencies.
+  Drop X11-only settings and the inactive X11 patch wrapper. Keep toolkit-level
+  transitive X11 dependencies required by the installed Linux GUI libraries.
+* Reject X11/headless worker startup before opening input devices. CLI inspection
+  remains usable without a graphical session. Add targeted migration/session tests.
+* See [verification and dependency analysis](docs/WAYLAND_ONLY.md). Older entries
+  below describe historical revisions; automation and X11 support were removed.
+
 ## 3.0.0-dev.1 — 2026-10-30
 
 Development prerelease; recommended next stable version: **3.0.0**.

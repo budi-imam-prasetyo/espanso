@@ -20,10 +20,6 @@
 use anyhow::Result;
 use log::info;
 
-#[cfg(not(feature = "wayland"))]
-mod x11;
-
-#[cfg(feature = "wayland")]
 mod wayland;
 
 pub trait AppInfoProvider {
@@ -37,13 +33,6 @@ pub struct AppInfo {
     pub class: Option<String>,
 }
 
-#[cfg(not(feature = "wayland"))]
-pub fn get_provider() -> Result<Box<dyn AppInfoProvider>> {
-    info!("using X11AppInfoProvider");
-    Ok(Box::new(x11::X11AppInfoProvider::new()))
-}
-
-#[cfg(feature = "wayland")]
 #[allow(clippy::match_str_case_mismatch)]
 pub fn get_provider() -> Result<Box<dyn AppInfoProvider>> {
     use std::env;

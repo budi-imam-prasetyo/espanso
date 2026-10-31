@@ -56,7 +56,7 @@ pub fn resolve_imports(
             import_path
         };
 
-        match dunce::canonicalize(&full_path).with_context(|| {
+        match std::fs::canonicalize(&full_path).with_context(|| {
             format!(
                 "unable to canonicalize import path: {}",
                 full_path.display()

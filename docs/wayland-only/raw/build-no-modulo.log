@@ -1,0 +1,139 @@
+   Compiling espanso v3.0.0-dev.2 (/home/ryoukaii/data/labs/espanso/espanso)
+warning: unused import: `crate::preferences::Preferences`
+  --> espanso/src/cli/launcher/mod.rs:20:5
+   |
+20 | use crate::preferences::Preferences;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `LAUNCHER_ALREADY_RUNNING`, `LAUNCHER_CONFIG_DIR_POPULATION_FAILURE`, `LAUNCHER_SUCCESS`, and `lock::acquire_daemon_lock`
+  --> espanso/src/cli/launcher/mod.rs:23:9
+   |
+23 |         LAUNCHER_ALREADY_RUNNING, LAUNCHER_CONFIG_DIR_POPULATION_FAILURE, LAUNCHER_SUCCESS,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+24 |     },
+25 |     lock::acquire_daemon_lock,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `log::error`
+  --> espanso/src/cli/launcher/mod.rs:27:5
+   |
+27 | use log::error;
+   |     ^^^^^^^^^^
+
+warning: function `is_accessibility_enabled` is never used
+  --> espanso/src/cli/launcher/accessibility.rs:20:8
+   |
+20 | pub fn is_accessibility_enabled() -> bool {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `prompt_enable_accessibility` is never used
+  --> espanso/src/cli/launcher/accessibility.rs:24:8
+   |
+24 | pub fn prompt_enable_accessibility() -> bool {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `launch_daemon` is never used
+  --> espanso/src/cli/launcher/daemon.rs:29:8
+   |
+29 | pub fn launch_daemon(paths_overrides: &PathsOverrides) -> Result<()> {
+   |        ^^^^^^^^^^^^^
+
+warning: enum `DaemonError` is never used
+  --> espanso/src/cli/launcher/daemon.rs:45:10
+   |
+45 | pub enum DaemonError {
+   |          ^^^^^^^^^^^
+
+warning: function `spawn_and_wait` is never used
+  --> espanso/src/cli/launcher/daemon.rs:50:4
+   |
+50 | fn spawn_and_wait(mut command: Command) -> Result<ExitStatus> {
+   |    ^^^^^^^^^^^^^^
+
+warning: function `is_legacy_version_running` is never used
+  --> espanso/src/cli/launcher/util.rs:25:8
+   |
+25 | pub fn is_legacy_version_running() -> bool {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `add_espanso_to_path` is never used
+  --> espanso/src/cli/launcher/util.rs:29:8
+   |
+29 | pub fn add_espanso_to_path() -> Result<()> {
+   |        ^^^^^^^^^^^^^^^^^^^
+
+warning: enum `AddToPathError` is never used
+  --> espanso/src/cli/launcher/util.rs:45:10
+   |
+45 | pub enum AddToPathError {
+   |          ^^^^^^^^^^^^^^
+
+warning: function `show_already_running_warning` is never used
+  --> espanso/src/cli/launcher/util.rs:50:8
+   |
+50 | pub fn show_already_running_warning() -> Result<()> {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `DEFAULT_CONFIG_FILE_CONTENT` is never used
+  --> espanso/src/config.rs:29:7
+   |
+29 | const DEFAULT_CONFIG_FILE_CONTENT: &str = include_str!("./res/config/default.yml");
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `DEFAULT_MATCH_FILE_CONTENT` is never used
+  --> espanso/src/config.rs:30:7
+   |
+30 | const DEFAULT_MATCH_FILE_CONTENT: &str = include_str!("./res/config/base.yml");
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `populate_default_config` is never used
+  --> espanso/src/config.rs:32:8
+   |
+32 | pub fn populate_default_config(config_dir: &Path) -> Result<()> {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `LAUNCHER_SUCCESS` is never used
+  --> espanso/src/exit_code.rs:37:11
+   |
+37 | pub const LAUNCHER_SUCCESS: i32 = 0;
+   |           ^^^^^^^^^^^^^^^^
+
+warning: constant `LAUNCHER_CONFIG_DIR_POPULATION_FAILURE` is never used
+  --> espanso/src/exit_code.rs:38:11
+   |
+38 | pub const LAUNCHER_CONFIG_DIR_POPULATION_FAILURE: i32 = 1;
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `LAUNCHER_ALREADY_RUNNING` is never used
+  --> espanso/src/exit_code.rs:39:11
+   |
+39 | pub const LAUNCHER_ALREADY_RUNNING: i32 = 2;
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `has_completed_wizard`, `set_completed_wizard`, and `set_should_display_troubleshoot_for_non_fatal_errors` are never used
+  --> espanso/src/preferences/mod.rs:26:8
+   |
+25 | pub trait Preferences: Send + Sync + Clone {
+   |           ----------- methods in this trait
+26 |     fn has_completed_wizard(&self) -> bool;
+   |        ^^^^^^^^^^^^^^^^^^^^
+27 |     fn set_completed_wizard(&self, value: bool);
+   |        ^^^^^^^^^^^^^^^^^^^^
+...
+33 |     fn set_should_display_troubleshoot_for_non_fatal_errors(&self, value: bool);
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `HAS_COMPLETED_WIZARD_KEY` is never used
+  --> espanso/src/preferences/default.rs:27:7
+   |
+27 | const HAS_COMPLETED_WIZARD_KEY: &str = "has_completed_wizard";
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `espanso` (bin "espanso") generated 20 warnings (run `cargo fix --bin "espanso" -p espanso` to apply 3 suggestions)
+    Finished `release` profile [optimized] target(s) in 6.48s
+warning: the following packages contain code that will be rejected by a future version of Rust: nom v6.1.2
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`

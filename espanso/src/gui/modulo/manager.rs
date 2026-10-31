@@ -51,8 +51,6 @@ impl ModuloManager {
                 .stdout(std::process::Stdio::piped())
                 .stderr(std::process::Stdio::piped());
 
-            crate::util::set_command_flags(&mut command);
-
             let child = command.spawn();
 
             match child {
@@ -84,8 +82,6 @@ impl ModuloManager {
                 .stdin(std::process::Stdio::piped())
                 .stdout(std::process::Stdio::piped())
                 .stderr(std::process::Stdio::piped());
-
-            crate::util::set_command_flags(&mut command);
 
             let child = command.spawn();
 

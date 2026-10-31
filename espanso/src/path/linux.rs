@@ -22,10 +22,6 @@ use log::debug;
 use std::path::PathBuf;
 use thiserror::Error;
 
-pub fn is_espanso_in_path() -> bool {
-    PathBuf::from("/usr/local/bin/espanso").is_file()
-}
-
 pub fn add_espanso_to_path(_: bool) -> Result<()> {
     let target_link_dir = PathBuf::from("/usr/local/bin");
     let exec_path = get_binary_path()?;

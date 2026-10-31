@@ -1,0 +1,20 @@
+[
+  {
+    "command": [
+      "target/audit/wayland/release/deps/espanso_ipc-ca489298a445f5d5",
+      "--ignored",
+      "--test-threads=1"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 0.0016396230003010714
+  },
+  {
+    "command": [
+      "target/audit/wayland/release/deps/espanso_package-11224599b9d528d5",
+      "--ignored",
+      "--test-threads=1"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 1.7687583300003098
+  }
+]

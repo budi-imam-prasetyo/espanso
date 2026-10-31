@@ -103,8 +103,7 @@ pub fn load_config(config_path: &Path) -> Result<ConfigLoadResult> {
     }
 
     Ok(ConfigLoadResult {
-        // Apply the built-in patches
-        config_store: crate::patch::patch_store(config_store),
+        config_store,
         match_store,
         non_fatal_errors,
     })

@@ -44,13 +44,6 @@ fn match_main(args: CliModuleArgs) -> i32 {
             return 1;
         }
     } else if let Some(sub_args) = cli_args.subcommand_matches("exec") {
-        if let Some(trigger) = sub_args.value_of("trigger") {
-            let set = match_store.query(config_store.default().match_paths());
-            if set.matches.iter().any(|m| matches!(&m.cause, espanso_config::matches::MatchCause::Trigger(cause) if cause.triggers.iter().any(|value| value == trigger)) && matches!(m.effect, espanso_config::matches::MatchEffect::Actions(_))) {
-                eprintln!("actions require explicit 'espanso automation run --trigger'; no trigger deletion or injection was performed");
-                return 1;
-            }
-        }
         if let Err(err) = exec::exec_main(sub_args, &paths) {
             eprintln!("unable to exec match: {err:?}");
             return 1;

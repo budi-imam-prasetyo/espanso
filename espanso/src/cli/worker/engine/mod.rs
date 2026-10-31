@@ -69,8 +69,6 @@ use crate::{
     preferences::Preferences,
 };
 
-use super::secure_input::SecureInputEvent;
-
 mod caches;
 pub mod dispatch;
 pub mod funnel;
@@ -85,8 +83,6 @@ pub fn initialize_and_spawn(
     ui_remote: Box<dyn UIRemote>,
     exit_signal: Receiver<ExitMode>,
     ui_event_receiver: Receiver<UIEvent>,
-    secure_input_receiver: Receiver<SecureInputEvent>,
-    use_evdev_backend: bool,
     start_reason: Option<String>,
     ipc_event_receiver: Receiver<EventType>,
 ) -> Result<JoinHandle<ExitMode>> {
@@ -129,12 +125,11 @@ pub fn initialize_and_spawn(
             let match_converter =
                 MatchConverter::new(&*config_store, &*match_store, &builtin_matches);
 
-            let has_granted_capabilities = grant_linux_capabilities(use_evdev_backend);
+            let has_granted_capabilities = grant_linux_capabilities();
 
             // TODO: pass all the options
             let (detect_source, modifier_state_store, sequencer, key_state_store) =
                 super::engine::funnel::init_and_spawn(SourceCreationOptions {
-                    use_evdev: use_evdev_backend,
                     evdev_keyboard_rmlvo: keyboard_layout_util::generate_detect_rmlvo(
                         &*config_manager.default(),
                     ),
@@ -145,15 +140,8 @@ pub fn initialize_and_spawn(
             let ipc_event_source =
                 super::engine::funnel::ipc::IpcEventSource::new(ipc_event_receiver, &sequencer);
             let ui_source = super::engine::funnel::ui::UISource::new(ui_event_receiver, &sequencer);
-            let secure_input_source = super::engine::funnel::secure_input::SecureInputSource::new(
-                secure_input_receiver,
-                &sequencer,
-            );
-            let mut sources: Vec<&dyn espanso_engine::funnel::Source> =
+            let sources: Vec<&dyn espanso_engine::funnel::Source> =
                 vec![&detect_source, &exit_source, &ui_source, &ipc_event_source];
-            if cfg!(target_os = "macos") {
-                sources.push(&secure_input_source);
-            }
             let funnel = espanso_engine::funnel::default(&sources);
 
             let rolling_matcher = RollingMatcherAdapter::new(
@@ -177,9 +165,9 @@ pub fn initialize_and_spawn(
             let multiplexer = MultiplexAdapter::new(&combined_match_cache, &*context);
 
             let injector = espanso_inject::get_injector(InjectorCreationOptions {
-                use_evdev: use_evdev_backend,
-                keyboard_state_provider: key_state_store
-                    .map(|store| Box::new(store) as Box<dyn KeyboardStateProvider>),
+                keyboard_state_provider: Some(
+                    Box::new(key_state_store) as Box<dyn KeyboardStateProvider>
+                ),
                 evdev_keyboard_rmlvo: keyboard_layout_util::generate_inject_rmlvo(
                     &*config_manager.default(),
                 ),
@@ -315,33 +303,25 @@ pub fn initialize_and_spawn(
     Ok(handle)
 }
 
-fn grant_linux_capabilities(use_evdev_backend: bool) -> bool {
-    if use_evdev_backend {
-        if crate::capabilities::can_use_capabilities() {
-            debug!("using linux capabilities to grant permissions needed by EVDEV backend");
-            if let Err(err) = crate::capabilities::grant_capabilities() {
-                error!("unable to grant CAP_DAC_OVERRIDE capability: {err}");
-                false
-            } else {
-                debug!("successfully granted permissions using capabilities");
-                true
-            }
-        } else {
-            warn!("EVDEV backend is being used, but without enabling linux capabilities.");
-            warn!("  Although you CAN run espanso EVDEV backend as root, it's not recommended due");
-            warn!(
-        "  to security reasons. Espanso supports linux capabilities to limit the attack surface"
-      );
-            warn!(
-                "  area by only leveraging on the CAP_DAC_OVERRIDE capability (needed to work with"
-            );
-            warn!(
-                "  /dev/input/* devices to detect and inject text) and disabling it as soon as the"
-            );
-            warn!("  initial setup is completed.");
+fn grant_linux_capabilities() -> bool {
+    if crate::capabilities::can_use_capabilities() {
+        debug!("using linux capabilities to grant permissions needed by EVDEV backend");
+        if let Err(err) = crate::capabilities::grant_capabilities() {
+            error!("unable to grant CAP_DAC_OVERRIDE capability: {err}");
             false
+        } else {
+            debug!("successfully granted permissions using capabilities");
+            true
         }
     } else {
+        warn!("EVDEV backend is being used, but without enabling linux capabilities.");
+        warn!("  Although you CAN run espanso EVDEV backend as root, it's not recommended due");
+        warn!(
+        "  to security reasons. Espanso supports linux capabilities to limit the attack surface"
+      );
+        warn!("  area by only leveraging on the CAP_DAC_OVERRIDE capability (needed to work with");
+        warn!("  /dev/input/* devices to detect and inject text) and disabling it as soon as the");
+        warn!("  initial setup is completed.");
         false
     }
 }

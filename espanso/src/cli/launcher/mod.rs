@@ -30,8 +30,6 @@ use super::{CliModule, CliModuleArgs};
 
 mod accessibility;
 mod daemon;
-#[cfg(feature = "modulo")]
-mod edition_check;
 mod util;
 
 pub fn new() -> CliModule {
@@ -75,43 +73,14 @@ fn launcher_main(args: CliModuleArgs) -> i32 {
     let is_legacy_version_page_enabled = false;
     let is_legacy_version_running_handler = Box::new(util::is_legacy_version_running);
 
-    let (is_wrong_edition_page_enabled, wrong_edition_detected_os) =
-        edition_check::is_wrong_edition();
+    let is_wrong_edition_page_enabled = false;
+    let wrong_edition_detected_os = espanso_modulo::wizard::DetectedOS::Unknown;
 
     let is_migrate_page_enabled = false;
     let backup_and_migrate_handler = Box::new(move || MigrationResult::Success);
 
-    let is_auto_start_page_enabled =
-        !preferences.has_selected_auto_start_option() && !cfg!(target_os = "linux");
-    let preferences_clone = preferences.clone();
-    let auto_start_handler = Box::new(move |auto_start| {
-        preferences_clone.set_has_selected_auto_start_option(true);
-
-        if auto_start {
-            match util::configure_auto_start(true) {
-                Ok(()) => true,
-                Err(error) => {
-                    eprintln!("Service register returned error: {error}");
-                    false
-                }
-            }
-        } else {
-            true
-        }
-    });
-
-    let is_add_path_page_enabled =
-        if cfg!(not(target_os = "linux")) && !preferences.has_completed_wizard() {
-            if cfg!(target_os = "macos") {
-                !crate::path::is_espanso_in_path()
-            } else if paths.is_portable_mode {
-                false
-            } else {
-                !crate::path::is_espanso_in_path()
-            }
-        } else {
-            false
-        };
+    let is_auto_start_page_enabled = false;
+    let is_add_path_page_enabled = false;
     let add_to_path_handler = Box::new(move || match util::add_espanso_to_path() {
         Ok(()) => true,
         Err(error) => {
@@ -120,11 +89,7 @@ fn launcher_main(args: CliModuleArgs) -> i32 {
         }
     });
 
-    let is_accessibility_page_enabled = if cfg!(target_os = "macos") {
-        !accessibility::is_accessibility_enabled()
-    } else {
-        false
-    };
+    let is_accessibility_page_enabled = false;
     let is_accessibility_enabled_handler = Box::new(accessibility::is_accessibility_enabled);
     let enable_accessibility_handler = Box::new(move || {
         accessibility::prompt_enable_accessibility();
@@ -168,7 +133,7 @@ fn launcher_main(args: CliModuleArgs) -> i32 {
             handlers: WizardHandlers {
                 is_legacy_version_running: Some(is_legacy_version_running_handler),
                 backup_and_migrate: Some(backup_and_migrate_handler),
-                auto_start: Some(auto_start_handler),
+                auto_start: None,
                 add_to_path: Some(add_to_path_handler),
                 enable_accessibility: Some(enable_accessibility_handler),
                 is_accessibility_enabled: Some(is_accessibility_enabled_handler),

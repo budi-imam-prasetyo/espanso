@@ -74,14 +74,6 @@ impl Extension for ScriptExtension {
                 if arg.contains("%PACKAGES%") {
                     *arg = arg.replace("%PACKAGES%", &self.packages_path.to_string_lossy());
                 }
-
-                // On Windows, correct paths separators
-                if cfg!(target_os = "windows") {
-                    let path = PathBuf::from(&arg);
-                    if path.exists() {
-                        *arg = path.to_string_lossy().to_string();
-                    }
-                }
             }
 
             let mut command = Command::new(&args[0]);
@@ -89,9 +81,6 @@ impl Extension for ScriptExtension {
             for (key, value) in super::util::convert_to_env_variables(scope) {
                 command.env(key, value);
             }
-
-            // Set the OS-specific flags
-            super::util::set_command_flags(&mut command);
 
             let output = if args.len() > 1 {
                 command.args(&args[1..]).output()
@@ -180,7 +169,6 @@ mod tests {
     use std::collections::HashMap;
 
     use super::*;
-    #[cfg(not(target_os = "windows"))]
     use crate::Scope;
 
     fn get_extension() -> ScriptExtension {
@@ -188,7 +176,6 @@ mod tests {
     }
 
     #[test]
-    #[cfg(not(target_os = "windows"))]
     fn basic() {
         let extension = get_extension();
 
@@ -211,7 +198,6 @@ mod tests {
     }
 
     #[test]
-    #[cfg(not(target_os = "windows"))]
     fn basic_no_trim() {
         let extension = get_extension();
 
@@ -227,27 +213,17 @@ mod tests {
         ]
         .into_iter()
         .collect::<Params>();
-        if cfg!(target_os = "windows") {
-            assert_eq!(
-                extension
-                    .calculate(&crate::Context::default(), &HashMap::default(), &param)
-                    .into_success()
-                    .unwrap(),
-                ExtensionOutput::Single("hello world\r\n".to_string())
-            );
-        } else {
-            assert_eq!(
-                extension
-                    .calculate(&crate::Context::default(), &HashMap::default(), &param)
-                    .into_success()
-                    .unwrap(),
-                ExtensionOutput::Single("hello world\n".to_string())
-            );
-        }
+
+        assert_eq!(
+            extension
+                .calculate(&crate::Context::default(), &HashMap::default(), &param)
+                .into_success()
+                .unwrap(),
+            ExtensionOutput::Single("hello world\n".to_string())
+        );
     }
 
     #[test]
-    #[cfg(not(target_os = "windows"))]
     fn var_injection() {
         let extension = get_extension();
 
@@ -289,7 +265,6 @@ mod tests {
     }
 
     #[test]
-    #[cfg(not(target_os = "windows"))]
     fn exit_error() {
         let extension = get_extension();
 
@@ -310,7 +285,6 @@ mod tests {
     }
 
     #[test]
-    #[cfg(not(target_os = "windows"))]
     fn ignore_error() {
         let extension = get_extension();
 

@@ -1,0 +1,65 @@
+{
+  "added": [
+    [
+      "espanso",
+      "3.0.0-dev.2"
+    ]
+  ],
+  "removed": [
+    [
+      "dunce",
+      "1.0.1"
+    ],
+    [
+      "espanso",
+      "3.0.0-dev.1"
+    ],
+    [
+      "espanso-automation",
+      "0.1.0"
+    ]
+  ],
+  "linux_graphs": {
+    "rustls": {
+      "unique_packages": 317,
+      "foreign_platform_packages": [],
+      "command": [
+        "cargo",
+        "tree",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-p",
+        "espanso",
+        "--edges",
+        "normal,build",
+        "--prefix",
+        "none",
+        "--format",
+        "{p}",
+        "--no-default-features",
+        "--features",
+        "modulo,vendored-tls"
+      ]
+    },
+    "default": {
+      "unique_packages": 316,
+      "foreign_platform_packages": [],
+      "command": [
+        "cargo",
+        "tree",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-p",
+        "espanso",
+        "--edges",
+        "normal,build",
+        "--prefix",
+        "none",
+        "--format",
+        "{p}"
+      ]
+    }
+  }
+}

@@ -76,13 +76,6 @@ pub trait Config: Send + Sync {
     // This should follow this format: CTRL+SHIFT+V
     fn paste_shortcut(&self) -> Option<String>;
 
-    // NOTE: This is only relevant on Linux under X11 environments
-    // Switch to a slower (but sometimes more supported) way of injecting
-    // key events based on XTestFakeKeyEvent instead of XSendEvent.
-    // From my experiements, disabling fast inject becomes particularly slow when
-    // using the Gnome desktop environment.
-    fn disable_x11_fast_inject(&self) -> bool;
-
     // Defines the key that disables/enables espanso when double pressed
     fn toggle_key(&self) -> Option<ToggleKey>;
 
@@ -147,9 +140,6 @@ pub trait Config: Send + Sync {
     // Note: currently not working on Linux
     fn show_icon(&self) -> bool;
 
-    // If false, avoid showing the `SecureInput`` notification on macOS
-    fn secure_input_notification(&self) -> bool;
-
     // Stats: if false, disable recording expansions statistics.
     fn stats_enabled(&self) -> bool;
 
@@ -178,21 +168,9 @@ pub trait Config: Send + Sync {
     // not be targeted to the right application.
     fn post_search_delay(&self) -> usize;
 
-    // If enabled, Espanso emulates the Alt Code feature available on Windows
+    // If enabled, emulate Alt+numpad character codes
     // (keeping ALT pressed and then typing a char code with the numpad).
-    // This feature is necessary on Windows because the mechanism used by Espanso
-    // to intercept keystrokes disables the Windows' native Alt code functionality
-    // as a side effect.
-    // Because many users relied on this feature, we try to bring it back by emulating it.
     fn emulate_alt_codes(&self) -> bool;
-
-    // If true, use the `xclip` command to implement the clipboard instead of
-    // the built-in native module on X11.
-    fn x11_use_xclip_backend(&self) -> bool;
-
-    // If true, use an alternative injection backend based on the `xdotool` library.
-    // This might improve the situation for certain locales/layouts on X11.
-    fn x11_use_xdotool_backend(&self) -> bool;
 
     #[allow(clippy::elidable_lifetime_names)]
     fn is_match<'a>(&self, app: &AppProperties<'a>) -> bool;
@@ -211,7 +189,6 @@ pub trait Config: Send + Sync {
 
         preserve_clipboard: {:?}
         clipboard_threshold: {:?}
-        disable_x11_fast_inject: {}
         pre_paste_delay: {}
         paste_shortcut_event_delay: {}
         toggle_key: {:?}
@@ -228,12 +205,9 @@ pub trait Config: Send + Sync {
 
         show_icon: {:?}
         show_notifications: {:?}
-        secure_input_notification: {:?}
 
         max_regex_buffer_size: {:?}
 
-        x11_use_xclip_backend: {:?}
-        x11_use_xdotool_backend: {:?}
 
         match_paths: {:#?}
       ",
@@ -248,7 +222,6 @@ pub trait Config: Send + Sync {
 
           self.preserve_clipboard(),
           self.clipboard_threshold(),
-          self.disable_x11_fast_inject(),
           self.pre_paste_delay(),
           self.paste_shortcut_event_delay(),
           self.toggle_key(),
@@ -265,12 +238,9 @@ pub trait Config: Send + Sync {
 
           self.show_icon(),
           self.show_notifications(),
-          self.secure_input_notification(),
 
           self.max_regex_buffer_size(),
 
-          self.x11_use_xclip_backend(),
-          self.x11_use_xdotool_backend(),
 
           self.match_paths(),
         }

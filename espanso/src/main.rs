@@ -17,9 +17,11 @@
  * along with espanso.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#[cfg(not(target_os = "linux"))]
+compile_error!("Espanso supports Linux Wayland only");
+
 use std::path::PathBuf;
 
-#[allow(unused_imports)] // only used when wayland feature is enabled
 use std::process::Command;
 
 use clap::{App, AppSettings, Arg, ArgMatches, ErrorKind, SubCommand};
@@ -48,7 +50,6 @@ mod ipc;
 mod lock;
 #[macro_use]
 mod logging;
-mod patch;
 mod path;
 mod preferences;
 mod util;
@@ -72,9 +73,12 @@ static CLI_HANDLERS: LazyLock<Vec<CliModule>> = LazyLock::new(|| {
         cli::package::new(),
         cli::match_cli::new(),
         cli::cmd::new(),
-        cli::automation::new(),
     ]
 });
+
+fn is_wayland_session(session_type: Option<&str>, has_wayland_socket: bool) -> bool {
+    session_type != Some("x11") && (session_type == Some("wayland") || has_wayland_socket)
+}
 
 fn main() {
     match util::attach_console() {
@@ -89,7 +93,7 @@ fn main() {
     .version(VERSION)
     .long_version(VERSION)
     .author("Federico Terzi and the espanso contributors")
-    .about("A Privacy-first, Cross-platform Text Expander")
+    .about("A Privacy-first, Linux Wayland Text Expander")
     .arg(
       Arg::with_name("v")
         .short('v')
@@ -130,19 +134,6 @@ fn main() {
         .subcommand(SubCommand::with_name("unregister").about("Remove 'espanso' command from PATH"))
         .about("Add or remove the 'espanso' command from the PATH"),
     )
-    .subcommand(SubCommand::with_name("automation")
-        .about("Validate or explicitly execute bounded keyboard automation; never captures global typing")
-        .subcommand(SubCommand::with_name("doctor").about("Report live portal/backend capabilities without requesting input permission"))
-        .subcommand(SubCommand::with_name("check").about("Validate actions without opening any input backend")
-            .arg(Arg::with_name("file").long("file").takes_value(true).conflicts_with("trigger"))
-            .arg(Arg::with_name("trigger").long("trigger").takes_value(true)))
-        .subcommand(SubCommand::with_name("run").about("Execute after explicit backend authorization; expansion workers must be stopped")
-            .arg(Arg::with_name("file").long("file").takes_value(true).conflicts_with("trigger"))
-            .arg(Arg::with_name("trigger").long("trigger").takes_value(true))
-            .arg(Arg::with_name("backend").long("backend").takes_value(true).possible_values(["auto", "portal", "x11"]).default_value("auto"))
-            .arg(Arg::with_name("follow-focus").long("follow-focus").help("Explicitly accept that portal input follows focus and cannot monitor physical typing"))
-            .arg(Arg::with_name("timeout").long("timeout").takes_value(true).default_value("10000"))
-            .arg(Arg::with_name("start-delay").long("start-delay").takes_value(true).default_value("0"))))
     .subcommand(SubCommand::with_name("cmd")
         .about("Send a command to the espanso daemon.")
         .subcommand(SubCommand::with_name("enable")
@@ -540,6 +531,19 @@ SubCommand::with_name("install")
     }
 
     if let Some(handler) = handler {
+        if matches!(
+            handler.subcommand.as_str(),
+            "launcher" | "daemon" | "worker"
+        ) && !is_wayland_session(
+            std::env::var("XDG_SESSION_TYPE").ok().as_deref(),
+            std::env::var_os("WAYLAND_DISPLAY").is_some()
+                || std::env::var_os("WAYLAND_SOCKET").is_some(),
+        ) {
+            eprintln!(
+                "this Espanso build requires a Wayland session; X11 sessions are unsupported"
+            );
+            std::process::exit(2);
+        }
         let log_proxy = FileProxy::new();
         if handler.enable_logs {
             let config = ConfigBuilder::new()
@@ -630,7 +634,6 @@ SubCommand::with_name("install")
         }
 
         // try to invoke `kdotool` to see if you have it or not.
-        #[cfg(feature = "wayland")]
         if Command::new("kdotool")
             .arg("getactivewindow")
             .arg("getwindowclassname")
@@ -651,7 +654,7 @@ SubCommand::with_name("install")
     } else {
         // No handler at this point means subcommand was not provided. Could also use clap's
         // `arg_required_else_help`, but that makes it more difficult to handle launching from app
-        // bundle on macos, which will not have a subcommand specified.
+        // without an explicit subcommand.
         clap_instance.print_help().expect("unable to print help");
         std::process::exit(1);
     }
@@ -738,6 +741,14 @@ fn preprocess_aliases(mut args: Vec<String>) -> Vec<String> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn wayland_session_gate_rejects_x11_and_unknown_headless_sessions() {
+        assert!(super::is_wayland_session(Some("wayland"), false));
+        assert!(super::is_wayland_session(None, true));
+        assert!(!super::is_wayland_session(Some("x11"), true));
+        assert!(!super::is_wayland_session(Some("x11"), false));
+        assert!(!super::is_wayland_session(None, false));
+    }
     use super::preprocess_aliases;
 
     #[test]

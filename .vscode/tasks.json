@@ -3,10 +3,11 @@
   "tasks": [
     {
       "label": "cargo build binary debug",
-      "detail": "builds the debug X11 version: modulo, native-tls",
+      "detail": "builds the debug Wayland version: modulo, native-tls",
       "type": "cargo",
       "command": "build",
       "args": [
+        "--locked",
         "--manifest-path",
         "espanso/Cargo.toml",
         "-p",
@@ -15,7 +16,9 @@
         "--features",
         "modulo native-tls"
       ],
-      "problemMatcher": ["$rustc"],
+      "problemMatcher": [
+        "$rustc"
+      ],
       "group": {
         "kind": "build",
         "isDefault": true
@@ -23,10 +26,11 @@
     },
     {
       "label": "cargo build binary release",
-      "detail": "builds the release X11 version: modulo, native-tls",
+      "detail": "builds the release Wayland version: modulo, native-tls",
       "type": "cargo",
       "command": "build",
       "args": [
+        "--locked",
         "--release",
         "--manifest-path",
         "espanso/Cargo.toml",
@@ -36,48 +40,9 @@
         "--features",
         "modulo native-tls"
       ],
-      "problemMatcher": ["$rustc"],
-      "group": {
-        "kind": "build",
-        "isDefault": true
-      }
-    },
-    {
-      "label": "cargo build binary Wayland debug",
-      "detail": "builds the debug Wayland version: modulo, native-tls",
-      "type": "cargo",
-      "command": "build",
-      "args": [
-        "--manifest-path",
-        "espanso/Cargo.toml",
-        "-p",
-        "espanso",
-        "--no-default-features",
-        "--features",
-        "wayland modulo native-tls"
+      "problemMatcher": [
+        "$rustc"
       ],
-      "problemMatcher": ["$rustc"],
-      "group": {
-        "kind": "build",
-        "isDefault": true
-      }
-    },
-    {
-      "label": "cargo build binary Wayland release",
-      "detail": "builds the release Wayland version: modulo, native-tls",
-      "type": "cargo",
-      "command": "build",
-      "args": [
-        "--release",
-        "--manifest-path",
-        "espanso/Cargo.toml",
-        "-p",
-        "espanso",
-        "--no-default-features",
-        "--features",
-        "wayland modulo native-tls"
-      ],
-      "problemMatcher": ["$rustc"],
       "group": {
         "kind": "build",
         "isDefault": true
@@ -87,7 +52,9 @@
       "label": "rust: cargo test",
       "type": "cargo",
       "command": "test",
-      "problemMatcher": ["$rustc"],
+      "problemMatcher": [
+        "$rustc"
+      ],
       "group": {
         "kind": "test",
         "isDefault": true
@@ -111,144 +78,17 @@
       "command": "clippy",
       "label": "clippy",
       "detail": "run cargo clippy for all targets",
-      "problemMatcher": ["$rustc"],
-      "args": ["--workspace", "--all-targets", "--no-deps"],
-      "group": {
-        "kind": "none"
-      }
-    },
-    {
-      "label": "Windows: build-windows-resources",
-      "type": "process",
-      "command": "pwsh",
-      "detail": "build the windows resources",
-      "problemMatcher": [],
-      "args": ["${workspaceFolder}/scripts/build_windows_resources.ps1"],
-      "options": {
-        "env": {
-          "EXEC_PATH": "target/debug/espanso.exe"
-        }
-      },
-      "group": {
-        "kind": "none"
-      }
-    },
-    {
-      "label": "Windows: build-windows-portable",
-      "type": "process",
-      "command": "pwsh",
-      "detail": "build the windows portable",
-      "dependsOn": ["Windows: build-windows-resources"],
-      "problemMatcher": [],
-      "args": ["${workspaceFolder}/scripts/build_windows_portable.ps1"],
-      "group": {
-        "kind": "none"
-      }
-    },
-    {
-      "label": "Windows: build-windows-installer",
-      "type": "process",
-      "command": "pwsh",
-      "detail": "build the windows installer",
-      "problemMatcher": [],
-      "dependsOrder": "sequence",
-      "dependsOn": ["Windows: build-windows-resources"],
-      "args": ["${workspaceFolder}/scripts/build_windows_installer.ps1"],
-      "group": {
-        "kind": "none"
-      }
-    },
-    {
-      "label": "Windows build-windows-all",
-      "type": "process",
-      "command": "echo",
-      "detail": "build the windows portable and installer",
-      "dependsOn": [
-        "Windows: build-windows-portable",
-        "Windows: build-windows-installer"
+      "problemMatcher": [
+        "$rustc"
       ],
-      "dependsOrder": "sequence",
-      "args": ["Done!"],
-      "group": {
-        "kind": "none"
-      }
-    },
-    {
-      "label": "macOS: release-build-arm-binary",
-      "type": "process",
-      "command": "cargo",
-      "detail": "build the macOS arm binary",
-      "options": {
-        "env": {
-          "BUILD_ARCH": "aarch64-apple-darwin"
-        }
-      },
-      "problemMatcher": ["$rustc"],
       "args": [
-        "build",
-        "-p",
-        "espanso",
-        "--target=aarch64-apple-darwin",
-        "--release",
-        "--no-default-features",
-        "--features=native-tls,modulo"
+        "--workspace",
+        "--all-targets",
+        "--no-deps"
       ],
       "group": {
         "kind": "none"
       }
-    },
-    {
-      "label": "macOS: release-build-x86-binary",
-      "type": "process",
-      "command": "cargo",
-      "detail": "build the macOS x86 binary",
-      "options": {
-        "env": {
-          "BUILD_ARCH": "x86_64-apple-darwin"
-        }
-      },
-      "problemMatcher": ["$rustc"],
-      "args": [
-        "build",
-        "-p",
-        "espanso",
-        "--target=x86_64-apple-darwin",
-        "--release",
-        "--no-default-features",
-        "--features=native-tls,modulo"
-      ],
-      "group": {
-        "kind": "none"
-      }
-    },
-    {
-      "label": "macOS: create .zip file containing Espanso.app",
-      "type": "process",
-      "detail": "creates the zip file to sign",
-      "command": "ditto",
-      "args": [
-        "-c",
-        "-k",
-        "--sequesterRsrc",
-        "--keepParent",
-        "target/mac/Espanso.app",
-        "Espanso-Mac-Universal.zip"
-      ],
-      "dependsOn": ["macOS: create-universal-bundle"],
-      "problemMatcher": []
-    },
-    {
-      "label": "macOS: create-universal-bundle",
-      "type": "process",
-      "command": "bash",
-      "detail": "creates the macOS universal bundle",
-      "problemMatcher": [],
-      "args": ["${workspaceFolder}/scripts/create_bundle.sh"],
-      "dependsOn": [
-        "macOS: release-build-x86-binary",
-        "macOS: release-build-arm-binary"
-      ],
-      "dependsOrder": "sequence"
     },
     {
       "label": "give excecution permissions: create AppImage.sh",
@@ -269,7 +109,9 @@
         "kind": "none"
       },
       "problemMatcher": [],
-      "dependsOn": ["give excecution permissions: create AppImage.sh"]
+      "dependsOn": [
+        "give excecution permissions: create AppImage.sh"
+      ]
     },
     {
       "label": "Build .deb package",
@@ -318,7 +160,9 @@
         "espanso-ubuntu",
         "espanso/.github/scripts/ubuntu/build_deb.sh"
       ],
-      "dependsOn": ["Build .deb - Docker image"]
+      "dependsOn": [
+        "Build .deb - Docker image"
+      ]
     }
   ]
 }

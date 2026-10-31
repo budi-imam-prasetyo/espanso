@@ -36,11 +36,8 @@ pub struct ClipboardParams {
     pub pre_paste_delay: usize,
     pub paste_shortcut_event_delay: usize,
     pub paste_shortcut: Option<String>,
-    pub disable_x11_fast_inject: bool,
     pub restore_clipboard: bool,
     pub restore_clipboard_delay: usize,
-    pub x11_use_xclip_backend: bool,
-    pub x11_use_xdotool_backend: bool,
 }
 
 pub struct ClipboardInjectorAdapter<'a> {
@@ -80,23 +77,15 @@ impl<'a> ClipboardInjectorAdapter<'a> {
 
         let combination = if let Some(custom_combination) = custom_combination {
             custom_combination
-        } else if cfg!(target_os = "macos") {
-            vec![Key::Meta, Key::V]
-        } else if cfg!(target_os = "linux") && cfg!(feature = "wayland") {
-            // Because on Wayland we currently don't have app-specific configs (and therefore no patches)
-            // we switch to the more supported SHIFT+INSERT combination
-            // See: https://github.com/espanso/espanso/issues/899
-            vec![Key::Shift, Key::Insert]
         } else {
-            vec![Key::Control, Key::V]
+            // Preserve the existing Wayland default; paste_shortcut can override it.
+            vec![Key::Shift, Key::Insert]
         };
 
         self.injector.send_key_combination(
             &combination,
             InjectionOptions {
                 delay: params.paste_shortcut_event_delay as i32,
-                disable_fast_inject: params.disable_x11_fast_inject,
-                x11_use_xdotool_fallback: params.x11_use_xdotool_backend,
                 ..Default::default()
             },
         )?;
@@ -119,10 +108,7 @@ impl<'a> ClipboardInjectorAdapter<'a> {
     }
 
     fn get_operation_options(&self) -> ClipboardOperationOptions {
-        let params = self.params_provider.get();
-        ClipboardOperationOptions {
-            use_xclip_backend: params.x11_use_xclip_backend,
-        }
+        ClipboardOperationOptions::default()
     }
 }
 

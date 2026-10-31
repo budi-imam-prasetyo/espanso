@@ -452,9 +452,9 @@ pub mod tests {
         create_dir_all(&config_dir).unwrap();
 
         callback(
-            &dunce::canonicalize(dir.path()).unwrap(),
-            &dunce::canonicalize(match_dir).unwrap(),
-            &dunce::canonicalize(config_dir).unwrap(),
+            &std::fs::canonicalize(dir.path()).unwrap(),
+            &std::fs::canonicalize(match_dir).unwrap(),
+            &std::fs::canonicalize(config_dir).unwrap(),
         );
     }
 

@@ -40,7 +40,6 @@ mod daemon_monitor;
 mod engine;
 mod ipc;
 mod match_cache;
-mod secure_input;
 mod stats_recorder;
 mod ui;
 
@@ -82,12 +81,6 @@ fn worker_main(args: CliModuleArgs) -> i32 {
 
     // TODO: show config loading errors in a GUI, if any
 
-    let use_evdev_backend = if cfg!(feature = "wayland") {
-        true
-    } else {
-        std::env::var("USE_EVDEV").unwrap_or_else(|_| "false".to_string()) == "true"
-    };
-
     let icon_paths =
         crate::icon::load_icon_paths(&paths.runtime).expect("unable to initialize icons");
 
@@ -122,7 +115,6 @@ fn worker_main(args: CliModuleArgs) -> i32 {
     let (engine_exit_notify, engine_exit_receiver) = unbounded();
     let (ipc_event_notify, ipc_event_receiver) = unbounded();
     let (engine_ui_event_sender, engine_ui_event_receiver) = unbounded();
-    let (engine_secure_input_sender, engine_secure_input_receiver) = unbounded();
 
     // Initialize the engine on another thread and start it
     let engine_handle = engine::initialize_and_spawn(
@@ -132,8 +124,6 @@ fn worker_main(args: CliModuleArgs) -> i32 {
         remote,
         engine_exit_receiver,
         engine_ui_event_receiver,
-        engine_secure_input_receiver,
-        use_evdev_backend,
         start_reason,
         ipc_event_receiver,
     )
@@ -151,9 +141,6 @@ fn worker_main(args: CliModuleArgs) -> i32 {
         daemon_monitor::initialize_and_spawn(&paths.runtime, engine_exit_notify)
             .expect("unable to initialize daemon monitor thread");
     }
-
-    secure_input::initialize_and_spawn(engine_secure_input_sender)
-        .expect("unable to initialize secure input watcher");
 
     eventloop
         .run(Box::new(move |event| {

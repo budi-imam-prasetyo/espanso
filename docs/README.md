@@ -1,3 +1,7 @@
+> Current fork: Linux Wayland only. The developer book below is historical
+> upstream material; use the [root README](../README.md) and
+> [current change report](WAYLAND_ONLY.md) for supported behavior.
+
 # Espanso Developer docs
 
 This fork targets **Linux only**. Use the current [Linux build/test guide](../README.md#linux-fork-support-and-development)

@@ -24,11 +24,6 @@ use log::{debug, error, warn};
 const WATCHER_INTERVAL: u64 = 1000;
 
 pub fn initialize_and_spawn(watcher_notify: Sender<()>) -> Result<()> {
-    // On Windows and macOS we don't need to restart espanso when the layout changes
-    if !cfg!(target_os = "linux") {
-        return Ok(());
-    }
-
     std::thread::Builder::new()
         .name("keyboard_layout_watcher".to_string())
         .spawn(move || {

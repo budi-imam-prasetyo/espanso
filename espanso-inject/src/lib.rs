@@ -22,14 +22,8 @@ use log::info;
 
 pub mod keys;
 
-#[cfg(target_os = "linux")]
-#[cfg(not(feature = "wayland"))]
-mod x11;
-
-#[cfg(target_os = "linux")]
 mod evdev;
 
-#[cfg(target_os = "linux")]
 mod linux;
 
 pub trait Injector {
@@ -44,29 +38,16 @@ pub struct InjectionOptions {
     // Delay between injected events
     pub delay: i32,
 
-    // Use original libxdo methods instead of patched version
-    // using XSendEvent rather than XTestFakeKeyEvent
-    // NOTE: Only relevant on X11 linux systems.
-    pub disable_fast_inject: bool,
-
     // Used to set a modifier-specific delay.
     // NOTE: Only relevant on Wayland systems.
     pub evdev_modifier_delay: u32,
-
-    // If true, use the xdotool fallback to perform the expansions.
-    // NOTE: Only relevant on Linux-X11 systems.
-    pub x11_use_xdotool_fallback: bool,
 }
 
 impl Default for InjectionOptions {
     fn default() -> Self {
-        let default_delay = i32::from(cfg!(feature = "wayland"));
-
         Self {
-            delay: default_delay,
-            disable_fast_inject: false,
+            delay: 1,
             evdev_modifier_delay: 10,
-            x11_use_xdotool_fallback: false,
         }
     }
 }
@@ -74,9 +55,6 @@ impl Default for InjectionOptions {
 #[allow(dead_code)]
 #[derive(Default)]
 pub struct InjectorCreationOptions {
-    // Only relevant in X11 Linux systems, use the EVDEV backend instead of X11.
-    pub use_evdev: bool,
-
     // Overwrite the list of modifiers to be scanned when
     // populating the evdev injector lookup maps
     pub evdev_modifiers: Option<Vec<u32>>,
@@ -112,18 +90,6 @@ pub trait KeyboardStateProvider {
     fn is_key_pressed(&self, code: u32) -> bool;
 }
 
-#[cfg(not(feature = "wayland"))]
-pub fn get_injector(options: InjectorCreationOptions) -> Result<Box<dyn Injector>> {
-    if options.use_evdev {
-        info!("using EVDEVInjector");
-        Ok(Box::new(evdev::EVDEVInjector::new(options)?))
-    } else {
-        info!("using X11ProxyInjector");
-        Ok(Box::new(x11::X11ProxyInjector::new()?))
-    }
-}
-
-#[cfg(feature = "wayland")]
 pub fn get_injector(options: InjectorCreationOptions) -> Result<Box<dyn Injector>> {
     info!("using EVDEVInjector");
     Ok(Box::new(evdev::EVDEVInjector::new(options)?))

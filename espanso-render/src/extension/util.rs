@@ -18,7 +18,7 @@
  */
 
 use crate::{ExtensionOutput, Scope};
-use std::{collections::HashMap, process::Command};
+use std::collections::HashMap;
 
 pub fn convert_to_env_variables(scope: &Scope) -> HashMap<String, String> {
     let mut output = HashMap::new();
@@ -39,10 +39,6 @@ pub fn convert_to_env_variables(scope: &Scope) -> HashMap<String, String> {
     }
 
     output
-}
-
-pub fn set_command_flags(_: &mut Command) {
-    // NOOP on Linux
 }
 
 #[cfg(test)]

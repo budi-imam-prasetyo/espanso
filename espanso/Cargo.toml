@@ -1,9 +1,9 @@
 [package]
 name = "espanso"
-version = "3.0.0-dev.1"
+version = "3.0.0-dev.2"
 authors = ["Federico Terzi <federicoterzi96@gmail.com>"]
 license = "GPL-3.0"
-description = "Linux Text Expander written in Rust"
+description = "Linux Wayland Text Expander written in Rust"
 readme = "../README.md"
 homepage = "https://espanso.org/"
 repository = "https://github.com/espanso/espanso"
@@ -19,22 +19,11 @@ default = ["modulo", "native-tls"]
 native-tls = ["espanso-package/default-tls"]
 vendored-tls = ["espanso-package/rustls-tls"]
 
-# If the wayland feature is enabled, all X11 dependencies will be dropped
-# and only methods suitable for Wayland will be used
-wayland = [
-    "espanso-automation/wayland",
-    "espanso-detect/wayland",
-    "espanso-inject/wayland",
-    "espanso-clipboard/wayland",
-    "espanso-info/wayland",
-]
-
 # Compile modulo and all its dependencies (including wxWidgets). If you don't
 # enable it, features like Forms and Search might not be available.
 modulo = ["espanso-modulo"]
 
 [dependencies]
-espanso-automation = { path = "../espanso-automation", features = ["runtime"] }
 espanso-detect = { path = "../espanso-detect" }
 espanso-ui = { path = "../espanso-ui" }
 espanso-inject = { path = "../espanso-inject" }
@@ -80,7 +69,8 @@ regex.workspace = true
 
 [package.metadata.deb]
 maintainer = "Auca Coyan <aucacoyan@gmail.com>"
-depends = "$auto"
+depends = ["wl-clipboard", "$auto"]
+maintainer-scripts = "scripts/debian/"
 section = "utility"
 license-file = ["../LICENSE", "1"]
 assets = [
@@ -101,11 +91,7 @@ assets = [
     ],
 ]
 # If not set uses the entire README as a description
-extended-description = "Linux Text Expander written in Rust"
-
-[package.metadata.deb.variants.wayland]
-depends = ["wl-clipboard", "$auto"]
-maintainer-scripts = "scripts/debian/"
+extended-description = "Linux Wayland Text Expander written in Rust"
 
 [package.metadata.generate-rpm]
 assets = [

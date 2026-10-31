@@ -1,0 +1,53 @@
+[
+  {
+    "name": "build-no-modulo",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "espanso",
+      "--target-dir",
+      "target/audit/wayland",
+      "--no-default-features",
+      "--features",
+      "vendored-tls"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 6.513030881000304
+  },
+  {
+    "name": "build-default",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "espanso",
+      "--target-dir",
+      "target/audit/wayland"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 7.686846462000176
+  },
+  {
+    "name": "build-restored-rustls",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "espanso",
+      "--target-dir",
+      "target/audit/wayland",
+      "--no-default-features",
+      "--features",
+      "modulo,vendored-tls"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 0.17311494699970353
+  }
+]

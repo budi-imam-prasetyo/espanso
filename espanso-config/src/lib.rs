@@ -51,6 +51,21 @@ pub fn load(base_path: &Path) -> Result<LoadableConfig> {
     non_fatal_errors.extend(non_fatal_config_errors);
     non_fatal_errors.extend(non_fatal_match_errors);
 
+    // Removed executable configuration must be diagnosed even by CLI commands
+    // that do not initialize logging. Preserve other nonfatal match behavior.
+    if non_fatal_errors
+        .iter()
+        .flat_map(|set| &set.errors)
+        .any(|record| {
+            matches!(
+                record.error.downcast_ref::<ConfigError>(),
+                Some(ConfigError::RemovedActions)
+            )
+        })
+    {
+        return Err(ConfigError::RemovedActions.into());
+    }
+
     Ok((
         Box::new(config_store),
         Box::new(match_store),
@@ -60,12 +75,35 @@ pub fn load(base_path: &Path) -> Result<LoadableConfig> {
 
 #[derive(Error, Debug)]
 pub enum ConfigError {
+    #[error("keyboard automation actions have been removed; use a text replacement match")]
+    RemovedActions,
     #[error("missing config directory")]
     MissingConfigDir(),
 }
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn removed_actions_are_a_fatal_sanitized_config_error() {
+        crate::util::tests::use_test_directory(|base, match_dir, config_dir| {
+            std::fs::write(config_dir.join("default.yml"), "").unwrap();
+            std::fs::write(
+                match_dir.join("base.yml"),
+                "matches:\n- trigger: ':old'\n  actions: [{type: text, value: private-secret}]",
+            )
+            .unwrap();
+            match super::load(base) {
+                Err(error) => {
+                    assert!(matches!(
+                        error.downcast_ref::<super::ConfigError>(),
+                        Some(super::ConfigError::RemovedActions)
+                    ));
+                    assert!(!format!("{error:#}").contains("private-secret"));
+                }
+                Ok(_) => panic!("removed automation must not be silently accepted"),
+            }
+        });
+    }
     use super::*;
     use crate::util::tests::use_test_directory;
     use config::AppProperties;

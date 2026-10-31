@@ -19,7 +19,6 @@
 
 mod linux;
 pub use linux::add_espanso_to_path;
-pub use linux::is_espanso_in_path;
 pub use linux::remove_espanso_from_path;
 
 use log::{debug, info};
@@ -33,8 +32,6 @@ pub struct Paths {
     pub config: PathBuf,
     pub runtime: PathBuf,
     pub packages: PathBuf,
-
-    pub is_portable_mode: bool,
 }
 
 pub fn resolve_paths(
@@ -82,14 +79,10 @@ pub fn resolve_paths(
         packages_dir
     };
 
-    let is_portable_mode =
-        is_portable_mode() && force_config_dir.is_none() && force_runtime_dir.is_none();
-
     Paths {
         config: config_dir,
         runtime: runtime_dir,
         packages: packages_dir,
-        is_portable_mode,
     }
 }
 

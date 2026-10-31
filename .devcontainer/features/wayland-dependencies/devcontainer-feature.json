@@ -1,0 +1,8 @@
+{
+  "name": "Espanso - Wayland dependencies",
+  "id": "espanso_wayland",
+  "version": "1.0.0",
+  "description": "A feature to install the required Wayland packages for Espanso",
+
+  "installsAfter": ["ghcr.io/devcontainers/features/common-utils"]
+}

@@ -22,10 +22,6 @@ use std::path::Path;
 use anyhow::Result;
 use log::info;
 
-#[cfg(not(feature = "wayland"))]
-mod x11;
-
-#[cfg(feature = "wayland")]
 mod wayland;
 
 pub trait Clipboard {
@@ -42,9 +38,7 @@ pub trait Clipboard {
 
 #[allow(dead_code)]
 #[derive(Default)]
-pub struct ClipboardOperationOptions {
-    pub use_xclip_backend: bool,
-}
+pub struct ClipboardOperationOptions {}
 
 #[allow(dead_code)]
 pub struct ClipboardOptions {
@@ -62,13 +56,6 @@ impl Default for ClipboardOptions {
     }
 }
 
-#[cfg(not(feature = "wayland"))]
-pub fn get_clipboard(_: ClipboardOptions) -> Result<Box<dyn Clipboard>> {
-    info!("using X11Clipboard");
-    Ok(Box::new(x11::X11Clipboard::new()?))
-}
-
-#[cfg(feature = "wayland")]
 pub fn get_clipboard(options: ClipboardOptions) -> Result<Box<dyn Clipboard>> {
     // TODO: On some Wayland compositors (currently sway), the "wlr-data-control" protocol
     // could enable the use of a much more efficient implementation relying on the "wl-clipboard-rs" crate.

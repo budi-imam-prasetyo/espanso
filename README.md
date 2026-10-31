@@ -1,6 +1,6 @@
 # ![Espanso Logo](images/espanso-dark.png#gh-dark-mode-only) ![Espanso Logo](images/espanso-light.png#gh-light-mode-only)
 
-> *A Linux-only Text Expander written in Rust*
+> *A Linux Wayland Text Expander written in Rust*
 
 ![GitHub release (latest by date)](https://img.shields.io/github/v/release/espanso/espanso)
 ![Maintenance](https://img.shields.io/badge/Maintained-yes-green.svg)
@@ -16,79 +16,62 @@
 | :----------------------------: | :-------------------------------------: |
 | ![example](images/example.gif) | ![example2025](images/example-2025.gif) |
 
-## Linux fork support and development
+## Linux Wayland support and development
 
-This fork targets Linux only. Windows and macOS support was removed in
-`7cca600a`; the next stable release is planned as **3.0.0**, with development
-version **3.0.0-dev.1**, because removing supported platforms is a breaking change.
-The upstream links below describe the original project and may include platforms
-this fork does not support.
+This fork supports **Linux Wayland only**. Windows, macOS and standalone X11
+sessions are unsupported. The current development version is **3.0.0-dev.2**;
+the next stable major remains 3.0.0. Upstream links and archived reports below
+may describe older versions with different platform support.
 
-Choose the build matching your session (`echo "$XDG_SESSION_TYPE"`). X11 and
-Wayland are separate compile-time backends; an X11 build does not become a native
-Wayland build under XWayland. Wayland remains experimental and requires access to
-input devices and `/dev/uinput`, `wl-copy`/`wl-paste`, and compositor-specific app
-information support. Global hotkeys are not implemented by the evdev backend.
-The Linux UI has no system tray implementation. Forms and Search require Modulo.
-Systemd is optional for unmanaged execution and required for managed services.
+Espanso focuses on text expansion: plain/regex matches, dynamic variables,
+shell/script extensions, clipboard insertion, Forms and Search. The separate
+keyboard automation feature, its `automation` CLI and `actions` match syntax
+have been removed. Existing action matches produce a migration diagnostic;
+convert them to text replacements or remove them.
 
-Build requirements: Rust/Cargo (tested with 1.95.0), a C/C++17 toolchain,
-libxkbcommon, and wxWidgets with `wx-config` for Modulo. X11 additionally needs
-Xlib, XCB, and XTest development libraries. Notifications require a D-Bus session
-and a notification service; Rust's Zbus backend does not link libdbus. Default TLS
-uses OpenSSL; the commands below select the existing Rustls feature, historically
-named `vendored-tls`. These names do not imply a bundled OpenSSL build.
+Detection uses EVDEV and text injection uses uinput. These require appropriate
+existing permissions for input devices and `/dev/uinput`; builds do not grant
+permissions or modify user groups. This is device-based Wayland support, not a
+compositor-mediated passive-input portal. Existing EVDEV hotkey filtering is retained. Backspace undo remains disabled
+on Wayland. No additional input permissions are granted.
+Clipboard operations require `wl-copy` and `wl-paste` (`wl-clipboard`).
+
+Active application information depends on the compositor and available tools
+(e.g. kdotool on KDE, wlrctl on supported compositors). Missing integration can
+limit app-specific filters. Keyboard layout discovery is compositor-dependent;
+set `keyboard_layout` explicitly if automatic detection cannot determine it.
+XWayland applications inside a Wayland session can still receive expansions via
+the compositor; this does not provide an X11 desktop backend.
+
+Build requirements: Rust/Cargo (tested with 1.95.0), C/C++17, libxkbcommon, and
+wxWidgets with `wx-config` for Modulo. Forms and Search require Modulo. The Linux
+UI has no system tray implementation. GTK/wxWidgets may retain transitive X11
+libraries for their UI; libxkbcommon/XKB keysyms remain necessary for Wayland
+keyboard layouts. Espanso has no direct Xlib/XTest/XCB/xdotool/xclip backend.
+Notifications use a D-Bus session. Systemd is optional for unmanaged execution.
+Default TLS uses OpenSSL; `vendored-tls` is the historical name for Rustls support.
 
 ```sh
-# X11, including Forms and Search
+# Wayland is unconditional; there is no --features wayland switch.
 cargo build --locked --release -p espanso --no-default-features --features modulo,vendored-tls
-# Wayland: use a separate output directory to keep both binaries
-cargo build --locked --release -p espanso --no-default-features --features modulo,vendored-tls,wayland --target-dir target/wayland
-# Unit and IPC tests, including the Modulo parser
 cargo test --locked --workspace --no-default-features --features espanso/modulo,espanso/vendored-tls
-# Add espanso/wayland to test the Wayland build
 cargo fmt --all -- --check
 cargo clippy --locked --workspace --all-targets --no-default-features --features espanso/modulo,espanso/vendored-tls -- -D warnings
-bash scripts/test_xdo_memory.sh
+python3 scripts/check_wayland_only.py --binary target/release/espanso --output /tmp/wayland-only.json
 ```
 
-The audit ran on CachyOS x86_64 GNU/Linux with X11 integration tested in Xvfb.
-Ubuntu X11/Wayland and Ubuntu ARM64 are configured in CI; this audit does not
-certify those distributions, native Wayland input, ARM64, musl, or every desktop
-environment. Config/runtime/package paths can be isolated with
-`ESPANSO_CONFIG_DIR`, `ESPANSO_RUNTIME_DIR`, and `ESPANSO_PACKAGE_DIR`.
-Existing portable and legacy Linux configuration paths remain supported.
+Config/runtime/package paths can be isolated with `ESPANSO_CONFIG_DIR`,
+`ESPANSO_RUNTIME_DIR`, and `ESPANSO_PACKAGE_DIR`. Legacy configuration flags for
+X11 backends and macOS Secure Input are no longer active. `apply_patch` is a
+legacy setting with no built-in Wayland application patches. OS filters remain so
+imported packages can exclude foreign-platform configurations; Linux-capable
+shells, including optional native `pwsh`, remain supported.
 
-See the [audit](docs/audit/AUDIT.md), [test report](docs/audit/TESTS.md), and
-[reproducible benchmark instructions and results](docs/audit/BENCHMARKS.md).
-Dependency advisories and known runtime limitations remain open; see the audit
-before treating this development version as release-ready.
-
-### Explicit keyboard automation and Wayland portals
-
-The development build adds `espanso automation doctor`, `check`, and `run` with
-validated text, key, shortcut, delay, balanced key-down/up and bounded repeat
-actions. Named `actions` matches are invoked explicitly with `run --trigger`;
-typing their trigger does not execute them. Existing expansion matches keep
-using the existing workers.
-
-On Wayland, automation uses the RemoteDesktop portal's keyboard permission
-dialog and requires `--follow-focus`, acknowledging that the portal cannot
-verify the target window or concurrent physical input. It does not provide
-passive global text capture. On X11, a dedicated XTest connection checks focus,
-layout and pressed-key snapshots. Overlapping jobs and potentially observing
-expansion workers are rejected. No input-device permissions are granted.
-
-```sh
-espanso automation doctor
-espanso automation check --file docs/wayland/examples/workflow.yml
-# Stop expansion workers, review the workflow, then authorize in the desktop dialog:
-espanso automation run --file docs/wayland/examples/workflow.yml --backend portal --follow-focus --start-delay 3000
-```
-
-See [setup, syntax, capability matrix and security limitations](docs/wayland/README.md)
-and [test/benchmark evidence](docs/wayland/RESULTS.md). This does not replace
-legacy EVDEV Wayland expansion or certify all requested desktop integrations.
+See the [Wayland-only change and verification report](docs/WAYLAND_ONLY.md).
+The earlier [Linux audit](docs/audit/AUDIT.md) and
+[automation experiment](docs/wayland/RESULTS.md) are historical snapshots from
+before this cleanup. Their old X11/automation measurements are not current
+support claims. Dependency advisories remain tracked in those reports.
 
 ## Quick Links
 
@@ -109,7 +92,7 @@ This is useful in many ways:
 
 ## Key Features
 
-* Linux desktop support with separate X11 and experimental Wayland builds
+* Linux Wayland desktop support
 * Privacy-first (100% local, no tracking)
 * Works with almost **any program**
 * **Emoji** support 😄

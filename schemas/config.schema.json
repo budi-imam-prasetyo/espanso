@@ -21,7 +21,11 @@
     "filter_os": {
       "description": "OS specific filter",
       "type": "string",
-      "enum": ["linux", "macos", "windows"]
+      "enum": [
+        "linux",
+        "macos",
+        "windows"
+      ]
     },
     "extra_includes": {
       "type": "array",
@@ -96,7 +100,7 @@
       "type": "string"
     },
     "show_icon": {
-      "description": "Hide the Espanso status icon on the macOS menu bar or the Windows system tray",
+      "description": "Reserved status icon option; a Linux system tray is not implemented.",
       "type": "boolean"
     },
     "show_notifications": {
@@ -122,11 +126,6 @@
         "RIGHT_META"
       ]
     },
-    "win32_exclude_orphan_events": {
-      "description": "If true, filter out keyboard events without an explicit HID device source on Windows. This is needed to filter out the software-generated events, including those from Espanso, but might need to be disabled when using some software-level keyboards. Disabling this option might conflict with the undo feature.",
-      "default": true,
-      "type": "boolean"
-    },
     "win32_keyboard_layout_cache_interval": {
       "description": "The maximum interval (in milliseconds) for which a keyboard layout can be cached. If switching often between different layouts, you could lower this amount to avoid the \"lost detection\" effect described in this issue: https://github.com/federico-terzi/espanso/issues/745.",
       "type": "number",
@@ -147,11 +146,15 @@
     "apply_patch": {
       "type": "boolean",
       "default": true,
-      "description": "If false, avoid applying the built-in patches to the current config."
+      "description": "Legacy option; this Wayland-only fork supplies no built-in application patches."
     },
     "backend": {
       "type": "string",
-      "enum": ["clipboard", "inject", "auto"],
+      "enum": [
+        "clipboard",
+        "inject",
+        "auto"
+      ],
       "default": "auto",
       "description": "The mechanism used to perform the injection. Espanso can either inject text by simulating keypresses (Inject backend) or by using the clipboard (Clipboard backend). Both of them have pros and cons, so the Auto backend is used by default to automatically choose the most appropriate one based on the situation. If for whatever reason the Auto backend is not appropriate, you can change this option to override it."
     },
@@ -160,15 +163,10 @@
       "default": 100,
       "description": "Number of chars after which a match is injected with the clipboard backend instead of the default one. This is done for efficiency reasons, as injecting a long match through separate events becomes slow for long strings. This is only relevant if the backend is set to Auto."
     },
-    "disable_x11_fast_inject": {
-      "type": "boolean",
-      "default": false,
-      "description": "NOTE: This is only relevant on Linux under X11 environments. Switch to a slower (but sometimes more supported) way of injecting key events based on XTestFakeKeyEvent instead of XSendEvent. From my experiements, disabling fast inject becomes particularly slow when using the Gnome desktop environment."
-    },
     "emulate_alt_codes": {
       "type": "boolean",
       "default": "false",
-      "description": "Restores ALT-code functionality to Windows."
+      "description": "Optional legacy Alt+numpad character-code text emulation."
     },
     "enable": {
       "description": "If false, Espanso will be disabled for the current configuration. This option can be used to selectively disable espanso when using a specific application (by creating an app-specific config).",
@@ -190,7 +188,7 @@
     },
     "paste_shortcut_event_delay": {
       "type": "number",
-      "description": "Number of milliseconds between keystrokes when simulating the Paste shortcut. For example: CTRL + (wait 5ms) + V + (wait 5ms) + release V + (wait 5ms) + release CTRL. This is needed as sometimes (for example on macOS), without a delay some keystrokes were not registered correctly.",
+      "description": "Delay in milliseconds between events when simulating the paste shortcut.",
       "default": 10
     },
     "paste_shortcut": {
@@ -231,16 +229,6 @@
       "type": "number",
       "default": 300,
       "description": "The number of milliseconds to wait before restoring the previous clipboard content after an expansion. This is needed as without this delay, sometimes the target application detects the previous clipboard content instead of the expansion content."
-    },
-    "x11_use_xclip_backend": {
-      "type": "boolean",
-      "default": "false",
-      "description": "If true, use the xclip command to implement the clipboard instead of the built-in native module on X11. You'll need to install the xclip command. Enable if the clipboard \"get stuck\" for some applications on Linux."
-    },
-    "x11_use_xdotool_backend": {
-      "type": "boolean",
-      "description": "If true, use the xdotool command to implement the clipboard.",
-      "default": "false"
     }
   },
   "additionalProperties": false,

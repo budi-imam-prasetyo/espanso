@@ -21,11 +21,6 @@ use std::{collections::HashSet, path::Path};
 
 use glob::glob;
 use log::error;
-use regex::Regex;
-use std::sync::LazyLock;
-
-static ABSOLUTE_PATH: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?m)^([a-zA-Z]:\\|/).*$").unwrap());
 
 pub fn calculate_paths<'a>(
     base_dir: &Path,
@@ -34,7 +29,7 @@ pub fn calculate_paths<'a>(
     let mut path_set = HashSet::new();
     for glob_pattern in glob_patterns {
         // Handle relative and absolute paths appropriately
-        let pattern = if ABSOLUTE_PATH.is_match(glob_pattern) {
+        let pattern = if Path::new(glob_pattern).is_absolute() {
             glob_pattern.clone()
         } else {
             format!("{}/{}", base_dir.to_string_lossy(), glob_pattern)
@@ -47,7 +42,7 @@ pub fn calculate_paths<'a>(
                     match path {
                         Ok(path) => {
                             // Canonicalize the path
-                            match dunce::canonicalize(&path) {
+                            match std::fs::canonicalize(&path) {
                                 Ok(canonical_path) => {
                                     path_set.insert(canonical_path.to_string_lossy().to_string());
                                 }
@@ -78,6 +73,18 @@ pub mod tests {
     use super::*;
     use crate::util::tests::use_test_directory;
     use std::fs::create_dir_all;
+
+    #[test]
+    fn drive_shaped_linux_filename_is_resolved_relative_to_base() {
+        use_test_directory(|base, _, _| {
+            let filename = r"C:\match.yml";
+            let file = base.join(filename);
+            std::fs::write(&file, "").unwrap();
+            let patterns = [filename.to_string()];
+            let paths = calculate_paths(base, patterns.iter());
+            assert_eq!(paths, HashSet::from([file.to_string_lossy().to_string()]));
+        });
+    }
 
     #[test]
     fn calculate_paths_relative_paths() {

@@ -2,9 +2,8 @@ FROM debian:bookworm-slim
 
 RUN apt-get update \
     && apt-get install -y \
-    libx11-dev libxtst-dev libxkbcommon-dev libdbus-1-dev libwxgtk3.*-dev \
-    libssl-dev \
-    libxdo-dev \
+    libxkbcommon-dev libdbus-1-dev libwxgtk3.*-dev \
+    libssl-dev wl-clipboard \
     wget git file build-essential pkg-config
 
 ENV RUSTUP_HOME=/usr/local/rustup \

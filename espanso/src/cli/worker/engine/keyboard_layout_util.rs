@@ -21,16 +21,6 @@ use espanso_config::config::{Config, RMLVOConfig};
 use log::{info, warn};
 
 fn generate_rmlvo_config(config: &dyn Config) -> Option<RMLVOConfig> {
-    // Not needed on Windows and macOS
-    if !cfg!(target_os = "linux") {
-        return None;
-    }
-
-    // Not needed on X11
-    if !cfg!(feature = "wayland") {
-        return None;
-    }
-
     if let Some(keyboard_config) = config.keyboard_layout() {
         Some(keyboard_config)
     } else if let Some(active_layout) = espanso_detect::get_active_layout() {

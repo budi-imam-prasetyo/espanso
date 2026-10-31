@@ -211,12 +211,9 @@ WizardFrame::WizardFrame(wxWindow *parent, wxWindowID id, const wxString &title,
 
     wrong_edition_description_x11 = new wxStaticText(
         wrong_edition_panel, wxID_ANY,
-        wxT("This version of espanso was compiled to support X11-based "
-            "systems, but it seems you are on a Wayland-based desktop "
-            "environment.\n\nUnfortunately, the two versions are incompatible. "
-            "To use espanso, either switch to an X11-based environment or "
-            "download the Wayland version from the website.\n\nFor more "
-            "information:"),
+        wxT("This fork of Espanso supports Linux Wayland sessions only. "
+            "Log into a Wayland session to run Espanso. X11 desktop sessions "
+            "are not supported.\n\nFor more information:"),
         wxDefaultPosition, wxDefaultSize, 0);
     wrong_edition_description_x11->Wrap(500);
     bSizer213->Add(wrong_edition_description_x11, 0,
@@ -224,12 +221,9 @@ WizardFrame::WizardFrame(wxWindow *parent, wxWindowID id, const wxString &title,
 
     wrong_edition_description_wayland = new wxStaticText(
         wrong_edition_panel, wxID_ANY,
-        wxT("This version of espanso was compiled to support Wayland-based "
-            "systems, but it seems you are on a X11-based desktop "
-            "environment.\n\nUnfortunately, the two versions are incompatible. "
-            "To use espanso, either switch to a Wayland-based environment or "
-            "download the X11 version from the website.\n\nFor more "
-            "information:"),
+        wxT("This fork of Espanso supports Linux Wayland sessions only. "
+            "Log into a Wayland session to run Espanso. X11 desktop sessions "
+            "are not supported.\n\nFor more information:"),
         wxDefaultPosition, wxDefaultSize, 0);
     wrong_edition_description_wayland->Wrap(500);
     bSizer213->Add(wrong_edition_description_wayland, 0,

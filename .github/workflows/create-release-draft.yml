@@ -55,7 +55,7 @@ jobs:
             --prerelease \
             --target $COMMIT_HASH
 
-  linux-x11:
+  linux-wayland:
     needs: ["extract-version", "create-release"]
     runs-on: ubuntu-latest
     continue-on-error: false
@@ -81,12 +81,12 @@ jobs:
       - uses: actions/upload-artifact@main
         name: upload-unsigned-artifact
         with:
-          name: Linux X11 AppImage Artifact
+          name: Linux Wayland AppImage Artifact
           path: |
-            Espanso-X11.AppImage
+            Espanso-Wayland.AppImage
       - name: Upload artifacts to Github Releases
         run: |
-          gh release upload ${{ needs.extract-version.outputs.espanso_version }} Espanso-X11.AppImage
+          gh release upload ${{ needs.extract-version.outputs.espanso_version }} Espanso-Wayland.AppImage
 
   linux-deb:
     needs: ["extract-version", "create-release"]
@@ -116,8 +116,7 @@ jobs:
         with:
           name: Linux Deb Artifacts
           path: |
-            espanso-debian-x11-amd64.deb
             espanso-debian-wayland-amd64.deb
       - name: Upload artifacts to Github Releases
         run: |
-          gh release upload ${{ needs.extract-version.outputs.espanso_version }} espanso-debian-x11-amd64.deb espanso-debian-wayland-amd64.deb
+          gh release upload ${{ needs.extract-version.outputs.espanso_version }} espanso-debian-wayland-amd64.deb

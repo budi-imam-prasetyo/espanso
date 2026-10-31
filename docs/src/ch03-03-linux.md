@@ -1,3 +1,6 @@
+> Current fork: Wayland only; X11 instructions below are historical. See the
+> [current build instructions](../../README.md#linux-wayland-support-and-development).
+
 # Linux
 
 This fork is Linux-only. See the [current support and build guide](../../README.md#linux-fork-support-and-development) and [verification limits](../audit/TESTS.md).

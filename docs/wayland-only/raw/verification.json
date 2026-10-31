@@ -1,0 +1,123 @@
+{
+  "workspace": {
+    "passed": 228,
+    "failed": 0,
+    "ignored_in_normal_run": 4
+  },
+  "contracts": {
+    "passed": 14,
+    "failed": 0,
+    "tests": [
+      {
+        "name": "automation workspace member removed",
+        "status": "PASS"
+      },
+      {
+        "name": "Wayland is unconditional and automation dependency removed",
+        "status": "PASS"
+      },
+      {
+        "name": "standalone X11 backend sources removed",
+        "status": "PASS"
+      },
+      {
+        "name": "help has no automation command",
+        "status": "PASS"
+      },
+      {
+        "name": "removed automation CLI is unavailable",
+        "status": "PASS"
+      },
+      {
+        "name": "launcher rejects x11 before initialization",
+        "status": "PASS"
+      },
+      {
+        "name": "daemon rejects x11 before initialization",
+        "status": "PASS"
+      },
+      {
+        "name": "worker rejects x11 before initialization",
+        "status": "PASS"
+      },
+      {
+        "name": "launcher rejects headless before initialization",
+        "status": "PASS"
+      },
+      {
+        "name": "daemon rejects headless before initialization",
+        "status": "PASS"
+      },
+      {
+        "name": "worker rejects headless before initialization",
+        "status": "PASS"
+      },
+      {
+        "name": "plain, Unicode, regex, variable and form configs load",
+        "status": "PASS"
+      },
+      {
+        "name": "removed actions diagnosed without payload echo",
+        "status": "PASS"
+      },
+      {
+        "name": "removed actions diagnosed without payload echo (null)",
+        "status": "PASS"
+      }
+    ]
+  },
+  "cli_error_cases": 7,
+  "opt_in": [
+    {
+      "command": [
+        "target/audit/wayland/release/deps/espanso_ipc-ca489298a445f5d5",
+        "--ignored",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.0016396230003010714
+    },
+    {
+      "command": [
+        "target/audit/wayland/release/deps/espanso_package-11224599b9d528d5",
+        "--ignored",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 1.7687583300003098
+    }
+  ],
+  "elf_needed": [
+    "libxkbcommon.so.0",
+    "libstdc++.so.6",
+    "libbz2.so.1.0",
+    "libwx_gtk3u_html-3.2.so.0",
+    "libwx_gtk3u_core-3.2.so.0",
+    "libwx_baseu-3.2.so.0",
+    "libgcc_s.so.1",
+    "libm.so.6",
+    "libc.so.6",
+    "ld-linux-x86-64.so.2"
+  ],
+  "security_exit": 1,
+  "format": {
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    "exit_code": 0
+  },
+  "diff": {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0
+  },
+  "security_advisories": 17,
+  "clippy_pass": true
+}

@@ -239,13 +239,5 @@ fn is_invalidating_event(event_type: &EventType) -> bool {
 }
 
 fn should_skip_key_event_due_to_modifier_press(modifier_state: &ModifierState) -> bool {
-    if cfg!(target_os = "macos") {
-        modifier_state.is_meta_down
-    } else if cfg!(target_os = "windows") {
-        false
-    } else if cfg!(target_os = "linux") {
-        modifier_state.is_alt_down || modifier_state.is_meta_down
-    } else {
-        unreachable!()
-    }
+    modifier_state.is_alt_down || modifier_state.is_meta_down
 }

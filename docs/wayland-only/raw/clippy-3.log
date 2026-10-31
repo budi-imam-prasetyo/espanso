@@ -1,0 +1,26 @@
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp: In member function 'void SearchFrame::OnCharEvent(wxKeyEvent&)':
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp:289:43: warning: comparison of integer expressions of different signedness: 'size_t' {aka 'long unsigned int'} and 'int' [-Wsign-compare]
+warning: espanso-modulo@0.1.0:   289 |             if (resultBox->GetItemCount() > index) {
+warning: espanso-modulo@0.1.0:       |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp: In member function 'void SearchFrame::SelectNext()':
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp:412:39: warning: comparison of integer expressions of different signedness: 'int' and 'size_t' {aka 'long unsigned int'} [-Wsign-compare]
+warning: espanso-modulo@0.1.0:   412 |         if (resultBox->GetSelection() < (resultBox->GetItemCount() - 1)) {
+warning: espanso-modulo@0.1.0:       |             ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Checking espanso v3.0.0-dev.2 (/home/ryoukaii/data/labs/espanso/espanso)
+    Checking espanso-info v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-info)
+    Checking espanso-match v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-match)
+    Checking espanso-package v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-package)
+    Checking espanso-kvs v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-kvs)
+    Checking espanso-ipc v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-ipc)
+error: function `configure_auto_start` is never used
+  --> espanso/src/cli/launcher/util.rs:60:8
+   |
+60 | pub fn configure_auto_start(auto_start: bool) -> Result<()> {
+   |        ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `-D dead-code` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[expect(dead_code)]` or `#[allow(dead_code)]`
+
+error: could not compile `espanso` (bin "espanso") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `espanso` (bin "espanso" test) due to 1 previous error

@@ -45,12 +45,7 @@ impl Middleware for ImageResolverMiddleware<'_> {
 
     fn next(&self, event: Event, _: &mut dyn FnMut(Event)) -> Event {
         if let EventType::ImageRequested(m_event) = &event.etype {
-            // On Windows, we have to replace the forward / with the backslash \ in the path
-            let path = if cfg!(target_os = "windows") {
-                m_event.image_path.replace('/', "\\")
-            } else {
-                m_event.image_path.clone()
-            };
+            let path = m_event.image_path.clone();
 
             let path = if path.contains("$CONFIG") {
                 let config_path = match self.provider.get_config_path().canonicalize() {

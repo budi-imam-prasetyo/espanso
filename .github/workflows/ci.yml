@@ -26,51 +26,6 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  linux-x11:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/cache@main
-        with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-            target
-          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
-      - uses: actions/checkout@main
-      - name: Format
-        run: cargo fmt --all -- --check
-      - name: Install Linux X11 dependencies
-        run: |
-          sudo apt update
-          sudo apt install -y \
-            build-essential \
-            dbus-daemon \
-            git \
-            libdbus-1-dev \
-            libssl-dev \
-            libwxgtk3.*-dev \
-            libx11-dev \
-            libxkbcommon-dev \
-            libxtst-dev
-      - name: Build
-        run: |
-          cargo build --locked \
-            --no-default-features \
-            --features modulo,vendored-tls
-      - name: Test
-        run: |
-          cargo test --locked \
-            --workspace \
-            --no-default-features \
-            --features modulo,vendored-tls
-      - name: Clippy
-        run: cargo clippy --locked --workspace --all-targets --no-default-features --features=modulo,vendored-tls -- --deny warnings
-
-      - name: Native X11 memory regressions
-        run: bash scripts/test_xdo_memory.sh
-      - name: CLI error regressions
-        run: python3 scripts/check_linux_cli.py --binary current=target/debug/espanso --output target/audit/cli-errors.json
-
   linux-wayland:
     runs-on: ubuntu-latest
     steps:
@@ -100,12 +55,16 @@ jobs:
         run: |
           cargo build --locked \
             --no-default-features \
-            --features modulo,vendored-tls,wayland
+            --features modulo,vendored-tls
       - name: Test
         run: |
           cargo test --locked \
             --workspace \
             --no-default-features \
-            --features modulo,vendored-tls,wayland
+            --features modulo,vendored-tls
       - name: Clippy
-        run: cargo clippy --locked --workspace --all-targets --no-default-features --features=modulo,vendored-tls,wayland -- --deny warnings
+        run: cargo clippy --locked --workspace --all-targets --no-default-features --features=modulo,vendored-tls -- --deny warnings
+      - name: CLI regressions
+        run: python3 scripts/check_linux_cli.py --binary current=target/debug/espanso --output target/cli-errors.json
+      - name: Wayland-only contracts
+        run: python3 scripts/check_wayland_only.py --binary target/debug/espanso --output target/wayland-only.json

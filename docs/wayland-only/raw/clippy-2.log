@@ -1,0 +1,55 @@
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp: In member function 'void SearchFrame::OnCharEvent(wxKeyEvent&)':
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp:289:43: warning: comparison of integer expressions of different signedness: 'size_t' {aka 'long unsigned int'} and 'int' [-Wsign-compare]
+warning: espanso-modulo@0.1.0:   289 |             if (resultBox->GetItemCount() > index) {
+warning: espanso-modulo@0.1.0:       |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp: In member function 'void SearchFrame::SelectNext()':
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp:412:39: warning: comparison of integer expressions of different signedness: 'int' and 'size_t' {aka 'long unsigned int'} [-Wsign-compare]
+warning: espanso-modulo@0.1.0:   412 |         if (resultBox->GetSelection() < (resultBox->GetItemCount() - 1)) {
+warning: espanso-modulo@0.1.0:       |             ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Checking espanso-config v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-config)
+    Checking espanso-render v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-render)
+    Checking espanso-modulo v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-modulo)
+    Checking espanso-kvs v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-kvs)
+    Checking espanso-ipc v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-ipc)
+    Checking espanso-match v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-match)
+    Checking espanso-engine v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-engine)
+    Checking espanso-clipboard v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-clipboard)
+    Checking espanso-inject v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-inject)
+    Checking espanso-ui v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-ui)
+    Checking espanso v3.0.0-dev.2 (/home/ryoukaii/data/labs/espanso/espanso)
+    Checking espanso-detect v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-detect)
+error: field `is_portable_mode` is never read
+  --> espanso/src/path/mod.rs:36:9
+   |
+31 | pub struct Paths {
+   |            ----- field in this struct
+...
+36 |     pub is_portable_mode: bool,
+   |         ^^^^^^^^^^^^^^^^
+   |
+   = note: `Paths` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+   = note: `-D dead-code` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[expect(dead_code)]` or `#[allow(dead_code)]`
+
+error: method `has_selected_auto_start_option` is never used
+  --> espanso/src/preferences/mod.rs:35:8
+   |
+25 | pub trait Preferences: Send + Sync + Clone {
+   |           ----------- method in this trait
+...
+35 |     fn has_selected_auto_start_option(&self) -> bool;
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: useless use of `vec!`
+  --> espanso/src/cli/service/stop.rs:95:32
+   |
+95 |     let target_process_names = vec!["espanso"];
+   |                                ^^^^^^^^^^^^^^^ help: you can use an array directly: `["espanso"]`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#useless_vec
+   = note: `-D clippy::useless-vec` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::useless_vec)]`
+
+error: could not compile `espanso` (bin "espanso" test) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `espanso` (bin "espanso") due to 3 previous errors

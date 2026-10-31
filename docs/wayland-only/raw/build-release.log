@@ -1,0 +1,29 @@
+   Compiling espanso-info v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-info)
+   Compiling espanso-detect v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-detect)
+   Compiling espanso-inject v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-inject)
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp: In member function 'void SearchFrame::OnCharEvent(wxKeyEvent&)':
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp:289:43: warning: comparison of integer expressions of different signedness: 'size_t' {aka 'long unsigned int'} and 'int' [-Wsign-compare]
+warning: espanso-modulo@0.1.0:   289 |             if (resultBox->GetItemCount() > index) {
+warning: espanso-modulo@0.1.0:       |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp: In member function 'void SearchFrame::SelectNext()':
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp:412:39: warning: comparison of integer expressions of different signedness: 'int' and 'size_t' {aka 'long unsigned int'} [-Wsign-compare]
+warning: espanso-modulo@0.1.0:   412 |         if (resultBox->GetSelection() < (resultBox->GetItemCount() - 1)) {
+warning: espanso-modulo@0.1.0:       |             ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Compiling espanso-engine v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-engine)
+   Compiling espanso-config v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-config)
+   Compiling espanso-clipboard v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-clipboard)
+   Compiling espanso-render v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-render)
+   Compiling espanso-ui v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-ui)
+   Compiling espanso v3.0.0-dev.2 (/home/ryoukaii/data/labs/espanso/espanso)
+warning: function `configure_auto_start` is never used
+  --> espanso/src/cli/launcher/util.rs:60:8
+   |
+60 | pub fn configure_auto_start(auto_start: bool) -> Result<()> {
+   |        ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `espanso` (bin "espanso") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 19.38s
+warning: the following packages contain code that will be rejected by a future version of Rust: nom v6.1.2
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`

@@ -19,12 +19,7 @@
 
 use anyhow::Result;
 use log::info;
-use std::process::Command;
 use sysinfo::{System, SystemExt};
-
-pub fn set_command_flags(_: &mut Command) {
-    // NOOP on Linux
-}
 
 pub fn attach_console() -> Result<()> {
     // Not necessary on Linux

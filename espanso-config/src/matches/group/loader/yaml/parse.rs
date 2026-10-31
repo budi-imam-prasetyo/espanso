@@ -60,11 +60,15 @@ impl YAMLMatchGroup {
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct YAMLMatch {
+    // Migration guard only: removed automation must never silently become an
+    // inert or text-producing match. Discard input without including it in errors.
     #[serde(
         default,
-        deserialize_with = "espanso_automation::model::deserialize_actions"
+        rename = "actions",
+        skip_serializing,
+        deserialize_with = "mark_removed_actions"
     )]
-    pub actions: Option<Vec<espanso_automation::Action>>,
+    pub removed_actions: bool,
     #[serde(default)]
     pub label: Option<String>,
 
@@ -124,6 +128,11 @@ pub struct YAMLMatch {
 
     #[serde(default)]
     pub search_terms: Option<Vec<String>>,
+}
+
+fn mark_removed_actions<'de, D: serde::Deserializer<'de>>(d: D) -> Result<bool, D::Error> {
+    let _ = serde::de::IgnoredAny::deserialize(d)?;
+    Ok(true)
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Eq)]

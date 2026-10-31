@@ -1,0 +1,42 @@
+    Checking espanso-package v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-package)
+   Compiling espanso-modulo v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-modulo)
+   Compiling espanso-inject v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-inject)
+   Compiling espanso-detect v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-detect)
+    Checking espanso-info v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-info)
+    Checking espanso-engine v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-engine)
+    Checking espanso-match v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-match)
+    Checking espanso-config v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-config)
+    Checking espanso-clipboard v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-clipboard)
+    Checking espanso-render v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-render)
+    Checking espanso-ui v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-ui)
+error: this `impl` can be derived
+  --> espanso-render/src/extension/shell.rs:65:1
+   |
+65 | / impl Default for Shell {
+66 | |     fn default() -> Self {
+67 | |         Self::Bash
+68 | |     }
+69 | | }
+   | |_^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#derivable_impls
+   = note: `-D clippy::derivable-impls` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::derivable_impls)]`
+help: replace the manual implementation with a derive attribute and mark the default variant
+   |
+30 + #[derive(Default)]
+31 | pub enum Shell {
+32 ~     #[default]
+33 ~     Bash,
+   |
+
+error: could not compile `espanso-render` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp: In member function 'void SearchFrame::OnCharEvent(wxKeyEvent&)':
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp:289:43: warning: comparison of integer expressions of different signedness: 'size_t' {aka 'long unsigned int'} and 'int' [-Wsign-compare]
+warning: espanso-modulo@0.1.0:   289 |             if (resultBox->GetItemCount() > index) {
+warning: espanso-modulo@0.1.0:       |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp: In member function 'void SearchFrame::SelectNext()':
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp:412:39: warning: comparison of integer expressions of different signedness: 'int' and 'size_t' {aka 'long unsigned int'} [-Wsign-compare]
+warning: espanso-modulo@0.1.0:   412 |         if (resultBox->GetSelection() < (resultBox->GetItemCount() - 1)) {
+warning: espanso-modulo@0.1.0:       |             ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

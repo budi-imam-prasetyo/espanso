@@ -5,23 +5,14 @@ authors = ["Federico Terzi <federico-terzi@users.noreply.github.com>"]
 edition = "2021"
 build = "build.rs"
 
-[features]
-# If the wayland feature is enabled, all X11 dependencies will be dropped
-# and only EVDEV-based methods will be supported.
-wayland = []
-
 [dependencies]
 libc = "0.2.85"
 scopeguard = "1.1.0"
 itertools = "0.10.0"
-espanso-info = { path = "../espanso-info" }
 log.workspace = true
 anyhow.workspace = true
 thiserror.workspace = true
 regex.workspace = true
-
-[dev-dependencies]
-enum-as-inner.workspace = true
 
 [lints]
 workspace = true

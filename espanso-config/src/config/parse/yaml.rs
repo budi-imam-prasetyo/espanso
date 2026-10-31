@@ -68,9 +68,6 @@ pub struct YAMLConfig {
     pub paste_shortcut: Option<String>,
 
     #[serde(default)]
-    pub disable_x11_fast_inject: Option<bool>,
-
-    #[serde(default)]
     pub inject_delay: Option<usize>,
 
     #[serde(default)]
@@ -122,19 +119,10 @@ pub struct YAMLConfig {
     pub post_search_delay: Option<usize>,
 
     #[serde(default)]
-    pub secure_input_notification: Option<bool>,
-
-    #[serde(default)]
     pub emulate_alt_codes: Option<bool>,
 
     #[serde(default)]
     pub max_regex_buffer_size: Option<usize>,
-
-    #[serde(default)]
-    pub x11_use_xclip_backend: Option<bool>,
-
-    #[serde(default)]
-    pub x11_use_xdotool_backend: Option<bool>,
 
     // Include/Exclude
     #[serde(default)]
@@ -199,7 +187,6 @@ impl TryFrom<YAMLConfig> for ParsedConfig {
             toggle_key: yaml_config.toggle_key,
             preserve_clipboard: yaml_config.preserve_clipboard,
             paste_shortcut: yaml_config.paste_shortcut,
-            disable_x11_fast_inject: yaml_config.disable_x11_fast_inject,
             inject_delay: yaml_config.inject_delay,
             key_delay: yaml_config.key_delay.or(yaml_config.backspace_delay),
             evdev_modifier_delay: yaml_config.evdev_modifier_delay,
@@ -224,7 +211,6 @@ impl TryFrom<YAMLConfig> for ParsedConfig {
 
             show_icon: yaml_config.show_icon,
             show_notifications: yaml_config.show_notifications,
-            secure_input_notification: yaml_config.secure_input_notification,
 
             pre_paste_delay: yaml_config.pre_paste_delay,
             restore_clipboard_delay: yaml_config.restore_clipboard_delay,
@@ -237,9 +223,6 @@ impl TryFrom<YAMLConfig> for ParsedConfig {
             emulate_alt_codes: yaml_config.emulate_alt_codes,
 
             max_regex_buffer_size: yaml_config.max_regex_buffer_size,
-
-            x11_use_xclip_backend: yaml_config.x11_use_xclip_backend,
-            x11_use_xdotool_backend: yaml_config.x11_use_xdotool_backend,
 
             use_standard_includes: yaml_config.use_standard_includes,
             includes: yaml_config.includes,
@@ -292,7 +275,6 @@ mod tests {
     restore_clipboard_delay: 400
     paste_shortcut: CTRL+ALT+V
     paste_shortcut_event_delay: 10
-    disable_x11_fast_inject: true
     inject_delay: 10
     key_delay: 20
     backspace_delay: 30
@@ -311,15 +293,12 @@ mod tests {
     undo_backspace: false
     show_icon: false
     show_notifications: false
-    secure_input_notification: false
     post_form_delay: 300
     max_form_width: 700
     max_form_height: 500
     post_search_delay: 400
     emulate_alt_codes: true
     max_regex_buffer_size: 30
-    x11_use_xclip_backend: true
-    x11_use_xdotool_backend: true
 
     use_standard_includes: true
     includes: ["test1"]
@@ -359,7 +338,6 @@ mod tests {
                 restore_clipboard_delay: Some(400),
                 paste_shortcut: Some("CTRL+ALT+V".to_string()),
                 paste_shortcut_event_delay: Some(10),
-                disable_x11_fast_inject: Some(true),
                 inject_delay: Some(10),
                 key_delay: Some(20),
                 backspace_limit: Some(10),
@@ -370,7 +348,6 @@ mod tests {
                 undo_backspace: Some(false),
                 show_icon: Some(false),
                 show_notifications: Some(false),
-                secure_input_notification: Some(false),
                 stats_enabled: None,
                 emulate_alt_codes: Some(true),
                 max_regex_buffer_size: Some(30),
@@ -378,8 +355,6 @@ mod tests {
                 max_form_width: Some(700),
                 max_form_height: Some(500),
                 post_search_delay: Some(400),
-                x11_use_xclip_backend: Some(true),
-                x11_use_xdotool_backend: Some(true),
 
                 pre_paste_delay: Some(300),
                 evdev_modifier_delay: Some(40),

@@ -11,8 +11,6 @@ main() {
   pushd espanso
   cargo test \
     --workspace \
-    --exclude espanso-modulo \
-    --exclude espanso-ipc \
     --no-default-features \
     --features modulo,vendored-tls \
     --release
@@ -26,11 +24,11 @@ main() {
 
   popd
 
-  find 'espanso/target/linux/AppImage/out' -maxdepth 1 -name 'Espanso-*.AppImage' -exec cp {} Espanso-X11.AppImage \; -quit
+  find 'espanso/target/linux/AppImage/out' -maxdepth 1 -name 'Espanso-*.AppImage' -exec cp {} Espanso-Wayland.AppImage \; -quit
 
   ls -la
 
   log "Copying to mounted volume"
-  find . -maxdepth 1 -name 'Espanso-X11*' -exec cp -t /shared {} +
+  find . -maxdepth 1 -name 'Espanso-Wayland*' -exec cp -t /shared {} +
 }
-main "@"
+main "$@"

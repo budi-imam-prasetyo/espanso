@@ -38,27 +38,17 @@ pub mod exit;
 pub mod ipc;
 pub mod key_state;
 pub mod modifier;
-pub mod secure_input;
 pub mod sequencer;
 pub mod ui;
 
 pub fn init_and_spawn(
     source_options: SourceCreationOptions,
-) -> Result<(
-    DetectSource,
-    ModifierStateStore,
-    Sequencer,
-    Option<KeyStateStore>,
-)> {
+) -> Result<(DetectSource, ModifierStateStore, Sequencer, KeyStateStore)> {
     let (sender, receiver) = crossbeam::channel::unbounded();
     let (init_tx, init_rx) = crossbeam::channel::unbounded();
 
     let modifier_state_store = ModifierStateStore::new();
-    let key_state_store = if source_options.use_evdev {
-        Some(KeyStateStore::new())
-    } else {
-        None
-    };
+    let key_state_store = KeyStateStore::new();
     let sequencer = Sequencer::new();
 
     let modifier_state_store_clone = modifier_state_store.clone();
@@ -86,14 +76,11 @@ pub fn init_and_spawn(
                                 modifier_state_store_clone.clear_state();
                             }
 
-                            // Update the key state (if needed)
-                            if let Some(key_state_store) = &key_state_store_clone {
-                                if let InputEvent::Keyboard(keyboard_event) = &event {
-                                    key_state_store.update_state(
-                                        keyboard_event.code,
-                                        keyboard_event.status == Status::Pressed,
-                                    );
-                                }
+                            if let InputEvent::Keyboard(keyboard_event) = &event {
+                                key_state_store_clone.update_state(
+                                    keyboard_event.code,
+                                    keyboard_event.status == Status::Pressed,
+                                );
                             }
 
                             // Generate a monotonically increasing id for the current event

@@ -38,18 +38,7 @@ impl<'a> MatchCache<'a> {
         let paths = config_store.get_all_match_paths();
         let global_set = match_store.query(&paths.into_iter().collect::<Vec<_>>());
 
-        if global_set
-            .matches
-            .iter()
-            .any(|m| matches!(m.effect, MatchEffect::Actions(_)))
-        {
-            log::warn!("actions matches are explicit-only: use 'espanso automation run --trigger'; they are excluded from automatic expansion and search");
-        }
-
         for m in global_set.matches {
-            if matches!(m.effect, MatchEffect::Actions(_)) {
-                continue;
-            }
             cache.insert(m.id, m);
         }
 

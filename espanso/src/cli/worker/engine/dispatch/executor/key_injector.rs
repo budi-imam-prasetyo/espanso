@@ -48,7 +48,6 @@ impl KeyInjector for KeyInjectorAdapter<'_> {
                 .unwrap_or_else(|| InjectionOptions::default().delay.try_into().unwrap())
                 .try_into()
                 .unwrap(),
-            disable_fast_inject: params.disable_x11_fast_inject,
             evdev_modifier_delay: params
                 .evdev_modifier_delay
                 .unwrap_or_else(|| {
@@ -59,7 +58,6 @@ impl KeyInjector for KeyInjectorAdapter<'_> {
                 })
                 .try_into()
                 .unwrap(),
-            x11_use_xdotool_fallback: params.x11_use_xdotool_backend,
         };
 
         let converted_keys: Vec<_> = keys.iter().map(convert_to_inject_key).collect();

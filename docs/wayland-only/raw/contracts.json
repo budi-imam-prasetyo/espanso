@@ -1,0 +1,62 @@
+{
+  "passed": 14,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "automation workspace member removed",
+      "status": "PASS"
+    },
+    {
+      "name": "Wayland is unconditional and automation dependency removed",
+      "status": "PASS"
+    },
+    {
+      "name": "standalone X11 backend sources removed",
+      "status": "PASS"
+    },
+    {
+      "name": "help has no automation command",
+      "status": "PASS"
+    },
+    {
+      "name": "removed automation CLI is unavailable",
+      "status": "PASS"
+    },
+    {
+      "name": "launcher rejects x11 before initialization",
+      "status": "PASS"
+    },
+    {
+      "name": "daemon rejects x11 before initialization",
+      "status": "PASS"
+    },
+    {
+      "name": "worker rejects x11 before initialization",
+      "status": "PASS"
+    },
+    {
+      "name": "launcher rejects headless before initialization",
+      "status": "PASS"
+    },
+    {
+      "name": "daemon rejects headless before initialization",
+      "status": "PASS"
+    },
+    {
+      "name": "worker rejects headless before initialization",
+      "status": "PASS"
+    },
+    {
+      "name": "plain, Unicode, regex, variable and form configs load",
+      "status": "PASS"
+    },
+    {
+      "name": "removed actions diagnosed without payload echo",
+      "status": "PASS"
+    },
+    {
+      "name": "removed actions diagnosed without payload echo (null)",
+      "status": "PASS"
+    }
+  ]
+}

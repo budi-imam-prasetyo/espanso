@@ -137,21 +137,15 @@ impl super::engine::dispatch::executor::clipboard_injector::ClipboardParamsProvi
             pre_paste_delay: active.pre_paste_delay(),
             paste_shortcut_event_delay: active.paste_shortcut_event_delay(),
             paste_shortcut: active.paste_shortcut(),
-            disable_x11_fast_inject: active.disable_x11_fast_inject(),
             restore_clipboard: active.preserve_clipboard(),
             restore_clipboard_delay: active.restore_clipboard_delay(),
-            x11_use_xclip_backend: active.x11_use_xclip_backend(),
-            x11_use_xdotool_backend: active.x11_use_xdotool_backend(),
         }
     }
 }
 
 impl ClipboardOperationOptionsProvider for ConfigManager<'_> {
     fn get_operation_options(&self) -> espanso_clipboard::ClipboardOperationOptions {
-        let active = self.active();
-        espanso_clipboard::ClipboardOperationOptions {
-            use_xclip_backend: active.x11_use_xclip_backend(),
-        }
+        espanso_clipboard::ClipboardOperationOptions::default()
     }
 }
 
@@ -159,11 +153,9 @@ impl super::engine::dispatch::executor::InjectParamsProvider for ConfigManager<'
     fn get(&self) -> super::engine::dispatch::executor::InjectParams {
         let active = self.active();
         super::engine::dispatch::executor::InjectParams {
-            disable_x11_fast_inject: active.disable_x11_fast_inject(),
             inject_delay: active.inject_delay(),
             key_delay: active.key_delay(),
             evdev_modifier_delay: active.evdev_modifier_delay(),
-            x11_use_xdotool_backend: active.x11_use_xdotool_backend(),
         }
     }
 }
@@ -176,19 +168,8 @@ impl espanso_engine::process::MatcherMiddlewareConfigProvider for ConfigManager<
 
 impl espanso_engine::process::UndoEnabledProvider for ConfigManager<'_> {
     fn is_undo_enabled(&self) -> bool {
-        // Disable undo_backspace on Wayland for now as it's not stable
-        if cfg!(feature = "wayland") {
-            return false;
-        }
-
-        // Because we cannot filter out espanso-generated events when using the X11 record injection
-        // method, we need to disable undo_backspace to avoid looping (espanso picks up its own
-        // injections, causing the program to misbehave)
-        if cfg!(target_os = "linux") && self.active().disable_x11_fast_inject() {
-            return false;
-        }
-
-        self.active().undo_backspace()
+        // Undo remains disabled: replaying backspaces is not reliable on Wayland.
+        false
     }
 }
 

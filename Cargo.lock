@@ -807,12 +807,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9ea835d29036a4087793836fa931b08837ad5e957da9e23886b29586fb9b6650"
 
 [[package]]
-name = "dunce"
-version = "1.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b2641c4a7c0c4101df53ea572bffdc561c146f6c2eb09e4df02bc4811e3feeb4"
-
-[[package]]
 name = "either"
 version = "1.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -923,7 +917,7 @@ dependencies = [
 
 [[package]]
 name = "espanso"
-version = "3.0.0-dev.1"
+version = "3.0.0-dev.2"
 dependencies = [
  "anyhow",
  "caps",
@@ -934,7 +928,6 @@ dependencies = [
  "dialoguer",
  "dirs",
  "enum-as-inner 0.3.3",
- "espanso-automation",
  "espanso-clipboard",
  "espanso-config",
  "espanso-detect",
@@ -967,26 +960,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "espanso-automation"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "async-channel",
- "async-io",
- "crossbeam",
- "futures-lite",
- "serde",
- "serde_json",
- "serde_norway",
- "zbus",
-]
-
-[[package]]
 name = "espanso-clipboard"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "cc",
  "log",
  "thiserror 1.0.56",
  "wait-timeout",
@@ -997,9 +974,7 @@ name = "espanso-config"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "dunce",
  "enum-as-inner 0.6.0",
- "espanso-automation",
  "glob",
  "indoc",
  "log",
@@ -1021,7 +996,6 @@ dependencies = [
  "anyhow",
  "cc",
  "enum-as-inner 0.6.0",
- "espanso-info",
  "lazycell",
  "libc",
  "log",
@@ -1051,8 +1025,6 @@ name = "espanso-info"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "cc",
- "espanso-package",
  "log",
 ]
 
@@ -1062,8 +1034,6 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "cc",
- "enum-as-inner 0.6.0",
- "espanso-info",
  "itertools",
  "libc",
  "log",

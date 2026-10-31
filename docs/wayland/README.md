@@ -1,3 +1,7 @@
+> Historical snapshot of commit `0991c1f1`. Keyboard automation and standalone
+> X11 support have since been removed. Old source/command links describe that
+> revision; see [the current Wayland-only report](../WAYLAND_ONLY.md).
+
 # Wayland capabilities and explicit keyboard automation
 
 This development change adds a working automation runtime, a consent-based

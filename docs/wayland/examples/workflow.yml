@@ -1,9 +1,0 @@
-actions:
-  - type: text
-    value: 'example@example.com'
-  - type: key
-    key: Tab
-  - type: text
-    value: 'Example User'
-  - type: key
-    key: Enter

@@ -21,7 +21,6 @@ pub mod choice;
 pub mod clipboard;
 pub mod date;
 pub mod echo;
-mod exec_util;
 pub mod form;
 pub mod random;
 pub mod script;

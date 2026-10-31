@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@main
       #   - name: Format
       #     run: cargo fmt --all -- --check
-      - name: Install Linux X11 dependencies
+      - name: Install Linux Wayland dependencies
         run: |
           sudo apt update
           sudo apt install -y \
@@ -34,9 +34,8 @@ jobs:
             libdbus-1-dev \
             libssl-dev \
             libwxgtk3.*-dev \
-            libx11-dev \
             libxkbcommon-dev \
-            libxtst-dev
+            wl-clipboard
       - name: Build
         run: |
           cargo build --locked \

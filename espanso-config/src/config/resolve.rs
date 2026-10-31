@@ -212,10 +212,6 @@ impl Config for ResolvedConfig {
         self.parsed.paste_shortcut.clone()
     }
 
-    fn disable_x11_fast_inject(&self) -> bool {
-        self.parsed.disable_x11_fast_inject.unwrap_or(false)
-    }
-
     fn inject_delay(&self) -> Option<usize> {
         self.parsed.inject_delay
     }
@@ -302,10 +298,6 @@ impl Config for ResolvedConfig {
         self.parsed.show_notifications.unwrap_or(true)
     }
 
-    fn secure_input_notification(&self) -> bool {
-        self.parsed.secure_input_notification.unwrap_or(true)
-    }
-
     fn stats_enabled(&self) -> bool {
         self.parsed.stats_enabled.unwrap_or(false)
     }
@@ -342,14 +334,6 @@ impl Config for ResolvedConfig {
 
     fn evdev_modifier_delay(&self) -> Option<usize> {
         self.parsed.evdev_modifier_delay
-    }
-
-    fn x11_use_xclip_backend(&self) -> bool {
-        self.parsed.x11_use_xclip_backend.unwrap_or(false)
-    }
-
-    fn x11_use_xdotool_backend(&self) -> bool {
-        self.parsed.x11_use_xdotool_backend.unwrap_or(false)
     }
 }
 
@@ -419,7 +403,6 @@ impl ResolvedConfig {
             paste_shortcut,
             apply_patch,
             paste_shortcut_event_delay,
-            disable_x11_fast_inject,
             toggle_key,
             inject_delay,
             key_delay,
@@ -432,15 +415,12 @@ impl ResolvedConfig {
             undo_backspace,
             show_icon,
             show_notifications,
-            secure_input_notification,
             emulate_alt_codes,
             post_form_delay,
             max_form_width,
             max_form_height,
             max_regex_buffer_size,
             post_search_delay,
-            x11_use_xclip_backend,
-            x11_use_xdotool_backend,
             includes,
             excludes,
             extra_includes,

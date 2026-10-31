@@ -27,13 +27,5 @@ pub struct ModifiersState {
     pub num_lock: bool,
 }
 
-#[cfg(feature = "wayland")]
 mod wayland;
-#[cfg(feature = "wayland")]
 pub use wayland::get_modifiers_state;
-
-#[cfg(not(feature = "wayland"))]
-pub fn get_modifiers_state() -> anyhow::Result<Option<ModifiersState>> {
-    // Fallback for non-wayland systems
-    Ok(None)
-}

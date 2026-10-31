@@ -109,9 +109,6 @@ pub fn print_matches_as_json(match_list: &[&Match]) -> Result<()> {
             espanso_config::matches::MatchEffect::Text(text_effect) => text_effect.replace.clone(),
             espanso_config::matches::MatchEffect::Image(image_effect) => image_effect.path.clone(),
             espanso_config::matches::MatchEffect::None => String::new(),
-            espanso_config::matches::MatchEffect::Actions(_) => {
-                "Keyboard automation (explicit invocation)".to_owned()
-            }
         };
 
         entries.push(JsonMatchEntry {
