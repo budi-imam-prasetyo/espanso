@@ -35,8 +35,7 @@ fn cc_config() {
     if cfg!(not(feature = "wayland")) {
         cc::Build::new()
             .cpp(false)
-            .include("src/x11/xdotool/vendor/xdo.h")
-            .include("src/x11/xdotool/vendor/xdo_util.h")
+            .include("src/x11/xdotool/vendor")
             .file("src/x11/xdotool/vendor/xdo.c")
             .compile("xdotoolvendor");
 

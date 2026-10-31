@@ -1,0 +1,19 @@
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      9   0      0   0      0      0      0                              0  0      9   0      0   0      0      0      0                              0  0      9   0      0   0      0      0      0                              0
+HTTP/2 404 
+date: Fri, 30 Oct 2026 09:27:56 GMT
+content-type: text/plain; charset=utf-8
+vary: X-PJAX, X-PJAX-Container, Turbo-Visit, Turbo-Frame, X-Requested-With, X-GitHub-Client-Version,Accept-Encoding, Accept, X-Requested-With
+cache-control: no-cache
+strict-transport-security: max-age=31536000; includeSubdomains; preload
+x-frame-options: deny
+x-content-type-options: nosniff
+x-xss-protection: 0
+referrer-policy: origin-when-cross-origin, strict-origin-when-cross-origin
+content-security-policy: default-src 'none'; base-uri 'self'; connect-src 'self'; form-action 'self'; img-src 'self' data:; script-src 'self'; style-src 'unsafe-inline'
+server: github.com
+content-length: 9
+x-github-request-id: D94E:7CFB5:469367:650211:6AE4631B
+x-github-edge-region: southeastasia
+

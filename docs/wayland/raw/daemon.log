@@ -1,0 +1,1 @@
+current {'reload_shutdown': {'initial_worker_pid': 31438, 'duplicate_daemon_exit': 1, 'replacement_worker_pid': 31462, 'daemon_exit': 0, 'passed': True}, 'parent_death': {'initial_worker_pid': 31485, 'daemon_exit': -15, 'passed': True}}

@@ -1,0 +1,108 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+   Compiling espanso-info v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-info)
+   Compiling espanso-modulo v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-modulo)
+    Checking pulldown-cmark v0.13.0
+    Checking walkdir v2.3.1
+    Checking cstr_core v0.2.5
+warning: espanso-info@0.1.0: src/x11/native.cpp: In function 'Window get_active_window(Display*)':
+warning: espanso-info@0.1.0: src/x11/native.cpp:97:25: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+warning: espanso-info@0.1.0:    97 |                         "_NET_ACTIVE_WINDOW", &size);
+warning: espanso-info@0.1.0:       |                         ^~~~~~~~~~~~~~~~~~~~
+warning: espanso-info@0.1.0: src/x11/native.cpp: In function 'char* get_property(Display*, Window, Atom, char*, long unsigned int*)':
+warning: espanso-info@0.1.0: src/x11/native.cpp:67:16: warning: 'size_in_byte' may be used uninitialized [-Wmaybe-uninitialized]
+warning: espanso-info@0.1.0:    67 |     tmp_size = size_in_byte * ret_nitems;
+warning: espanso-info@0.1.0:       |                ^~~~~~~~~~~~
+warning: espanso-info@0.1.0: src/x11/native.cpp:41:9: note: 'size_in_byte' was declared here
+warning: espanso-info@0.1.0:    41 |     int size_in_byte;
+warning: espanso-info@0.1.0:       |         ^~~~~~~~~~~~
+    Checking zbus v5.9.0
+    Checking html2text v0.12.0
+    Checking bitflags v1.2.1
+    Checking phf v0.12.1
+   Compiling espanso-inject v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-inject)
+   Compiling espanso-detect v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-detect)
+   Compiling espanso-clipboard v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-clipboard)
+    Checking iovec v0.1.4
+    Checking allocator-api2 v0.2.21
+    Checking unicode-segmentation v1.12.0
+   Compiling espanso-ui v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-ui)
+    Checking hashbrown v0.14.5
+    Checking mio v0.6.23
+warning: espanso-inject@0.1.0: cc1: warning: src/x11/xdotool/vendor/xdo.h: not a directory
+warning: espanso-inject@0.1.0: cc1: warning: src/x11/xdotool/vendor/xdo_util.h: not a directory
+    Checking chrono-tz v0.10.4
+    Checking wayland-client v0.31.6
+    Checking nix v0.29.0
+    Checking notify-rust v4.11.7
+    Checking sys-locale v0.1.0
+    Checking rayon-core v1.9.3
+    Checking itertools v0.10.0
+    Checking tempfile v3.2.0
+    Checking ordered-float v2.1.1
+    Checking inotify-sys v0.1.5
+    Checking terminal_size v0.1.17
+    Checking dunce v1.0.1
+    Checking regex-automata v0.1.10
+    Checking termcolor v1.1.2
+    Checking predicates-core v1.0.2
+    Checking os_str_bytes v6.6.1
+    Checking bstr v0.2.15
+    Checking clap_lex v0.2.4
+    Checking console v0.14.1
+    Checking inotify v0.7.1
+    Checking rayon v1.5.3
+    Checking libsqlite3-sys v0.26.0
+    Checking mio-extras v2.0.6
+    Checking hashlink v0.8.4
+    Checking indexmap v1.9.3
+    Checking espanso-engine v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-engine)
+    Checking float-cmp v0.8.0
+    Checking filetime v0.2.14
+    Checking atty v0.2.14
+    Checking dirs-sys v0.3.5
+    Checking errno v0.2.7
+    Checking zeroize v1.3.0
+    Checking fallible-iterator v0.2.0
+    Checking strsim v0.10.0
+    Checking normalize-line-endings v0.3.0
+    Checking difference v2.0.0
+    Checking fallible-streaming-iterator v0.1.9
+    Checking textwrap v0.16.1
+    Checking treeline v0.1.0
+    Checking predicates-tree v1.0.2
+    Checking predicates v1.0.8
+    Checking clap v3.2.25
+    Checking sysinfo v0.28.4
+    Checking rusqlite v0.29.0
+    Checking dialoguer v0.8.0
+    Checking caps v0.5.2
+    Checking dirs v3.0.1
+    Checking notify v4.0.17
+    Checking const_format v0.2.14
+    Checking opener v0.5.0
+    Checking simplelog v0.9.0
+    Checking espanso-config v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-config)
+error: boolean to int conversion using if
+  --> espanso-inject/src/lib.rs:64:29
+   |
+64 |         let default_delay = if cfg!(feature = "wayland") { 1 } else { 0 };
+   |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: replace with from: `i32::from(cfg!(feature = "wayland"))`
+   |
+   = note: `cfg!(feature = "wayland") as i32` or `cfg!(feature = "wayland").into()` can also be valid options
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#bool_to_int_with_if
+   = note: `-D clippy::bool-to-int-with-if` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::bool_to_int_with_if)]`
+
+warning: espanso-inject@0.1.0: cc1: warning: src/x11/xdotool/vendor/xdo.h: not a directory
+warning: espanso-inject@0.1.0: cc1: warning: src/x11/xdotool/vendor/xdo_util.h: not a directory
+error: could not compile `espanso-inject` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp: In member function 'void SearchFrame::OnCharEvent(wxKeyEvent&)':
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp:289:43: warning: comparison of integer expressions of different signedness: 'size_t' {aka 'long unsigned int'} and 'int' [-Wsign-compare]
+warning: espanso-modulo@0.1.0:   289 |             if (resultBox->GetItemCount() > index) {
+warning: espanso-modulo@0.1.0:       |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp: In member function 'void SearchFrame::SelectNext()':
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp:412:39: warning: comparison of integer expressions of different signedness: 'int' and 'size_t' {aka 'long unsigned int'} [-Wsign-compare]
+warning: espanso-modulo@0.1.0:   412 |         if (resultBox->GetSelection() < (resultBox->GetItemCount() - 1)) {
+warning: espanso-modulo@0.1.0:       |             ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

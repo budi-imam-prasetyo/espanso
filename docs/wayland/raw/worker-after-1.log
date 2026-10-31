@@ -1,0 +1,16 @@
+07:19:35 [worker(37647)] [0m[34m[INFO] [0mreading configs from: "/tmp/espanso-worker-aemfn_3o/config"
+07:19:35 [worker(37647)] [0m[34m[INFO] [0mreading packages from: "/tmp/espanso-worker-aemfn_3o/packages"
+07:19:35 [worker(37647)] [0m[34m[INFO] [0musing runtime dir: "/tmp/espanso-worker-aemfn_3o/runtime"
+07:19:35 [worker(37647)] [0m[34m[INFO] [0msystem info: CachyOS Linux vrolling - kernel: 7.3.0-4-cachyos
+07:19:35 [worker(37647)] [0m[34m[INFO] [0mextracted icon to: /tmp/espanso-worker-aemfn_3o/runtime/iconv2.png
+07:19:35 [worker(37647)] [0m[34m[INFO] [0mextracted icon to: /tmp/espanso-worker-aemfn_3o/runtime/search.png
+07:19:35 [worker(37647)] [0m[34m[INFO] [0mextracted icon to: /tmp/espanso-worker-aemfn_3o/runtime/icon_no_background.png
+07:19:35 [worker(37647)] [0m[34m[INFO] [0mstats recorder disabled by config
+07:19:35 [worker(37647)] [0m[34m[INFO] [0mbinded to IPC unix socket: /tmp/espanso-worker-aemfn_3o/runtime/espansoworkerv2.sock
+07:19:35 [worker(37647)] [0m[34m[INFO] [0musing X11AppInfoProvider
+07:19:35 [worker(37647)] [0m[34m[INFO] [0musing X11Source
+07:19:35 [worker(37647)] [0m[34m[INFO] [0musing X11ProxyInjector
+07:19:35 [worker(37647)] [0m[34m[INFO] [0musing X11Clipboard
+07:19:38 [worker(37647)] [0m[34m[INFO] [0mengine eventloop has terminated, propagating exit event...
+07:19:38 [worker(37647)] [0m[34m[INFO] [0mwaiting for engine exit mode...
+07:19:38 [worker(37647)] [0m[34m[INFO] [0mexiting worker process...

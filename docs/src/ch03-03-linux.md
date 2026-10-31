@@ -1,4 +1,6 @@
-# linux
+# Linux
+
+This fork is Linux-only. See the [current support and build guide](../../README.md#linux-fork-support-and-development) and [verification limits](../audit/TESTS.md).
 
 Espanso on Linux comes in two different flavors: one for X11 and one for Wayland.
 The variant you build or install **must match your active session**, otherwise Espanso may install but silently fail to work.
@@ -39,7 +41,7 @@ it also bundles all the required libraries.
 You can create the AppImage by running (this will work on X11 systems):
 
 ```console
-cargo build --release --no-default-features --features modulo,vendored-tls
+cargo build --locked --release -p espanso --no-default-features --features modulo,vendored-tls
 ./scripts/create_app_image.sh
 ```
 
@@ -50,7 +52,7 @@ You will find the resulting AppImage in the `target/linux/AppImage/out` folder.
 You can build the Espanso binary on X11 by running the following command:
 
 ```console
-cargo build --release --no-default-features --features modulo,vendored-tls
+cargo build --locked --release -p espanso --no-default-features --features modulo,vendored-tls
 ```
 
 You'll then find the `espanso` binary in the `target/release` directory.
@@ -60,9 +62,7 @@ You'll then find the `espanso` binary in the `target/release` directory.
 You can build Espanso on Wayland by running:
 
 ```bash
-cargo build --release --no-default-features --features wayland,modulo,vendored-tls
+cargo build --locked --release -p espanso --no-default-features --features wayland,modulo,vendored-tls
 ```
 
 You'll then find the `espanso` binary in the `target/release` directory.
-```
-

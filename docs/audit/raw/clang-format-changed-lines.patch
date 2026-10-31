@@ -1,0 +1,14 @@
+diff --git a/espanso-inject/src/x11/xdotool/vendor/xdo.c b/espanso-inject/src/x11/xdotool/vendor/xdo.c
+index f0cb48ac..9dece8a6 100644
+--- a/espanso-inject/src/x11/xdotool/vendor/xdo.c
++++ b/espanso-inject/src/x11/xdotool/vendor/xdo.c
+@@ -1778,7 +1778,8 @@ int xdo_get_active_modifiers(const xdo_t *xdo, charcodemap_t **keys,
+ 
+                 if (*nkeys == keys_size) {
+                     keys_size *= 2;
+-                    charcodemap_t *resized = realloc(*keys, keys_size * sizeof(**keys));
++                    charcodemap_t *resized =
++                        realloc(*keys, keys_size * sizeof(**keys));
+                     if (resized == NULL) {
+                         free(*keys);
+                         *keys = NULL;

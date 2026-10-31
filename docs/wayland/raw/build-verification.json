@@ -1,0 +1,179 @@
+[
+  {
+    "name": "build-default-final",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "espanso",
+      "--target-dir",
+      "target/audit/head"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 8.93870271500009
+  },
+  {
+    "name": "build-rustls-restored",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "espanso",
+      "--target-dir",
+      "target/audit/head",
+      "--no-default-features",
+      "--features",
+      "modulo,vendored-tls"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 0.1577280139999857
+  },
+  {
+    "name": "build-noop-0",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "espanso",
+      "--target-dir",
+      "target/audit/head",
+      "--no-default-features",
+      "--features",
+      "modulo,vendored-tls"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 0.151251522000166
+  },
+  {
+    "name": "build-noop-1",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "espanso",
+      "--target-dir",
+      "target/audit/head",
+      "--no-default-features",
+      "--features",
+      "modulo,vendored-tls"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 0.15178591100016092
+  },
+  {
+    "name": "build-noop-2",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "espanso",
+      "--target-dir",
+      "target/audit/head",
+      "--no-default-features",
+      "--features",
+      "modulo,vendored-tls"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 0.15203977600003782
+  },
+  {
+    "name": "build-noop-3",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "espanso",
+      "--target-dir",
+      "target/audit/head",
+      "--no-default-features",
+      "--features",
+      "modulo,vendored-tls"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 0.15221450800004277
+  },
+  {
+    "name": "build-noop-4",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "espanso",
+      "--target-dir",
+      "target/audit/head",
+      "--no-default-features",
+      "--features",
+      "modulo,vendored-tls"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 0.14771176900012506
+  },
+  {
+    "name": "build-touch-main-0",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "espanso",
+      "--target-dir",
+      "target/audit/head",
+      "--no-default-features",
+      "--features",
+      "modulo,vendored-tls"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 9.139570724000123
+  },
+  {
+    "name": "build-touch-main-1",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "espanso",
+      "--target-dir",
+      "target/audit/head",
+      "--no-default-features",
+      "--features",
+      "modulo,vendored-tls"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 9.453960719000179
+  },
+  {
+    "name": "build-touch-main-2",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "espanso",
+      "--target-dir",
+      "target/audit/head",
+      "--no-default-features",
+      "--features",
+      "modulo,vendored-tls"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 9.544912675999967
+  }
+]

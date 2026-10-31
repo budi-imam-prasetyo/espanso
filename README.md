@@ -1,6 +1,6 @@
 # ![Espanso Logo](images/espanso-dark.png#gh-dark-mode-only) ![Espanso Logo](images/espanso-light.png#gh-light-mode-only)
 
-> *A cross-platform Text Expander written in Rust*
+> *A Linux-only Text Expander written in Rust*
 
 ![GitHub release (latest by date)](https://img.shields.io/github/v/release/espanso/espanso)
 ![Maintenance](https://img.shields.io/badge/Maintained-yes-green.svg)
@@ -8,13 +8,87 @@
 [![inspect.software](https://raw.githubusercontent.com/inspect-software/badges/main/v1/e/espanso/espanso.svg)](https://inspect.software/software/espanso/espanso)
 ![License](https://img.shields.io/github/license/espanso/espanso)
 
-![Platforms](https://img.shields.io/badge/platforms-Windows%2C%20macOS%20and%20Linux-blue)
+![Platforms](https://img.shields.io/badge/platforms-Linux-blue)
 
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/espanso/espanso)
 
 |         Example: 2019          |              Example: 2025              |
 | :----------------------------: | :-------------------------------------: |
 | ![example](images/example.gif) | ![example2025](images/example-2025.gif) |
+
+## Linux fork support and development
+
+This fork targets Linux only. Windows and macOS support was removed in
+`7cca600a`; the next stable release is planned as **3.0.0**, with development
+version **3.0.0-dev.1**, because removing supported platforms is a breaking change.
+The upstream links below describe the original project and may include platforms
+this fork does not support.
+
+Choose the build matching your session (`echo "$XDG_SESSION_TYPE"`). X11 and
+Wayland are separate compile-time backends; an X11 build does not become a native
+Wayland build under XWayland. Wayland remains experimental and requires access to
+input devices and `/dev/uinput`, `wl-copy`/`wl-paste`, and compositor-specific app
+information support. Global hotkeys are not implemented by the evdev backend.
+The Linux UI has no system tray implementation. Forms and Search require Modulo.
+Systemd is optional for unmanaged execution and required for managed services.
+
+Build requirements: Rust/Cargo (tested with 1.95.0), a C/C++17 toolchain,
+libxkbcommon, and wxWidgets with `wx-config` for Modulo. X11 additionally needs
+Xlib, XCB, and XTest development libraries. Notifications require a D-Bus session
+and a notification service; Rust's Zbus backend does not link libdbus. Default TLS
+uses OpenSSL; the commands below select the existing Rustls feature, historically
+named `vendored-tls`. These names do not imply a bundled OpenSSL build.
+
+```sh
+# X11, including Forms and Search
+cargo build --locked --release -p espanso --no-default-features --features modulo,vendored-tls
+# Wayland: use a separate output directory to keep both binaries
+cargo build --locked --release -p espanso --no-default-features --features modulo,vendored-tls,wayland --target-dir target/wayland
+# Unit and IPC tests, including the Modulo parser
+cargo test --locked --workspace --no-default-features --features espanso/modulo,espanso/vendored-tls
+# Add espanso/wayland to test the Wayland build
+cargo fmt --all -- --check
+cargo clippy --locked --workspace --all-targets --no-default-features --features espanso/modulo,espanso/vendored-tls -- -D warnings
+bash scripts/test_xdo_memory.sh
+```
+
+The audit ran on CachyOS x86_64 GNU/Linux with X11 integration tested in Xvfb.
+Ubuntu X11/Wayland and Ubuntu ARM64 are configured in CI; this audit does not
+certify those distributions, native Wayland input, ARM64, musl, or every desktop
+environment. Config/runtime/package paths can be isolated with
+`ESPANSO_CONFIG_DIR`, `ESPANSO_RUNTIME_DIR`, and `ESPANSO_PACKAGE_DIR`.
+Existing portable and legacy Linux configuration paths remain supported.
+
+See the [audit](docs/audit/AUDIT.md), [test report](docs/audit/TESTS.md), and
+[reproducible benchmark instructions and results](docs/audit/BENCHMARKS.md).
+Dependency advisories and known runtime limitations remain open; see the audit
+before treating this development version as release-ready.
+
+### Explicit keyboard automation and Wayland portals
+
+The development build adds `espanso automation doctor`, `check`, and `run` with
+validated text, key, shortcut, delay, balanced key-down/up and bounded repeat
+actions. Named `actions` matches are invoked explicitly with `run --trigger`;
+typing their trigger does not execute them. Existing expansion matches keep
+using the existing workers.
+
+On Wayland, automation uses the RemoteDesktop portal's keyboard permission
+dialog and requires `--follow-focus`, acknowledging that the portal cannot
+verify the target window or concurrent physical input. It does not provide
+passive global text capture. On X11, a dedicated XTest connection checks focus,
+layout and pressed-key snapshots. Overlapping jobs and potentially observing
+expansion workers are rejected. No input-device permissions are granted.
+
+```sh
+espanso automation doctor
+espanso automation check --file docs/wayland/examples/workflow.yml
+# Stop expansion workers, review the workflow, then authorize in the desktop dialog:
+espanso automation run --file docs/wayland/examples/workflow.yml --backend portal --follow-focus --start-delay 3000
+```
+
+See [setup, syntax, capability matrix and security limitations](docs/wayland/README.md)
+and [test/benchmark evidence](docs/wayland/RESULTS.md). This does not replace
+legacy EVDEV Wayland expansion or certify all requested desktop integrations.
 
 ## Quick Links
 
@@ -35,7 +109,7 @@ This is useful in many ways:
 
 ## Key Features
 
-* Cross-platform (**Windows**, **macOS**, **Linux**)
+* Linux desktop support with separate X11 and experimental Wayland builds
 * Privacy-first (100% local, no tracking)
 * Works with almost **any program**
 * **Emoji** support 😄
@@ -90,10 +164,6 @@ So many people have helped the project along the way. Thank you all!
 
 [![Image](https://contrib.rocks/image?repo=espanso/espanso)](https://github.com/espanso/espanso/graphs/contributors)
 
-## Sponsors
-
-We want to thank SignPath.io for code signing the Windows binaries ❤️
-
 ## Donations
 
 espanso is a free, open-source software project created by [Federico Terzi](https://github.com/federico-terzi) and now maintained by a small team.<br />
@@ -111,7 +181,6 @@ please consider  making a small donation, it really helps :)
 * Thanks to [libxdo](https://github.com/jordansissel/xdotool) and [xclip](https://github.com/astrand/xclip), used to implement the Linux port.
 * Thanks to [libxkbcommon](https://xkbcommon.org/) and [wl-clipboard](https://github.com/bugaevc/wl-clipboard), used to implement the Wayland port.
 * Thanks to [wxWidgets](https://www.wxwidgets.org/) for providing a powerful cross-platform GUI library.
-* Free code signing provided by SignPath.io, certificate by SignPath Foundation.
 
 ## License
 

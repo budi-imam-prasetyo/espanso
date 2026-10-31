@@ -1,0 +1,729 @@
+   Compiling proc-macro2 v1.0.94
+   Compiling unicode-ident v1.0.12
+   Compiling cfg-if v1.0.0
+   Compiling autocfg v1.1.0
+   Compiling libc v0.2.174
+   Compiling log v0.4.14
+   Compiling shlex v1.3.0
+   Compiling find-msvc-tools v0.1.4
+   Compiling cc v1.2.45
+   Compiling quote v1.0.40
+   Compiling syn v2.0.100
+   Compiling serde v1.0.219
+   Compiling memchr v2.5.0
+   Compiling once_cell v1.19.0
+   Compiling thiserror v1.0.56
+   Compiling pin-project-lite v0.2.14
+   Compiling version_check v0.9.5
+   Compiling anyhow v1.0.38
+   Compiling slab v0.4.9
+   Compiling pkg-config v0.3.19
+   Compiling futures-core v0.3.31
+   Compiling bitflags v2.9.1
+   Compiling tracing-core v0.1.32
+   Compiling crossbeam-utils v0.8.19
+   Compiling ryu v1.0.5
+   Compiling aho-corasick v0.7.19
+   Compiling futures-io v0.3.31
+   Compiling getrandom v0.2.2
+   Compiling regex-syntax v0.6.27
+   Compiling scopeguard v1.1.0
+   Compiling itoa v0.4.7
+   Compiling lazy_static v1.5.0
+   Compiling regex v1.5.5
+   Compiling serde_derive v1.0.219
+   Compiling thiserror-impl v1.0.56
+   Compiling tracing-attributes v0.1.30
+   Compiling tracing v0.1.40
+   Compiling serde_json v1.0.62
+   Compiling rustix v0.38.32
+   Compiling ring v0.16.20
+   Compiling num_cpus v1.13.0
+   Compiling linux-raw-sys v0.4.13
+   Compiling equivalent v1.0.1
+   Compiling hashbrown v0.15.4
+   Compiling bytes v1.1.0
+   Compiling indexmap v2.10.0
+   Compiling tokio v1.28.2
+   Compiling itoa v1.0.6
+   Compiling spin v0.5.2
+   Compiling untrusted v0.7.1
+   Compiling mio v0.8.6
+   Compiling socket2 v0.4.9
+   Compiling remove_dir_all v0.5.3
+   Compiling futures-task v0.3.17
+   Compiling smallvec v1.13.2
+   Compiling futures-util v0.3.17
+   Compiling ppv-lite86 v0.2.10
+   Compiling typenum v1.14.0
+   Compiling fnv v1.0.7
+   Compiling getrandom v0.1.16
+   Compiling http v0.2.4
+   Compiling webpki v0.22.2
+   Compiling generic-array v0.14.4
+   Compiling rand v0.4.6
+   Compiling pin-utils v0.1.0
+   Compiling futures-channel v0.3.17
+   Compiling tinyvec_macros v0.1.0
+   Compiling futures-sink v0.3.17
+   Compiling httparse v1.8.0
+   Compiling hex v0.4.3
+   Compiling matches v0.1.9
+   Compiling rustls v0.20.8
+   Compiling tokio-util v0.7.3
+   Compiling tinyvec v1.3.1
+   Compiling tempdir v0.3.7
+   Compiling sct v0.7.0
+   Compiling bzip2-sys v0.1.11+1.0.8
+   Compiling miniz_oxide v0.4.4
+   Compiling unicode-xid v0.2.1
+   Compiling unsafe-libyaml-norway v0.2.15
+   Compiling crc32fast v1.2.1
+   Compiling siphasher v0.3.6
+   Compiling try-lock v0.2.3
+   Compiling percent-encoding v2.1.0
+   Compiling parking v2.2.1
+   Compiling form_urlencoded v1.0.1
+   Compiling h2 v0.3.26
+   Compiling serde_norway v0.9.42
+   Compiling want v0.3.0
+   Compiling rand_core v0.5.1
+   Compiling unicode-normalization v0.1.19
+   Compiling http-body v0.4.3
+   Compiling concurrent-queue v2.5.0
+   Compiling num-traits v0.2.14
+   Compiling memoffset v0.6.5
+   Compiling adler v1.0.2
+   Compiling glob v0.3.0
+   Compiling tower-service v0.3.1
+   Compiling httpdate v1.0.1
+   Compiling encoding_rs v0.8.28
+   Compiling unicode-bidi v0.3.6
+   Compiling syn v1.0.67
+   Compiling idna v0.2.3
+   Compiling hyper v0.14.26
+   Compiling tokio-rustls v0.23.4
+   Compiling rand_core v0.6.2
+   Compiling polling v3.6.0
+   Compiling crossbeam-epoch v0.9.8
+   Compiling cfg_aliases v0.2.1
+   Compiling base64 v0.21.0
+   Compiling winnow v0.7.12
+   Compiling rustls-pemfile v1.0.2
+   Compiling hyper-rustls v0.23.2
+   Compiling flate2 v1.0.20
+   Compiling bzip2 v0.4.4
+   Compiling rand_chacha v0.3.0
+   Compiling url v2.2.2
+   Compiling event-listener v5.4.0
+   Compiling rand_pcg v0.2.1
+   Compiling rand_chacha v0.2.2
+   Compiling block-buffer v0.9.0
+   Compiling digest v0.9.0
+   Compiling serde_urlencoded v0.7.1
+   Compiling webpki-roots v0.22.6
+   Compiling wayland-sys v0.31.5
+   Compiling libloading v0.7.0
+   Compiling byteorder v1.4.3
+   Compiling cpufeatures v0.2.1
+   Compiling toml_datetime v0.6.11
+   Compiling mime v0.3.16
+   Compiling ipnet v2.3.1
+   Compiling opaque-debug v0.3.0
+   Compiling sha2 v0.9.6
+   Compiling reqwest v0.11.17
+   Compiling zip v0.5.13
+   Compiling toml_edit v0.22.27
+   Compiling dlib v0.5.2
+   Compiling rand v0.7.3
+   Compiling event-listener-strategy v0.5.4
+   Compiling rand v0.8.6
+   Compiling phf_shared v0.8.0
+   Compiling phf_shared v0.10.0
+   Compiling enumflags2_derive v0.7.12
+   Compiling wayland-backend v0.3.7
+   Compiling memoffset v0.9.1
+   Compiling static_assertions v1.1.0
+   Compiling fs_extra v1.3.0
+   Compiling fastrand v2.3.0
+   Compiling natord v1.0.9
+   Compiling zvariant_utils v3.2.0
+   Compiling proc-macro-crate v3.3.0
+   Compiling phf_generator v0.10.0
+   Compiling phf_generator v0.8.0
+   Compiling crossbeam-deque v0.8.1
+   Compiling crossbeam-channel v0.5.0
+   Compiling scoped-tls v1.0.0
+   Compiling new_debug_unreachable v1.0.4
+   Compiling heck v0.4.1
+   Compiling downcast-rs v1.2.0
+   Compiling enum-as-inner v0.6.0
+   Compiling zvariant_derive v5.6.0
+   Compiling string_cache_codegen v0.5.1
+   Compiling phf_codegen v0.10.0
+   Compiling espanso-package v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-package)
+   Compiling futures-lite v2.6.0
+   Compiling quick-xml v0.36.2
+   Compiling unicase v2.6.0
+   Compiling espanso-info v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-info)
+   Compiling wayland-client v0.31.6
+   Compiling rustix v1.0.8
+   Compiling mac v0.1.1
+   Compiling crossbeam-queue v0.3.5
+   Compiling wayland-scanner v0.31.5
+   Compiling futf v0.1.4
+   Compiling markup5ever v0.11.0
+   Compiling utf-8 v0.7.6
+   Compiling precomputed-hash v0.1.1
+   Compiling linux-raw-sys v0.9.4
+   Compiling string_cache v0.8.1
+   Compiling tendril v0.4.2
+   Compiling phf v0.10.1
+   Compiling enumflags2 v0.7.12
+   Compiling async-lock v3.4.0
+   Compiling nom v6.1.2
+   Compiling lock_api v0.4.11
+   Compiling hashbrown v0.12.3
+   Compiling endi v1.1.0
+   Compiling async-task v4.7.1
+   Compiling parking_lot_core v0.9.9
+   Compiling zvariant v5.6.0
+   Compiling async-io v2.5.0
+   Compiling crossbeam v0.8.1
+   Compiling async-channel v2.5.0
+   Compiling html5ever v0.26.0
+   Compiling nix v0.30.1
+   Compiling bytemuck_derive v1.6.0
+   Compiling signal-hook-registry v1.4.5
+   Compiling atomic-waker v1.1.2
+   Compiling unicode-width v0.1.8
+   Compiling piper v0.2.4
+   Compiling bytemuck v1.15.0
+   Compiling async-signal v0.2.12
+   Compiling zbus_names v4.2.0
+   Compiling pulldown-cmark v0.13.0
+   Compiling iana-time-zone v0.1.63
+   Compiling unicode-width v0.2.1
+   Compiling pure-rust-locales v0.8.1
+   Compiling either v1.6.1
+   Compiling zerocopy v0.8.27
+   Compiling siphasher v1.0.1
+   Compiling phf_shared v0.12.1
+   Compiling chrono v0.4.41
+   Compiling getopts v0.2.24
+   Compiling xcursor v0.3.3
+   Compiling dashmap v5.4.0
+   Compiling zbus_macros v5.9.0
+   Compiling async-process v2.4.0
+   Compiling xkeysym v0.2.0
+   Compiling blocking v1.6.2
+   Compiling xml5ever v0.17.0
+   Compiling async-executor v1.11.0
+   Compiling wayland-protocols v0.31.2
+   Compiling async-broadcast v0.7.2
+   Compiling nix v0.29.0
+   Compiling calloop v0.12.4
+   Compiling async-trait v0.1.88
+   Compiling serde_repr v0.1.20
+   Compiling smithay-client-toolkit v0.18.1
+   Compiling ordered-stream v0.2.0
+   Compiling ahash v0.8.12
+   Compiling sys-locale v0.1.0
+   Compiling memmap2 v0.8.0
+   Compiling pulldown-cmark-escape v0.11.0
+   Compiling cty v0.2.2
+   Compiling cursor-icon v1.1.0
+   Compiling lazycell v1.3.0
+   Compiling rayon-core v1.9.3
+   Compiling chrono-tz v0.10.4
+   Compiling same-file v1.0.6
+   Compiling bitflags v1.2.1
+   Compiling walkdir v2.3.1
+   Compiling espanso-modulo v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-modulo)
+   Compiling wayland-csd-frame v0.3.0
+   Compiling cstr_core v0.2.5
+   Compiling xkbcommon v0.7.0
+   Compiling wayland-protocols-wlr v0.2.0
+   Compiling zbus v5.9.0
+   Compiling calloop-wayland-source v0.2.0
+   Compiling html2text v0.12.0
+   Compiling wayland-cursor v0.31.1
+   Compiling phf v0.12.1
+   Compiling espanso-inject v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-inject)
+   Compiling espanso-detect v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-detect)
+   Compiling espanso-clipboard v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-clipboard)
+   Compiling memmap2 v0.9.4
+   Compiling vcpkg v0.2.15
+   Compiling unindent v0.1.7
+   Compiling unicode-segmentation v1.12.0
+   Compiling cfg-if v0.1.10
+   Compiling espanso-ui v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-ui)
+   Compiling predicates-core v1.0.2
+   Compiling net2 v0.2.37
+   Compiling indoc v1.0.3
+   Compiling libsqlite3-sys v0.26.0
+   Compiling notify-rust v4.11.7
+   Compiling itertools v0.10.0
+   Compiling tempfile v3.2.0
+   Compiling ordered-float v2.1.1
+   Compiling float-cmp v0.8.0
+   Compiling wait-timeout v0.2.0
+   Compiling iovec v0.1.4
+   Compiling indexmap v1.9.3
+   Compiling rayon v1.5.3
+   Compiling treeline v0.1.0
+   Compiling difference v2.0.0
+   Compiling allocator-api2 v0.2.21
+   Compiling normalize-line-endings v0.3.0
+   Compiling dunce v1.0.1
+   Compiling predicates v1.0.8
+   Compiling hashbrown v0.14.5
+   Compiling predicates-tree v1.0.2
+   Compiling mio v0.6.23
+   Compiling espanso-engine v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-engine)
+   Compiling mockall_derive v0.9.1
+   Compiling terminal_size v0.1.17
+   Compiling inotify-sys v0.1.5
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp: In member function 'void SearchFrame::OnCharEvent(wxKeyEvent&)':
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp:289:43: warning: comparison of integer expressions of different signedness: 'size_t' {aka 'long unsigned int'} and 'int' [-Wsign-compare]
+warning: espanso-modulo@0.1.0:   289 |             if (resultBox->GetItemCount() > index) {
+warning: espanso-modulo@0.1.0:       |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp: In member function 'void SearchFrame::SelectNext()':
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp:412:39: warning: comparison of integer expressions of different signedness: 'int' and 'size_t' {aka 'long unsigned int'} [-Wsign-compare]
+warning: espanso-modulo@0.1.0:   412 |         if (resultBox->GetSelection() < (resultBox->GetItemCount() - 1)) {
+warning: espanso-modulo@0.1.0:       |             ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Compiling downcast v0.10.0
+   Compiling fragile v1.0.0
+   Compiling os_str_bytes v6.6.1
+   Compiling termcolor v1.1.2
+   Compiling regex-automata v0.1.10
+   Compiling bstr v0.2.15
+   Compiling clap_lex v0.2.4
+   Compiling mockall v0.9.1
+   Compiling heck v0.3.2
+   Compiling inotify v0.7.1
+   Compiling console v0.14.1
+   Compiling mio-extras v2.0.6
+   Compiling hashlink v0.8.4
+   Compiling espanso-config v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-config)
+   Compiling espanso-render v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-render)
+   Compiling espanso-match v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-match)
+   Compiling const_format_proc_macros v0.2.14
+   Compiling espanso-ipc v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-ipc)
+   Compiling espanso-kvs v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-kvs)
+   Compiling filetime v0.2.14
+   Compiling atty v0.2.14
+   Compiling errno v0.2.7
+   Compiling dirs-sys v0.3.5
+   Compiling strsim v0.10.0
+   Compiling fallible-iterator v0.2.0
+   Compiling textwrap v0.16.1
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling zeroize v1.3.0
+   Compiling dialoguer v0.8.0
+   Compiling clap v3.2.25
+   Compiling dirs v3.0.1
+   Compiling caps v0.5.2
+   Compiling notify v4.0.17
+   Compiling const_format v0.2.14
+   Compiling sysinfo v0.28.4
+   Compiling enum-as-inner v0.3.3
+   Compiling opener v0.5.0
+   Compiling simplelog v0.9.0
+   Compiling colored v2.1.0
+   Compiling fs2 v0.4.3
+   Compiling log-panics v2.0.0
+   Compiling rusqlite v0.29.0
+   Compiling espanso v3.0.0-dev.1 (/home/ryoukaii/data/labs/espanso/espanso)
+    Finished `release` profile [optimized] target(s) in 4m 45s
+warning: the following packages contain code that will be rejected by a future version of Rust: nom v6.1.2
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+     Running unittests src/main.rs (target/audit/wayland/release/deps/espanso-d0186ab9d0fccd71)
+
+running 13 tests
+test tests::test_preprocess_aliases_install_with_package_name ... ok
+test tests::test_preprocess_aliases_package_install ... ok
+test tests::test_preprocess_aliases_only_program_name ... ok
+test tests::test_preprocess_aliases_no_alias_needed ... ok
+test tests::test_preprocess_aliases_preserves_case ... ok
+test tests::test_preprocess_aliases_service_restart ... ok
+test tests::test_preprocess_aliases_service_start ... ok
+test tests::test_preprocess_aliases_service_status ... ok
+test tests::test_preprocess_aliases_service_stop ... ok
+test tests::test_preprocess_aliases_skips_vebose_argument ... ok
+test tests::test_preprocess_aliases_unknown_command ... ok
+test tests::test_preprocess_aliases_with_additional_args ... ok
+test tests::test_preprocess_aliases_package_uninstall ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_clipboard-7b2d5b3fe8b3cbba)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_config-34f23ae9ced4dcf3)
+
+running 97 tests
+test config::parse::yaml::tests::conversion_to_parsed_config_works_correctly ... ok
+test config::path::tests::calculate_paths_absolute_paths ... ok
+test config::path::tests::calculate_paths_relative_paths ... ok
+test config::parse::yaml::tests::parse_unquoted_flow_value_in_config_issue_2748 ... ok
+test config::resolve::tests::aggregate_excludes_custom_excludes ... ok
+test config::path::tests::calculate_paths_relative_with_parent_modifier ... ok
+test config::resolve::tests::aggregate_excludes_empty_config ... ok
+test config::resolve::tests::aggregate_excludes_extra_excludes ... ok
+test config::resolve::tests::aggregate_excludes_excludes_and_extra_excludes ... ok
+test config::resolve::tests::aggregate_excludes_no_standard ... ok
+test config::resolve::tests::aggregate_includes_extra_includes ... ok
+test config::resolve::tests::aggregate_includes_custom_includes ... ok
+test config::resolve::tests::aggregate_includes_empty_config ... ok
+test config::resolve::tests::aggregate_includes_includes_and_extra_includes ... ok
+test config::resolve::tests::aggregate_includes_no_standard ... ok
+test config::resolve::tests::is_match_filter_class ... ok
+test config::resolve::tests::is_match_filter_exec ... ok
+test config::resolve::tests::is_match_multiple_filters ... ok
+test config::resolve::tests::is_match_filter_os ... ok
+test config::resolve::tests::match_paths_generated_correctly ... ok
+test config::resolve::tests::match_paths_generated_correctly_with_child_config ... ok
+test config::resolve::tests::is_match_filter_title ... ok
+test config::resolve::tests::match_paths_generated_correctly_with_underscore_files ... ok
+test config::resolve::tests::is_match_no_filters ... ok
+test config::resolve::tests::merge_parent_field_child_overwrite_parent ... ok
+test config::resolve::tests::merge_parent_field_parent_fallback ... ok
+test config::store::tests::config_store_active_fallback_to_default_if_no_match ... ok
+test config::store::tests::config_store_selects_correctly ... ok
+test config::util::tests::os_matches_linux ... ok
+test matches::group::loader::tests::load_group_invalid_format ... ok
+test matches::group::loader::tests::load_group_missing_extension ... ok
+test matches::group::loader::tests::load_group_parsing_error ... ok
+test matches::group::loader::tests::load_group_yaml_format_2 ... ok
+test matches::group::loader::yaml::parse::tests::parse_unquoted_flow_arrow_value ... ok
+test matches::group::loader::tests::load_group_yaml_format ... ok
+test matches::group::loader::tests::load_group_yaml_format_casing ... ok
+test matches::group::loader::yaml::parse::tests::parse_unquoted_flow_triggers_issue_2748 ... ok
+test matches::group::loader::yaml::parse::tests::parse_unquoted_flow_triggers_spaced_emoticons ... ok
+test matches::group::loader::yaml::parse::tests::parse_unquoted_flow_trigger_with_block_scalar_body ... ok
+test matches::group::loader::yaml::tests::basic_match_maps_correctly ... ok
+test matches::group::loader::yaml::tests::importer_invalid_syntax ... ok
+test matches::group::loader::yaml::tests::importer_is_supported ... ok
+test matches::group::loader::yaml::tests::importer_works_correctly ... ok
+test matches::group::loader::yaml::tests::left_word_maps_correctly ... ok
+test matches::group::loader::yaml::tests::multiple_triggers_maps_correctly ... ok
+test matches::group::loader::yaml::tests::propagate_case_maps_correctly ... ok
+test matches::group::loader::yaml::tests::right_word_maps_correctly ... ok
+test matches::group::loader::yaml::tests::uppercase_style_maps_correctly ... ok
+test matches::group::loader::yaml::tests::vars_inject_vars_and_depends_on ... ok
+test matches::group::loader::yaml::tests::vars_maps_correctly ... ok
+test matches::group::loader::yaml::tests::vars_no_params_maps_correctly ... ok
+test matches::group::loader::yaml::tests::word_maps_correctly ... ok
+test matches::group::loader::yaml::util::tests::convert_params_invalid_key_type ... ok
+test matches::group::loader::yaml::util::tests::convert_params_works_correctly ... ok
+test matches::group::loader::yaml::util::tests::convert_value_array ... ok
+test matches::group::loader::yaml::util::tests::convert_value_bool ... ok
+test matches::group::loader::yaml::util::tests::convert_value_null ... ok
+test matches::group::loader::yaml::util::tests::convert_value_number ... ok
+test matches::group::loader::yaml::util::tests::convert_value_params ... ok
+test matches::group::loader::yaml::util::tests::convert_value_string ... ok
+test matches::group::path::tests::resolve_imports_parent_relative_path ... ok
+test matches::group::loader::yaml::tests::form_maps_correctly_legacy_format ... ok
+test matches::group::loader::yaml::tests::form_maps_correctly ... ok
+test matches::group::loader::yaml::tests::form_maps_correctly_with_variable_injection ... ok
+test matches::group::path::tests::resolve_imports_works_correctly ... ok
+test matches::store::default::tests::match_store_handles_circular_dependency ... ok
+test matches::store::default::tests::match_store_query_handles_circular_depencencies ... ok
+test matches::store::default::tests::match_store_loads_correctly ... ok
+test matches::store::default::tests::match_store_query_multiple_paths ... ok
+test matches::store::default::tests::match_store_query_handle_duplicates_when_imports_and_paths_overlap ... ok
+test matches::tests::match_cause_regex_description ... ok
+test matches::tests::match_cause_regex_long_description ... ok
+test matches::store::default::tests::match_store_query_single_path_with_imports ... ok
+test matches::tests::match_cause_trigger_long_description ... ok
+test matches::tests::match_cause_trigger_description ... ok
+test tests::load_fatal_errors ... ok
+test tests::load_non_fatal_errors ... ok
+test tests::load_without_valid_config_dir ... ok
+test tests::load_non_fatal_match_errors ... ok
+test util::tests::is_yaml_empty_document_with_comments ... ok
+test util::tests::is_yaml_empty_document_empty ... ok
+test util::tests::is_yaml_empty_document_with_comments_and_content ... ok
+test util::tests::is_yaml_empty_document_with_content ... ok
+test util::tests::lenient_flow_quote_does_not_change_valid_flow_values ... ok
+test util::tests::lenient_flow_quote_does_not_touch_feature_or_reserved_indicators ... ok
+test util::tests::lenient_flow_quote_escapes_embedded_single_quote ... ok
+test util::tests::lenient_flow_quote_corpus_zero_regression_and_fixes ... ok
+test util::tests::lenient_flow_quote_identity_without_flow_collections ... ok
+test util::tests::lenient_flow_quote_leaves_quoted_scalars_untouched ... ok
+test util::tests::lenient_flow_quote_preserves_block_scalar_bodies ... ok
+test util::tests::lenient_flow_quote_quotes_issue_2748_cases ... ok
+test tests::load_works_correctly ... ok
+test util::tests::lenient_flow_quote_quotes_literal_value_first_chars ... ok
+test util::tests::parse_lenient_does_not_corrupt_pathological_flow_input ... ok
+test util::tests::parse_lenient_returns_strict_error_for_genuinely_malformed_yaml ... ok
+test util::tests::lenient_flow_quote_keeps_dash_led_scalar_bare ... ok
+test util::tests::lenient_flow_quote_is_robust_against_pathological_input ... ok
+
+test result: ok. 97 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_detect-335393121de39e63)
+
+running 7 tests
+test evdev::tests::raw_to_input_event_keyboard_works_correctly ... ok
+test evdev::tests::raw_to_input_event_mouse_works_correctly ... ok
+test hotkey::keys::tests::parse_invalid_keys ... ok
+test hotkey::tests::modifiers_detected_correcty ... ok
+test hotkey::keys::tests::parse_works_correctly ... ok
+test hotkey::tests::modifies_formatted_correctly ... ok
+test hotkey::tests::parse_correctly ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_engine-e3655be59370ee2b)
+
+running 4 tests
+test process::middleware::markdown::tests::test_remove_paragraph_tag_if_single_occurrence ... ok
+test process::middleware::open_config::tests::unrelated_event_preserves_type_and_source_without_reading_config_path ... ok
+test process::middleware::open_config::tests::missing_opener_and_missing_config_directory_do_not_crash_engine ... ok
+test process::middleware::open_config::tests::failing_opener_does_not_crash_engine ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_info-80a4e0fbaf43821b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_inject-896123bd31803c46)
+
+running 2 tests
+test keys::tests::parse_invalid_keys ... ok
+test keys::tests::parse_works_correctly ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_ipc-ca489298a445f5d5)
+
+running 5 tests
+test tests::ipc_async_message ... ignored, flaky test
+test tests::ipc_multiple_clients ... ignored, takes too loong to test this (way over 60 seconds)
+test tests::ipc_sync_message ... ignored, flaky test
+test tests::ipc_sync_big_payload_message ... ok
+test tests::ipc_multiple_sync_with_delay_message ... ok
+
+test result: ok. 2 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.50s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_kvs-3bb4fdc251b9a507)
+
+running 6 tests
+test persistent::tests::test_invalid_key_names ... ok
+test persistent::tests::test_valid_key_names ... ok
+test tests::test_delete_non_existing_key ... ok
+test tests::test_invalid_key_name ... ok
+test tests::test_base_types ... ok
+test tests::test_type_mismatch ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_match-6a16c628ff69c9ad)
+
+running 17 tests
+test regex::tests::matcher_max_buffer_size ... ok
+test regex::tests::matcher_simple_matches ... ok
+test rolling::matcher::tests::matcher_process_case_insensitive ... ok
+test rolling::matcher::tests::matcher_process_simple_strings ... ok
+test rolling::matcher::tests::matcher_process_word_matches ... ok
+test rolling::tests::test_match_from_string_case_insensitive ... ok
+test rolling::tests::test_match_from_string_base_case ... ok
+test regex::tests::matcher_with_variables ... ok
+test rolling::tests::test_match_from_string_left_word ... ok
+test rolling::tests::test_match_from_string_right_word ... ok
+test rolling::tree::tests::generate_tree_from_items_keys ... ok
+test rolling::tree::tests::generate_tree_from_items_mixed ... ok
+test rolling::tree::tests::generate_tree_from_items_simple_strings ... ok
+test rolling::util::tests::extract_string_from_events_all_chars ... ok
+test rolling::util::tests::extract_string_from_events_mixed ... ok
+test rolling::util::tests::extract_string_from_events_no_chars ... ok
+test rolling::util::tests::extract_string_from_events_word_separators ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_modulo-786161f18fde75d1)
+
+running 3 tests
+test form::parser::layout::tests::test_parse_layout_2 ... ok
+test form::parser::layout::tests::test_parse_layout_legacy_syntax ... ok
+test form::parser::layout::tests::test_parse_layout ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_package-11224599b9d528d5)
+
+running 12 tests
+test archive::default::tests::test_package_saved_correctly ... ok
+test provider::github::tests::test_download_github_package ... ignored, It fails with 'dns error: failed to lookup address information: Temporary failure in name resolution
+test archive::default::tests::test_delete_package ... ok
+test archive::default::tests::test_list_packages ... ok
+test resolver::tests::test_malformed_manifest ... ok
+test resolver::tests::test_read_manifest_base_dir ... ok
+test archive::default::tests::test_package_already_present ... ok
+test resolver::tests::test_no_manifest_error ... ok
+test resolver::tests::test_read_manifests_nested_dirs ... ok
+test util::gitlab::tests::test_extract_gitlab_url_parts ... ok
+test resolver::tests::test_resolve_package ... ok
+test util::github::tests::test_extract_github_url_parts ... ok
+
+test result: ok. 11 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_render-043678eb60df5972)
+
+running 60 tests
+test extension::clipboard::tests::clipboard_works_correctly ... ok
+test extension::clipboard::tests::none_clipboard_produces_error ... ok
+test extension::date::tests::date_formatted_correctly ... ok
+test extension::date::tests::default_locale_works_correctly ... ok
+test extension::date::tests::invalid_locale_should_default_to_en_us ... ok
+test extension::date::tests::invalid_format_should_return_error ... ok
+test extension::date::tests::invalid_timezone_fallback_to_local ... ok
+test extension::date::tests::named_timezone_works ... ok
+test extension::date::tests::offset_with_invalid_string_is_ignored ... ok
+test extension::date::tests::offset_with_string_works ... ok
+test extension::date::tests::offset_works_correctly ... ok
+test extension::date::tests::utc_timezone_works ... ok
+test extension::echo::tests::echo_coerces_scalars ... ok
+test extension::date::tests::override_locale ... ok
+test extension::echo::tests::echo_rejects_non_scalars ... ok
+test extension::echo::tests::echo_works_correctly ... ok
+test extension::echo::tests::missing_echo_parameter ... ok
+test extension::random::tests::missing_echo_parameter ... ok
+test extension::random::tests::random_works_correctly ... ok
+test extension::script::tests::exit_error ... ok
+test extension::script::tests::ignore_error ... ok
+test extension::script::tests::basic ... ok
+test extension::script::tests::basic_no_trim ... ok
+test extension::script::tests::invalid_command ... ok
+test extension::script::tests::var_injection ... ok
+test extension::shell::tests::shell_not_trimmed ... ok
+test extension::shell::tests::exit_error ... ok
+test extension::shell::tests::invalid_command ... ok
+test extension::util::tests::test_convert_to_env_variables ... ok
+test extension::shell::tests::pipes ... ok
+test extension::shell::tests::shell_trimmed ... ok
+test renderer::tests::basic_variable ... ok
+test renderer::tests::disable_variable_injection ... ok
+test extension::shell::tests::var_injection ... ok
+test renderer::tests::dict_variable_variable ... ok
+test renderer::tests::escaped_variable_injection ... ok
+test renderer::tests::extension_error_propagates ... ok
+test renderer::tests::global_variable ... ok
+test renderer::tests::extension_aborting_propagates ... ok
+test renderer::tests::global_variable_depends_on ... ok
+test renderer::tests::global_variable_explicit_ordering ... ok
+test renderer::tests::global_dict_variable ... ok
+test renderer::tests::missing_nested_match ... ok
+test renderer::tests::local_variable_explicit_ordering ... ok
+test renderer::tests::nested_global_variable ... ok
+test renderer::tests::nested_global_variable_circular_dependency_should_fail ... ok
+test renderer::tests::no_variable_capitalize ... ok
+test renderer::tests::nested_match ... ok
+test renderer::tests::missing_variable ... ok
+test renderer::tests::no_variable_no_styling ... ok
+test renderer::tests::variable_escape ... ok
+test renderer::tests::no_variable_uppercase ... ok
+test renderer::tests::variable_injection ... ok
+test renderer::tests::variable_injection_local_var_takes_precedence_over_global ... ok
+test renderer::tests::variable_injection_missing_var ... ok
+test renderer::tests::variable_injection_with_global_variable ... ok
+test renderer::util::tests::get_body_variable_names_multiple_vars ... ok
+test renderer::util::tests::get_body_variable_names_no_vars ... ok
+test renderer::util::tests::test_inject_variables_into_params ... ok
+test renderer::tests::no_variable_capitalize_words ... ok
+
+test result: ok. 60 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_ui-dfa43bc8802ca00d)
+
+running 1 test
+test menu::tests::test_context_menu_serializes_correctly ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_clipboard
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_config
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_detect
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_info
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_inject
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_ipc
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_kvs
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_match
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_modulo
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_package
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_render
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_ui
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

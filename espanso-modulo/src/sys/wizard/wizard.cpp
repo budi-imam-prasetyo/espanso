@@ -358,10 +358,6 @@ bool WizardApp::OnInit() {
 }
 
 extern "C" int interop_show_wizard(WizardMetadata *_metadata) {
-// Setup high DPI support on Windows
-#ifdef __WXMSW__
-    SetProcessDPIAware();
-#endif
 
     wizard_metadata = _metadata;
 

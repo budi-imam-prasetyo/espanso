@@ -1,0 +1,20 @@
+[
+  {
+    "command": [
+      "target/audit/head/release/espanso",
+      "automation",
+      "doctor"
+    ],
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "command": [
+      "target/audit/wayland/release/espanso",
+      "automation",
+      "doctor"
+    ],
+    "exit_code": 0,
+    "stderr": ""
+  }
+]

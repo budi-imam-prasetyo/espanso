@@ -85,10 +85,6 @@ bool TextViewApp::OnInit() {
 }
 
 extern "C" void interop_show_text_view(TextViewMetadata *_metadata) {
-// Setup high DPI support on Windows
-#ifdef __WXMSW__
-    SetProcessDPIAware();
-#endif
 
     text_view_metadata = _metadata;
 

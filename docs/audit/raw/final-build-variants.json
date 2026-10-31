@@ -1,0 +1,35 @@
+[
+  {
+    "name": "build-default-complete",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "espanso",
+      "--target-dir",
+      "target/audit/head"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 10.72187080600088
+  },
+  {
+    "name": "build-rustls-restored",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "espanso",
+      "--no-default-features",
+      "--features",
+      "modulo,vendored-tls",
+      "--target-dir",
+      "target/audit/head"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 0.16415778400005365
+  }
+]

@@ -1,0 +1,402 @@
+{
+  "profile": "release; default incremental code generation disabled",
+  "no_op": {
+    "parent": [
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "espanso",
+          "--no-default-features",
+          "--features",
+          "modulo,vendored-tls",
+          "--target-dir",
+          "/home/ryoukaii/data/labs/espanso/target/audit/parent"
+        ],
+        "cwd": "/tmp/espanso-audit-parent",
+        "elapsed_s": 11.119360404998588,
+        "exit_code": 0,
+        "log": "build-noop-parent-2.log"
+      },
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "espanso",
+          "--no-default-features",
+          "--features",
+          "modulo,vendored-tls",
+          "--target-dir",
+          "/home/ryoukaii/data/labs/espanso/target/audit/parent"
+        ],
+        "cwd": "/tmp/espanso-audit-parent",
+        "elapsed_s": 11.856595252998886,
+        "exit_code": 0,
+        "log": "build-noop-parent-3.log"
+      },
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "espanso",
+          "--no-default-features",
+          "--features",
+          "modulo,vendored-tls",
+          "--target-dir",
+          "/home/ryoukaii/data/labs/espanso/target/audit/parent"
+        ],
+        "cwd": "/tmp/espanso-audit-parent",
+        "elapsed_s": 12.407992934000504,
+        "exit_code": 0,
+        "log": "build-noop-parent-5.log"
+      },
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "espanso",
+          "--no-default-features",
+          "--features",
+          "modulo,vendored-tls",
+          "--target-dir",
+          "/home/ryoukaii/data/labs/espanso/target/audit/parent"
+        ],
+        "cwd": "/tmp/espanso-audit-parent",
+        "elapsed_s": 12.94501727199895,
+        "exit_code": 0,
+        "log": "build-noop-parent-7.log"
+      },
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "espanso",
+          "--no-default-features",
+          "--features",
+          "modulo,vendored-tls",
+          "--target-dir",
+          "/home/ryoukaii/data/labs/espanso/target/audit/parent"
+        ],
+        "cwd": "/tmp/espanso-audit-parent",
+        "elapsed_s": 12.820677641999282,
+        "exit_code": 0,
+        "log": "build-noop-parent-8.log"
+      }
+    ],
+    "audited": [
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "espanso",
+          "--no-default-features",
+          "--features",
+          "modulo,vendored-tls",
+          "--target-dir",
+          "/home/ryoukaii/data/labs/espanso/target/audit/head"
+        ],
+        "cwd": "/home/ryoukaii/data/labs/espanso",
+        "elapsed_s": 0.15519352199953573,
+        "exit_code": 0,
+        "log": "build-final-noop-0.log"
+      },
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "espanso",
+          "--no-default-features",
+          "--features",
+          "modulo,vendored-tls",
+          "--target-dir",
+          "/home/ryoukaii/data/labs/espanso/target/audit/head"
+        ],
+        "cwd": "/home/ryoukaii/data/labs/espanso",
+        "elapsed_s": 0.15156544300043606,
+        "exit_code": 0,
+        "log": "build-final-noop-1.log"
+      },
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "espanso",
+          "--no-default-features",
+          "--features",
+          "modulo,vendored-tls",
+          "--target-dir",
+          "/home/ryoukaii/data/labs/espanso/target/audit/head"
+        ],
+        "cwd": "/home/ryoukaii/data/labs/espanso",
+        "elapsed_s": 0.15120649799973762,
+        "exit_code": 0,
+        "log": "build-final-noop-2.log"
+      },
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "espanso",
+          "--no-default-features",
+          "--features",
+          "modulo,vendored-tls",
+          "--target-dir",
+          "/home/ryoukaii/data/labs/espanso/target/audit/head"
+        ],
+        "cwd": "/home/ryoukaii/data/labs/espanso",
+        "elapsed_s": 0.14964933400005975,
+        "exit_code": 0,
+        "log": "build-final-noop-3.log"
+      },
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "espanso",
+          "--no-default-features",
+          "--features",
+          "modulo,vendored-tls",
+          "--target-dir",
+          "/home/ryoukaii/data/labs/espanso/target/audit/head"
+        ],
+        "cwd": "/home/ryoukaii/data/labs/espanso",
+        "elapsed_s": 0.14921347299969057,
+        "exit_code": 0,
+        "log": "build-final-noop-4.log"
+      }
+    ]
+  },
+  "touch_main": {
+    "parent": [
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "espanso",
+          "--no-default-features",
+          "--features",
+          "modulo,vendored-tls",
+          "--target-dir",
+          "/home/ryoukaii/data/labs/espanso/target/audit/parent"
+        ],
+        "cwd": "/tmp/espanso-audit-parent",
+        "elapsed_s": 12.877987320000102,
+        "exit_code": 0,
+        "log": "build-touch-main-parent-0.log"
+      },
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "espanso",
+          "--no-default-features",
+          "--features",
+          "modulo,vendored-tls",
+          "--target-dir",
+          "/home/ryoukaii/data/labs/espanso/target/audit/parent"
+        ],
+        "cwd": "/tmp/espanso-audit-parent",
+        "elapsed_s": 12.949275351000324,
+        "exit_code": 0,
+        "log": "build-touch-main-parent-1.log"
+      },
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "espanso",
+          "--no-default-features",
+          "--features",
+          "modulo,vendored-tls",
+          "--target-dir",
+          "/home/ryoukaii/data/labs/espanso/target/audit/parent"
+        ],
+        "cwd": "/tmp/espanso-audit-parent",
+        "elapsed_s": 12.908769142000892,
+        "exit_code": 0,
+        "log": "build-touch-main-parent-2.log"
+      }
+    ],
+    "audited": [
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "espanso",
+          "--no-default-features",
+          "--features",
+          "modulo,vendored-tls",
+          "--target-dir",
+          "/home/ryoukaii/data/labs/espanso/target/audit/head"
+        ],
+        "cwd": "/home/ryoukaii/data/labs/espanso",
+        "elapsed_s": 7.661282832999859,
+        "exit_code": 0,
+        "log": "build-final-touch-main-0.log"
+      },
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "espanso",
+          "--no-default-features",
+          "--features",
+          "modulo,vendored-tls",
+          "--target-dir",
+          "/home/ryoukaii/data/labs/espanso/target/audit/head"
+        ],
+        "cwd": "/home/ryoukaii/data/labs/espanso",
+        "elapsed_s": 7.887115874998926,
+        "exit_code": 0,
+        "log": "build-final-touch-main-1.log"
+      },
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "espanso",
+          "--no-default-features",
+          "--features",
+          "modulo,vendored-tls",
+          "--target-dir",
+          "/home/ryoukaii/data/labs/espanso/target/audit/head"
+        ],
+        "cwd": "/home/ryoukaii/data/labs/espanso",
+        "elapsed_s": 7.961819291998836,
+        "exit_code": 0,
+        "log": "build-final-touch-main-2.log"
+      }
+    ]
+  },
+  "header_checks": [
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--release",
+        "-p",
+        "espanso",
+        "--no-default-features",
+        "--features",
+        "modulo,vendored-tls",
+        "--target-dir",
+        "/home/ryoukaii/data/labs/espanso/target/audit/head"
+      ],
+      "cwd": "/home/ryoukaii/data/labs/espanso",
+      "elapsed_s": 10.969439806998707,
+      "exit_code": 0,
+      "log": "build-header-x11.log",
+      "header": "espanso-info/src/x11/native.h"
+    },
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--release",
+        "-p",
+        "espanso",
+        "--no-default-features",
+        "--features",
+        "modulo,vendored-tls",
+        "--target-dir",
+        "/home/ryoukaii/data/labs/espanso/target/audit/head"
+      ],
+      "cwd": "/home/ryoukaii/data/labs/espanso",
+      "elapsed_s": 11.53414101800081,
+      "exit_code": 0,
+      "log": "build-header-clip.log",
+      "header": "espanso-clipboard/src/x11/native/clip/clip.h"
+    }
+  ],
+  "warmup": [
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--release",
+        "-p",
+        "espanso",
+        "--no-default-features",
+        "--features",
+        "modulo,vendored-tls",
+        "--target-dir",
+        "/home/ryoukaii/data/labs/espanso/target/audit/head"
+      ],
+      "cwd": "/home/ryoukaii/data/labs/espanso",
+      "elapsed_s": 13.142601862000447,
+      "exit_code": 0,
+      "log": "build-cache-fix-warmup.log"
+    }
+  ],
+  "final_noop": {
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "espanso",
+      "--no-default-features",
+      "--features",
+      "modulo,vendored-tls",
+      "--target-dir",
+      "/home/ryoukaii/data/labs/espanso/target/audit/head"
+    ],
+    "cwd": "/home/ryoukaii/data/labs/espanso",
+    "elapsed_s": 0.1660523259997717,
+    "exit_code": 0,
+    "log": "build-final-noop.log"
+  },
+  "final_binary_sha256": "2c107a5dcb4bffbd9a0a2dd217ec20fee14757aa4567dd05ece839b5cb4300ae"
+}

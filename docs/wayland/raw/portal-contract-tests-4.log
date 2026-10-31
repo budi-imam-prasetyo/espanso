@@ -1,0 +1,31 @@
+   Compiling espanso-automation v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-automation)
+    Finished `release` profile [optimized] target(s) in 13.54s
+     Running unittests src/lib.rs (target/audit/head/release/deps/espanso_automation-53f94edca4ae27fe)
+
+running 17 tests
+test model::tests::aliases_and_function_keys ... ok
+test model::tests::bounded_repeat_and_text ... ok
+test model::tests::parses_and_normalizes_workflow ... ok
+test model::tests::rejects_invalid_and_unsafe_sequences ... ok
+test portal::tests::denied_and_cancelled_are_errors ... ok
+test portal::tests::focus_consent_is_required_before_connection ... ok
+test portal::tests::permission_denial_closes_session_without_input ... ok
+test portal::tests::revoked_input_attempts_release_then_closes_session ... ok
+test portal::tests::authorized_dbus_contract_unicode_and_cleanup ... ok
+test portal::tests::closed_session_refuses_input ... ok
+test runtime::tests::cancellation_releases_owned_modifiers ... ok
+test runtime::tests::deterministic_shortcut_and_unicode ... ok
+test runtime::tests::failed_press_is_released ... ok
+test runtime::tests::focus_or_input_loss_stops_before_injection ... ok
+test portal::tests::transport_deadline_is_bounded ... ok
+test runtime::tests::timeout_releases_owned_modifiers ... ok
+test portal::tests::cancellation_closes_pending_request ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+   Doc-tests espanso_automation
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

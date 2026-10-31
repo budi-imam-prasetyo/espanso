@@ -1,0 +1,13 @@
+{
+  "display": "private Xvfb",
+  "tests": [],
+  "benchmarks": {},
+  "clock": "perf_counter_ns",
+  "warmup": 3,
+  "limitations": [
+    "Xvfb/Qt, not physical hardware or Wayland",
+    "Visible latency includes CLI startup, Qt event processing and ~1ms observer polling",
+    "Warm filesystem caches; no cold-cache claim"
+  ],
+  "qt_version": "6.12.0"
+}

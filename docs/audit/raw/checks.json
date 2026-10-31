@@ -1,0 +1,213 @@
+[
+  {
+    "name": "test-final-x11-verified",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--release",
+      "--workspace",
+      "--no-default-features",
+      "--features",
+      "espanso/modulo,espanso/vendored-tls",
+      "--target-dir",
+      "/home/ryoukaii/data/labs/espanso/target/audit/head",
+      "--no-fail-fast"
+    ],
+    "cwd": "/home/ryoukaii/data/labs/espanso",
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_s": 11.811871430998508
+  },
+  {
+    "name": "test-ipc-async-verified",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--release",
+      "--workspace",
+      "--no-default-features",
+      "--features",
+      "espanso/modulo,espanso/vendored-tls",
+      "--target-dir",
+      "/home/ryoukaii/data/labs/espanso/target/audit/head",
+      "tests::ipc_async_message",
+      "--",
+      "--ignored",
+      "--test-threads=1"
+    ],
+    "cwd": "/home/ryoukaii/data/labs/espanso",
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_s": 10.0546447910001
+  },
+  {
+    "name": "test-ipc-sync-verified",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--release",
+      "--workspace",
+      "--no-default-features",
+      "--features",
+      "espanso/modulo,espanso/vendored-tls",
+      "--target-dir",
+      "/home/ryoukaii/data/labs/espanso/target/audit/head",
+      "tests::ipc_sync_message",
+      "--",
+      "--ignored",
+      "--test-threads=1"
+    ],
+    "cwd": "/home/ryoukaii/data/labs/espanso",
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_s": 8.845443702999546
+  },
+  {
+    "name": "test-ipc-multiple-verified",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--release",
+      "--workspace",
+      "--no-default-features",
+      "--features",
+      "espanso/modulo,espanso/vendored-tls",
+      "--target-dir",
+      "/home/ryoukaii/data/labs/espanso/target/audit/head",
+      "tests::ipc_multiple_clients",
+      "--",
+      "--ignored",
+      "--test-threads=1"
+    ],
+    "cwd": "/home/ryoukaii/data/labs/espanso",
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_s": 7.78578581200054
+  },
+  {
+    "name": "test-parent-ipc-multiple-verified",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--release",
+      "--workspace",
+      "--no-default-features",
+      "--features",
+      "espanso/modulo,espanso/vendored-tls",
+      "--target-dir",
+      "/home/ryoukaii/data/labs/espanso/target/audit/parent",
+      "tests::ipc_multiple_clients",
+      "--",
+      "--ignored",
+      "--test-threads=1"
+    ],
+    "cwd": "/tmp/espanso-audit-parent",
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_s": 8.346953583999493
+  },
+  {
+    "name": "test-package-network-verified",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--release",
+      "--workspace",
+      "--no-default-features",
+      "--features",
+      "espanso/modulo,espanso/vendored-tls",
+      "--target-dir",
+      "/home/ryoukaii/data/labs/espanso/target/audit/head",
+      "test_download_github_package",
+      "--",
+      "--ignored",
+      "--test-threads=1"
+    ],
+    "cwd": "/home/ryoukaii/data/labs/espanso",
+    "exit_code": 124,
+    "timeout": true,
+    "elapsed_s": 45.00437944800069
+  },
+  {
+    "name": "build-final-x11-verified",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "espanso",
+      "--no-default-features",
+      "--features",
+      "modulo,vendored-tls",
+      "--target-dir",
+      "target/audit/head"
+    ],
+    "cwd": "/home/ryoukaii/data/labs/espanso",
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_s": 10.852992064999853
+  },
+  {
+    "name": "build-bench-final-verified",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "espanso-engine",
+      "--example",
+      "open_config_bench",
+      "--target-dir",
+      "target/audit/head"
+    ],
+    "cwd": "/home/ryoukaii/data/labs/espanso",
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_s": 0.11407519800013688
+  },
+  {
+    "name": "fmt-verified",
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    "cwd": "/home/ryoukaii/data/labs/espanso",
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_s": 0.26469456599988916
+  },
+  {
+    "name": "diff-check-verified",
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "cwd": "/home/ryoukaii/data/labs/espanso",
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_s": 0.01565879899862921
+  },
+  {
+    "name": "native-memory-verified",
+    "command": [
+      "bash",
+      "scripts/test_xdo_memory.sh"
+    ],
+    "cwd": "/home/ryoukaii/data/labs/espanso",
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_s": 0.9660755389995757
+  }
+]

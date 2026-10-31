@@ -60,6 +60,11 @@ impl YAMLMatchGroup {
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct YAMLMatch {
+    #[serde(
+        default,
+        deserialize_with = "espanso_automation::model::deserialize_actions"
+    )]
+    pub actions: Option<Vec<espanso_automation::Action>>,
     #[serde(default)]
     pub label: Option<String>,
 

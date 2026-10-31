@@ -1,0 +1,44 @@
+07:12:40 [daemon(31430)] [0m[34m[INFO] [0mreading configs from: "/tmp/espanso-daemon-check-ir1aaipu/config"
+07:12:40 [daemon(31430)] [0m[34m[INFO] [0mreading packages from: "/tmp/espanso-daemon-check-ir1aaipu/packages"
+07:12:40 [daemon(31430)] [0m[34m[INFO] [0musing runtime dir: "/tmp/espanso-daemon-check-ir1aaipu/runtime"
+07:12:40 [daemon(31430)] [0m[34m[INFO] [0msystem info: CachyOS Linux vrolling - kernel: 7.3.0-4-cachyos
+07:12:40 [daemon(31430)] [0m[34m[INFO] [0mwatching for changes in path: /tmp/espanso-daemon-check-ir1aaipu/config
+07:12:40 [daemon(31430)] [0m[34m[INFO] [0mespanso version: 3.0.0-dev.1
+07:12:40 [daemon(31430)] [0m[34m[INFO] [0mspawning the worker process...
+07:12:40 [daemon(31430)] [0m[34m[INFO] [0mbinded to IPC unix socket: /tmp/espanso-daemon-check-ir1aaipu/runtime/espansodaemonv2.sock
+07:12:40 [worker(31438)] [0m[34m[INFO] [0mreading configs from: "/tmp/espanso-daemon-check-ir1aaipu/config"
+07:12:40 [worker(31438)] [0m[34m[INFO] [0mreading packages from: "/tmp/espanso-daemon-check-ir1aaipu/packages"
+07:12:40 [worker(31438)] [0m[34m[INFO] [0musing runtime dir: "/tmp/espanso-daemon-check-ir1aaipu/runtime"
+07:12:40 [worker(31438)] [0m[34m[INFO] [0msystem info: CachyOS Linux vrolling - kernel: 7.3.0-4-cachyos
+07:12:40 [worker(31438)] [0m[34m[INFO] [0mextracted icon to: /tmp/espanso-daemon-check-ir1aaipu/runtime/iconv2.png
+07:12:40 [worker(31438)] [0m[34m[INFO] [0mextracted icon to: /tmp/espanso-daemon-check-ir1aaipu/runtime/search.png
+07:12:40 [worker(31438)] [0m[34m[INFO] [0mextracted icon to: /tmp/espanso-daemon-check-ir1aaipu/runtime/icon_no_background.png
+07:12:40 [worker(31438)] [0m[34m[INFO] [0mstats recorder disabled by config
+07:12:40 [worker(31438)] [0m[34m[INFO] [0mbinded to IPC unix socket: /tmp/espanso-daemon-check-ir1aaipu/runtime/espansoworkerv2.sock
+07:12:40 [worker(31438)] [0m[34m[INFO] [0musing X11AppInfoProvider
+07:12:40 [worker(31438)] [0m[34m[INFO] [0mmonitoring the status of the daemon process
+07:12:40 [worker(31438)] [0m[34m[INFO] [0musing X11Source
+07:12:40 [worker(31438)] [0m[34m[INFO] [0musing X11ProxyInjector
+07:12:40 [worker(31438)] [0m[34m[INFO] [0musing X11Clipboard
+07:12:42 [daemon(31430)] [0m[34m[INFO] [0mconfiguration change detected, restarting worker process...
+07:12:42 [worker(31438)] [0m[34m[INFO] [0mengine eventloop has terminated, propagating exit event...
+07:12:42 [worker(31438)] [0m[34m[INFO] [0mwaiting for engine exit mode...
+07:12:42 [worker(31438)] [0m[34m[INFO] [0mexiting worker process...
+07:12:42 [daemon(31430)] [0m[34m[INFO] [0mspawning the worker process...
+07:12:42 [worker(31462)] [0m[34m[INFO] [0mreading configs from: "/tmp/espanso-daemon-check-ir1aaipu/config"
+07:12:42 [worker(31462)] [0m[34m[INFO] [0mreading packages from: "/tmp/espanso-daemon-check-ir1aaipu/packages"
+07:12:42 [worker(31462)] [0m[34m[INFO] [0musing runtime dir: "/tmp/espanso-daemon-check-ir1aaipu/runtime"
+07:12:42 [worker(31462)] [0m[34m[INFO] [0msystem info: CachyOS Linux vrolling - kernel: 7.3.0-4-cachyos
+07:12:42 [worker(31462)] [0m[34m[INFO] [0mstats recorder disabled by config
+07:12:42 [worker(31462)] [0m[34m[INFO] [0mbinded to IPC unix socket: /tmp/espanso-daemon-check-ir1aaipu/runtime/espansoworkerv2.sock
+07:12:42 [worker(31462)] [0m[34m[INFO] [0musing X11AppInfoProvider
+07:12:42 [worker(31462)] [0m[34m[INFO] [0mmonitoring the status of the daemon process
+07:12:42 [worker(31462)] [0m[34m[INFO] [0musing X11Source
+07:12:42 [worker(31462)] [0m[34m[INFO] [0musing X11ProxyInjector
+07:12:42 [worker(31462)] [0m[34m[INFO] [0musing X11Clipboard
+07:12:42 [worker(31462)] [0m[34m[INFO] [0mtoggled enabled state, is_enabled = false
+07:12:42 [worker(31462)] [0m[34m[INFO] [0mtoggled enabled state, is_enabled = true
+07:12:42 [worker(31462)] [0m[34m[INFO] [0mengine eventloop has terminated, propagating exit event...
+07:12:42 [worker(31462)] [0m[34m[INFO] [0mwaiting for engine exit mode...
+07:12:42 [worker(31462)] [0m[34m[INFO] [0mexiting worker process and daemon...
+07:12:42 [daemon(31430)] [0m[34m[INFO] [0mworker requested a general exit, quitting the daemon

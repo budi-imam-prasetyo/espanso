@@ -1,0 +1,1781 @@
+{
+  "current_version": "3.0.0-dev.1",
+  "previous_version": "2.4.1",
+  "recommended_next_version": "3.0.0",
+  "baseline_commit": "0cadaeaddf9aeb6d128668ea5db354b7c635ec20",
+  "linux_only_commit": "7cca600adcf6e451de44fef244bf047420be38e0",
+  "files_changed": [
+    {
+      "status": "M",
+      "path": ".github/workflows/ci-arm.yml"
+    },
+    {
+      "status": "M",
+      "path": ".github/workflows/ci.yml"
+    },
+    {
+      "status": "M",
+      "path": ".gitignore"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "CHANGELOG.md"
+    },
+    {
+      "status": "M",
+      "path": "Cargo.lock"
+    },
+    {
+      "status": "M",
+      "path": "Compilation.md"
+    },
+    {
+      "status": "M",
+      "path": "README.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/README.md"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/AUDIT.md"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/BENCHMARKS.md"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/FILES.md"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/OPTIMIZATIONS.md"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/SUMMARY.md"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/TESTS.md"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/advisory-scope.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/bench-build-final.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/bench-build-head.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/bench-build-parent.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/binaries-runtime-before-cli-fix.sha256"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/binaries-runtime.sha256"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-bench-final-verified.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-benchmark-before-cli-fix.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-benchmark.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-benchmark.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-cache-control-0.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-cache-control-1.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-cache-control-2.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-cache-control-3.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-cache-control.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-cache-fix-warmup.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-complete-wayland.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-complete-x11.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-default-complete.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-default-features.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-final-noop-0.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-final-noop-1.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-final-noop-2.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-final-noop-3.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-final-noop-4.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-final-noop.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-final-touch-main-0.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-final-touch-main-1.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-final-touch-main-2.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-final-wayland.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-final-x11-verified.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-final.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-format-final.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-head.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-head.time"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-header-clip.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-header-x11.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-noop-audited-0.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-noop-audited-1.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-noop-audited-4.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-noop-audited-6.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-noop-audited-9.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-noop-parent-2.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-noop-parent-3.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-noop-parent-5.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-noop-parent-7.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-noop-parent-8.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-parent.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-parent.time"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-permission-fix.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-rustls-restored.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-touch-main-audited-0.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-touch-main-audited-1.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-touch-main-audited-2.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-touch-main-parent-0.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-touch-main-parent-1.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/build-touch-main-parent-2.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/cargo-audit-final.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/cargo-audit-final.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/cargo-audit-linux.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/cargo-audit-linux.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/cargo-audit.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/cargo-audit.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/check-runner.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/checks.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/clang-format-changed-lines.patch"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/clang-format-existing-final.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/clang-format-existing-status.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/clang-format-existing.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/clang-format-final-changed-lines.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/clang-format-new.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/clang-format-parent-status.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/clang-format-parent.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/cli-before-cli-fix.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/cli-errors-complete.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/cli-errors-initial.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/cli-errors.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/cli-errors.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/cli.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/cli.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/clippy-complete-wayland.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/clippy-complete-x11.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/clippy-final-wayland.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/clippy-final-x11-rerun.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/clippy-final-x11-rerun2.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/clippy-final-x11.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/clippy-original.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/daemon-audited-parent_death.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/daemon-audited-reload_shutdown.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/daemon-cleanup.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/daemon-linux_only-parent_death.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/daemon-linux_only-reload_shutdown.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/daemon-parent-parent_death.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/daemon-parent-reload_shutdown.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/daemon.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/daemon.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/dependency-tree-final.txt"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/dependency-tree-parent.txt"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/diff-check-complete.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/diff-check-verified.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/environment.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/final-build-variants.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/final-check-runner.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/final-checks.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/final-measurements.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/final-static-checks.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/final-summary.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/fmt-complete.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/fmt-final.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/fmt-initial.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/fmt-verified.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/format-validation.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/hyperfine-version.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/hyperfine-version.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/metadata-final.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/metadata-head.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/middleware-contended.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/middleware-head.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/middleware.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/native-memory-complete.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/native-memory-final.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/native-memory-formatted.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/native-memory-verified.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/network-package-diagnostic.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/platform-inventory.txt"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/repository-comparison.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/repository-inventory.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/runtime-conditions.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/security-check.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/source-checksums.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/support-files.txt"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/test-complete-wayland.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/test-complete-x11.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/test-final-wayland.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/test-final-x11-verified.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/test-final-x11.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/test-head-original.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/test-ipc-async-verified.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/test-ipc-ignored.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/test-ipc-multiple-verified.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/test-ipc-sync-ignored.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/test-ipc-sync-verified.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/test-native-format-final.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/test-package-complete.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/test-package-ignored-rerun.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/test-package-ignored.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/test-package-network-verified.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/test-parent-ipc-multiple-verified.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/test-parent-ipc-multiple.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/test-parent.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/tracked-files.txt"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-audited-0.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-audited-1.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-audited-2.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-audited-3.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-audited-4.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-audited-5.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-audited-6.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-before-cli-fix.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-head-0.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-linux_only-0.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-linux_only-1.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-linux_only-2.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-linux_only-3.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-linux_only-4.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-linux_only-5.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-linux_only-6.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-parent-0.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-parent-1.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-parent-2.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-parent-3.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-parent-4.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-parent-5.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-parent-6.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-pilot.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-pilot2.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker-pilot2.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker.json"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/worker.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/working-tree.patch"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/xdo-memory-after.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/xdo-memory-before.log"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "docs/audit/raw/xdo-memory-parent.log"
+    },
+    {
+      "status": "M",
+      "path": "docs/src/ch03-03-linux.md"
+    },
+    {
+      "status": "M",
+      "path": "espanso-clipboard/Cargo.toml"
+    },
+    {
+      "status": "M",
+      "path": "espanso-clipboard/build.rs"
+    },
+    {
+      "status": "M",
+      "path": "espanso-config/src/config/resolve.rs"
+    },
+    {
+      "status": "M",
+      "path": "espanso-detect/src/lib.rs"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "espanso-engine/examples/open_config_bench.rs"
+    },
+    {
+      "status": "M",
+      "path": "espanso-engine/src/process/middleware/open_config.rs"
+    },
+    {
+      "status": "M",
+      "path": "espanso-info/build.rs"
+    },
+    {
+      "status": "M",
+      "path": "espanso-inject/build.rs"
+    },
+    {
+      "status": "M",
+      "path": "espanso-inject/src/lib.rs"
+    },
+    {
+      "status": "M",
+      "path": "espanso-inject/src/x11/xdotool/vendor/xdo.c"
+    },
+    {
+      "status": "M",
+      "path": "espanso-ipc/src/lib.rs"
+    },
+    {
+      "status": "M",
+      "path": "espanso-modulo/build.rs"
+    },
+    {
+      "status": "M",
+      "path": "espanso-modulo/src/sys/common/common.cpp"
+    },
+    {
+      "status": "D",
+      "path": "espanso-modulo/src/sys/common/mac.h"
+    },
+    {
+      "status": "D",
+      "path": "espanso-modulo/src/sys/common/mac.mm"
+    },
+    {
+      "status": "M",
+      "path": "espanso-modulo/src/sys/form/form.cpp"
+    },
+    {
+      "status": "M",
+      "path": "espanso-modulo/src/sys/search/search.cpp"
+    },
+    {
+      "status": "D",
+      "path": "espanso-modulo/src/sys/search/search_mac.mm"
+    },
+    {
+      "status": "M",
+      "path": "espanso-modulo/src/sys/textview/textview.cpp"
+    },
+    {
+      "status": "M",
+      "path": "espanso-modulo/src/sys/troubleshooting/troubleshooting.cpp"
+    },
+    {
+      "status": "M",
+      "path": "espanso-modulo/src/sys/welcome/welcome.cpp"
+    },
+    {
+      "status": "M",
+      "path": "espanso-modulo/src/sys/wizard/wizard.cpp"
+    },
+    {
+      "status": "M",
+      "path": "espanso-package/src/provider/github.rs"
+    },
+    {
+      "status": "M",
+      "path": "espanso-ui/Cargo.toml"
+    },
+    {
+      "status": "M",
+      "path": "espanso/Cargo.toml"
+    },
+    {
+      "status": "D",
+      "path": "espanso/src/capabilities/fallback.rs"
+    },
+    {
+      "status": "M",
+      "path": "espanso/src/capabilities/mod.rs"
+    },
+    {
+      "status": "M",
+      "path": "espanso/src/cli/daemon/mod.rs"
+    },
+    {
+      "status": "M",
+      "path": "espanso/src/cli/launcher/mod.rs"
+    },
+    {
+      "status": "M",
+      "path": "espanso/src/cli/util.rs"
+    },
+    {
+      "status": "M",
+      "path": "espanso/src/cli/worker/mod.rs"
+    },
+    {
+      "status": "M",
+      "path": "espanso/src/exit_code.rs"
+    },
+    {
+      "status": "M",
+      "path": "espanso/src/main.rs"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "scripts/benchmark_build.py"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "scripts/benchmark_linux.py"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "scripts/benchmark_worker.py"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "scripts/check_linux_cli.py"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "scripts/check_linux_daemon.py"
+    },
+    {
+      "status": "M",
+      "path": "scripts/format_clang.sh"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "scripts/test_xdo_memory.c"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "scripts/test_xdo_memory.sh"
+    },
+    {
+      "status": "A (untracked)",
+      "path": "scripts/x11_expansion_probe.c"
+    }
+  ],
+  "files_changed_count": 240,
+  "tests_executed": {
+    "final_x11_regular": 230,
+    "final_wayland_regular": 223,
+    "ignored_ipc_separate": 3,
+    "ignored_github_separate": 1,
+    "native_sanitizer": 4,
+    "audited_cli_scenarios": 7,
+    "x11_expansions_all_variants": 96,
+    "worker_lifecycles_all_variants": 21,
+    "daemon_scenarios_all_variants": 6
+  },
+  "tests_passed": {
+    "final_x11_regular": 230,
+    "final_wayland_regular": 223,
+    "ignored_ipc_separate": 3,
+    "ignored_github_separate": 1,
+    "native_sanitizer": 4,
+    "audited_cli_scenarios": 7,
+    "x11_expansions_all_variants": 96,
+    "worker_lifecycles_all_variants": 21,
+    "daemon_scenarios_all_variants": 6
+  },
+  "tests_failed": {
+    "final_functional_cases": 0,
+    "security_gate_exit_code": 1,
+    "full_existing_native_format_exit_code": 1,
+    "historical_failures": "Documented in TESTS.md, including sanitizer reproductions, permission panic, and timeouts."
+  },
+  "benchmark_results": {
+    "cli": {
+      "version": {
+        "parent": {
+          "samples_ms": [
+            20.733735,
+            21.829685,
+            26.075538,
+            20.505348,
+            21.20519,
+            20.236216,
+            20.232964,
+            22.169968,
+            20.524775,
+            21.754182,
+            19.398784,
+            20.645375,
+            20.633732,
+            20.794882,
+            20.297955,
+            20.224728,
+            19.863606,
+            21.046438,
+            21.036661,
+            20.089746,
+            20.408996,
+            19.873584,
+            20.770939,
+            19.631819,
+            22.253822,
+            19.860075,
+            21.506622,
+            21.112989,
+            21.186485,
+            19.265882,
+            21.616174,
+            21.369186,
+            19.256086,
+            21.989729,
+            22.106384,
+            21.324639,
+            20.228203,
+            20.867533,
+            21.359745,
+            20.964587,
+            20.938947,
+            21.198552,
+            20.50948,
+            20.937521,
+            20.054733,
+            20.72991,
+            21.12117,
+            23.400752,
+            21.000663,
+            19.268592,
+            21.58955,
+            20.470354,
+            21.169745,
+            20.427384,
+            20.745562,
+            22.075225,
+            19.592327,
+            20.525371,
+            20.362811,
+            19.533059,
+            21.596932
+          ],
+          "n": 61,
+          "median_ms": 20.770939,
+          "p95_ms": 22.169968,
+          "min_ms": 19.256086,
+          "max_ms": 26.075538,
+          "stdev_ms": 1.0723512904916441
+        },
+        "linux_only": {
+          "samples_ms": [
+            20.769648,
+            25.544557,
+            23.241617,
+            21.660928,
+            19.540155,
+            20.703937,
+            23.317672,
+            21.612855,
+            21.990843,
+            19.440876,
+            21.291911,
+            19.942013,
+            20.464422,
+            20.310069,
+            21.651168,
+            20.627028,
+            20.535077,
+            21.514842,
+            21.297631,
+            19.8837,
+            20.702985,
+            20.705697,
+            20.884392,
+            21.439595,
+            20.397061,
+            23.495394,
+            19.390067,
+            20.9832,
+            21.273042,
+            21.085769,
+            20.615841,
+            20.151917,
+            20.344493,
+            23.183824,
+            23.596256,
+            19.759142,
+            20.328521,
+            19.633616,
+            21.262806,
+            20.9881,
+            19.701846,
+            21.721481,
+            20.539535,
+            21.623207,
+            22.278296,
+            19.830377,
+            21.732904,
+            19.654297,
+            19.965884,
+            20.858327,
+            20.977096,
+            20.708076,
+            22.04645,
+            20.154026,
+            20.42303,
+            21.306869,
+            21.109096,
+            21.94707,
+            20.302135,
+            21.222293,
+            20.924349
+          ],
+          "n": 61,
+          "median_ms": 20.884392,
+          "p95_ms": 23.317672,
+          "min_ms": 19.390067,
+          "max_ms": 25.544557,
+          "stdev_ms": 1.1624751498945143
+        },
+        "audited": {
+          "samples_ms": [
+            21.032412,
+            19.426513,
+            22.626786,
+            21.574793,
+            21.285778,
+            20.131279,
+            21.689854,
+            19.150493,
+            19.613616,
+            20.673641,
+            21.480941,
+            20.235722,
+            20.749048,
+            19.984774,
+            20.443501,
+            21.206386,
+            20.121677,
+            21.15606,
+            21.011357,
+            21.270967,
+            22.183905,
+            21.39765,
+            20.127108,
+            19.654001,
+            21.673069,
+            21.778508,
+            20.758694,
+            19.480376,
+            21.005191,
+            21.236462,
+            19.934084,
+            20.81059,
+            19.812874,
+            21.504384,
+            21.707702,
+            20.342807,
+            20.50958,
+            22.159872,
+            19.864278,
+            20.531638,
+            20.776766,
+            19.877933,
+            20.843187,
+            20.451734,
+            19.8858,
+            20.916417,
+            21.166964,
+            21.842023,
+            20.949582,
+            23.314852,
+            19.882261,
+            20.457946,
+            20.271847,
+            21.220377,
+            20.597647,
+            19.681792,
+            20.208786,
+            22.841289,
+            20.491045,
+            20.332796,
+            21.072387
+          ],
+          "n": 61,
+          "median_ms": 20.758694,
+          "p95_ms": 22.183905,
+          "min_ms": 19.150493,
+          "max_ms": 23.314852,
+          "stdev_ms": 0.8656357378047451
+        }
+      },
+      "help": {
+        "parent": {
+          "samples_ms": [
+            21.022905,
+            20.381988,
+            21.268415,
+            20.849933,
+            24.236981,
+            19.390147,
+            21.221973,
+            20.315517,
+            19.824763,
+            20.832288,
+            20.37217,
+            21.353306,
+            21.633043,
+            20.806312,
+            20.880833,
+            21.724767,
+            20.91579,
+            20.994837,
+            21.262567,
+            20.692952,
+            22.815957,
+            20.650572,
+            21.346976,
+            30.867591,
+            20.527302,
+            19.775731,
+            21.110245,
+            20.938037,
+            20.567312,
+            20.598498,
+            21.778216,
+            20.831425,
+            19.24584,
+            20.175089,
+            20.891956,
+            19.599231,
+            21.404129,
+            19.553988,
+            21.411066,
+            21.308158,
+            20.901321,
+            19.673867,
+            20.442705,
+            20.909373,
+            20.05094,
+            19.651379,
+            19.376022,
+            21.715645,
+            21.800828,
+            20.90834,
+            19.669865,
+            19.48572,
+            20.71257,
+            19.62695,
+            21.875776,
+            31.141728,
+            21.181118,
+            21.20563,
+            21.968361,
+            20.756858,
+            20.724986
+          ],
+          "n": 61,
+          "median_ms": 20.880833,
+          "p95_ms": 22.815957,
+          "min_ms": 19.24584,
+          "max_ms": 31.141728,
+          "stdev_ms": 2.0303313012853277
+        },
+        "linux_only": {
+          "samples_ms": [
+            19.620646,
+            19.384265,
+            20.227014,
+            19.451048,
+            21.837888,
+            21.47588,
+            20.331136,
+            21.28463,
+            20.167932,
+            19.942351,
+            21.580925,
+            20.489393,
+            19.740696,
+            19.593616,
+            22.657525,
+            21.103506,
+            19.465128,
+            20.590869,
+            20.90991,
+            19.823823,
+            22.013088,
+            21.716697,
+            23.183509,
+            22.578445,
+            20.747941,
+            21.444424,
+            21.041937,
+            19.435429,
+            19.494369,
+            20.738585,
+            19.693319,
+            20.725914,
+            21.008577,
+            19.927664,
+            20.751258,
+            20.856226,
+            20.252145,
+            21.526165,
+            23.522908,
+            19.579436,
+            19.8989,
+            21.483343,
+            21.234023,
+            20.339363,
+            20.059814,
+            22.00766,
+            21.412663,
+            20.235217,
+            21.628837,
+            19.995859,
+            21.13105,
+            19.631179,
+            23.126008,
+            20.945492,
+            22.827715,
+            21.973633,
+            20.389001,
+            20.779958,
+            21.138174,
+            21.081301,
+            21.158802
+          ],
+          "n": 61,
+          "median_ms": 20.779958,
+          "p95_ms": 22.827715,
+          "min_ms": 19.384265,
+          "max_ms": 23.522908,
+          "stdev_ms": 1.0299542211503154
+        },
+        "audited": {
+          "samples_ms": [
+            20.413067,
+            21.74496,
+            21.424328,
+            20.972015,
+            21.492539,
+            21.749542,
+            20.687306,
+            21.234533,
+            20.357087,
+            20.812415,
+            20.634267,
+            21.164127,
+            21.962239,
+            20.428384,
+            19.284122,
+            20.065369,
+            21.019946,
+            20.76891,
+            21.435918,
+            21.158231,
+            21.052534,
+            20.620017,
+            21.860278,
+            19.636938,
+            21.158367,
+            19.46697,
+            19.9966,
+            19.964735,
+            20.740205,
+            19.731337,
+            21.877237,
+            21.140163,
+            21.619603,
+            20.899134,
+            21.325685,
+            21.27139,
+            27.62744,
+            22.507952,
+            20.070909,
+            22.093588,
+            21.355963,
+            20.318194,
+            20.899751,
+            20.024241,
+            20.101226,
+            19.931919,
+            20.885755,
+            21.179798,
+            19.366887,
+            22.066028,
+            22.042326,
+            20.13734,
+            21.886014,
+            28.197473,
+            25.178684,
+            19.298415,
+            20.682491,
+            19.414245,
+            22.494025,
+            19.73002,
+            20.989405
+          ],
+          "n": 61,
+          "median_ms": 20.972015,
+          "p95_ms": 22.507952,
+          "min_ms": 19.284122,
+          "max_ms": 28.197473,
+          "stdev_ms": 1.601259833720371
+        }
+      },
+      "list_1000": {
+        "parent": {
+          "samples_ms": [
+            24.943027,
+            23.796944,
+            24.816503,
+            23.701636,
+            23.658548,
+            24.709143,
+            22.557636,
+            23.886883,
+            23.697664,
+            26.082535,
+            22.193845,
+            23.336138,
+            24.565748,
+            24.449501,
+            23.035698,
+            23.308294,
+            24.32557,
+            22.759292,
+            25.276369,
+            24.187198,
+            22.458007,
+            22.749351,
+            25.249762,
+            27.294037,
+            23.864526,
+            22.141137,
+            23.542419,
+            22.410955,
+            23.53164,
+            23.503999,
+            23.842509,
+            23.733604,
+            22.659205,
+            23.53985,
+            21.997381,
+            23.540751,
+            34.22248,
+            23.857003,
+            23.692307,
+            22.697905,
+            22.392801,
+            23.519176,
+            22.906732,
+            23.78577,
+            23.881152,
+            23.67716,
+            23.159657,
+            23.672346,
+            23.668203,
+            23.872792,
+            23.475589,
+            24.423695,
+            23.69297,
+            22.909369,
+            24.621766,
+            24.870824,
+            23.524516,
+            23.450323,
+            23.906409,
+            24.03316,
+            23.702334
+          ],
+          "n": 61,
+          "median_ms": 23.692307,
+          "p95_ms": 25.276369,
+          "min_ms": 21.997381,
+          "max_ms": 34.22248,
+          "stdev_ms": 1.6393407447410737
+        },
+        "linux_only": {
+          "samples_ms": [
+            22.617689,
+            24.296387,
+            23.75079,
+            23.915287,
+            22.352202,
+            24.945238,
+            24.132457,
+            23.976611,
+            24.820353,
+            33.742542,
+            24.661553,
+            24.27571,
+            24.175338,
+            22.987312,
+            24.082431,
+            24.809737,
+            22.644848,
+            24.732068,
+            23.981206,
+            22.686652,
+            22.896757,
+            23.664303,
+            25.396237,
+            22.389274,
+            25.707071,
+            23.018872,
+            23.280117,
+            23.705991,
+            23.661268,
+            23.454535,
+            23.625915,
+            24.303246,
+            24.945182,
+            24.043518,
+            23.464339,
+            23.269798,
+            35.884581,
+            33.603365,
+            22.118697,
+            22.317558,
+            24.503856,
+            23.876589,
+            23.138441,
+            23.787805,
+            24.294335,
+            24.447255,
+            23.595853,
+            23.336788,
+            23.77933,
+            22.670509,
+            23.609162,
+            23.78179,
+            23.020527,
+            23.259457,
+            24.703518,
+            24.140976,
+            23.244546,
+            23.749303,
+            23.973992,
+            23.256189,
+            22.811719
+          ],
+          "n": 61,
+          "median_ms": 23.77933,
+          "p95_ms": 25.707071,
+          "min_ms": 22.118697,
+          "max_ms": 35.884581,
+          "stdev_ms": 2.4661211754787167
+        },
+        "audited": {
+          "samples_ms": [
+            24.524022,
+            24.495608,
+            22.740702,
+            24.073794,
+            23.55275,
+            23.254569,
+            23.758461,
+            23.839605,
+            29.975176,
+            25.468533,
+            23.749192,
+            23.638837,
+            23.448336,
+            22.234765,
+            23.011007,
+            23.541754,
+            24.542959,
+            23.594229,
+            22.330817,
+            23.489,
+            24.536155,
+            23.830702,
+            24.660978,
+            25.797529,
+            24.421286,
+            23.346119,
+            23.468713,
+            24.700364,
+            22.882117,
+            24.511354,
+            24.298968,
+            24.75283,
+            23.545796,
+            23.615776,
+            23.076621,
+            23.576305,
+            25.298028,
+            24.456708,
+            24.951934,
+            23.872605,
+            24.151731,
+            23.477797,
+            23.657339,
+            22.337602,
+            22.281246,
+            23.714506,
+            22.965388,
+            23.942493,
+            25.419391,
+            24.162148,
+            27.823505,
+            23.864443,
+            24.014982,
+            23.823673,
+            22.235337,
+            22.661841,
+            24.38488,
+            23.881543,
+            22.224682,
+            22.456518,
+            23.98164
+          ],
+          "n": 61,
+          "median_ms": 23.823673,
+          "p95_ms": 25.468533,
+          "min_ms": 22.224682,
+          "max_ms": 29.975176,
+          "stdev_ms": 1.2598045198341887
+        }
+      }
+    },
+    "worker": {
+      "parent": {
+        "startup": {
+          "n": 7,
+          "median_ms": 31.708325001090998,
+          "p95_ms": 41.2908280013653,
+          "min_ms": 19.0474360006192,
+          "max_ms": 41.2908280013653,
+          "stdev_ms": 7.275335689628808
+        },
+        "shutdown": {
+          "n": 7,
+          "median_ms": 3.223781999622588,
+          "p95_ms": 3.251393000027747,
+          "min_ms": 3.198431999408058,
+          "max_ms": 3.251393000027747,
+          "stdev_ms": 0.01593424474868043
+        },
+        "expansion": {
+          "n": 31,
+          "median_ms": 2.184275,
+          "p95_ms": 2.345105,
+          "min_ms": 2.124895,
+          "max_ms": 2.361311,
+          "stdev_ms": 0.06763255987690567
+        },
+        "idle_rss_kib_median": 36824
+      },
+      "linux_only": {
+        "startup": {
+          "n": 7,
+          "median_ms": 33.62727500098117,
+          "p95_ms": 33.76822800055379,
+          "min_ms": 25.229109000065364,
+          "max_ms": 33.76822800055379,
+          "stdev_ms": 3.0881543922429846
+        },
+        "shutdown": {
+          "n": 7,
+          "median_ms": 3.229044001272996,
+          "p95_ms": 7.449967999491491,
+          "min_ms": 3.191869998772745,
+          "max_ms": 7.449967999491491,
+          "stdev_ms": 1.5975475566896915
+        },
+        "expansion": {
+          "n": 31,
+          "median_ms": 2.171307,
+          "p95_ms": 2.232282,
+          "min_ms": 2.110906,
+          "max_ms": 2.325803,
+          "stdev_ms": 0.038495245258385186
+        },
+        "idle_rss_kib_median": 36804
+      },
+      "audited": {
+        "startup": {
+          "n": 7,
+          "median_ms": 31.5505779999512,
+          "p95_ms": 33.698201999868616,
+          "min_ms": 29.428288000417524,
+          "max_ms": 33.698201999868616,
+          "stdev_ms": 1.4637488667458864
+        },
+        "shutdown": {
+          "n": 7,
+          "median_ms": 3.240444000766729,
+          "p95_ms": 7.301573999939137,
+          "min_ms": 3.2262469994748244,
+          "max_ms": 7.301573999939137,
+          "stdev_ms": 1.9740649679353954
+        },
+        "expansion": {
+          "n": 31,
+          "median_ms": 2.172933,
+          "p95_ms": 2.227886,
+          "min_ms": 2.122411,
+          "max_ms": 2.229152,
+          "stdev_ms": 0.028063416903755255
+        },
+        "idle_rss_kib_median": 36852
+      }
+    },
+    "binary_bytes": {
+      "parent": 22374960,
+      "linux_only": 22369256,
+      "audited": 22365736
+    },
+    "no_op_build_median_s": {
+      "parent": 12.407992934000504,
+      "audited": 0.15120649799973762
+    },
+    "touch_main_build_median_s": {
+      "parent": 12.908769142000892,
+      "audited": 7.887115874998926
+    },
+    "middleware_median_ns_per_event": {
+      "parent": 291.611985,
+      "audited": 16.42132
+    }
+  },
+  "performance_improvements": {
+    "no_op_build_percent_lower": 98.7813782712158,
+    "touch_main_build_percent_lower_observed": 38.90110057560141,
+    "isolated_middleware_cost_percent_lower": 94.36877740124433,
+    "eliminated_path_lookups_per_microbenchmark_invocation": 2200000,
+    "platform_removal_runtime_speedup": "Not demonstrated; small differences are inconclusive."
+  },
+  "performance_regressions": {
+    "confirmed_runtime_regressions": [],
+    "inconclusive_observations": [
+      "Original Linux-only startup median is higher, with overlapping ranges and substantial parent variance.",
+      "Audited help/list CLI medians and idle RSS are slightly higher than the parent."
+    ],
+    "known_linux_support_loss": [
+      "Nix and Snap packaging removed in original platform-removal commit."
+    ]
+  },
+  "remaining_risks": [
+    "Cargo advisory gate fails: 18 unfiltered lock entries, 17 Linux/x86_64 entries, 14 intersecting selected release graph; exploitability not established for every entry.",
+    "Native Wayland input, other distributions, ARM64/musl, GUI Forms/Search, managed systemd/D-Bus and package formats are not certified.",
+    "Serial IPC connection handling can block later clients; ignored multi-client test remains flaky.",
+    "First-start welcome GUI can delay worker shutdown.",
+    "Existing X11 app-property FFI warnings and filesystem/process/service hardening issues remain.",
+    "Legacy full-native Clang style check fails on parent and current files.",
+    "Cold-cache timing, allocation frequency, long-duration leaks, and hermetic builds are not measured."
+  ],
+  "final_verification_status": {
+    "functional": "Executed final builds, unit/regression/integration checks, Rustfmt and strict X11/Wayland Clippy pass.",
+    "security": "Advisory gate fails; release remediation remains.",
+    "release": "Development version only; conditional, not published.",
+    "history": "No commit, push, or release performed.",
+    "binary_integrity": "Final binaries match SHA-256 of measured runtime binaries.",
+    "test_worker_cleanup": "31 recorded worker PIDs checked; none remain in /proc."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "variant": "parent plus only the two native rerun-if-changed fixes",
+  "samples_s": [
+    0.15326315099991916,
+    0.1508057050014031,
+    0.15534035499877064
+  ],
+  "command": [
+    "cargo",
+    "build",
+    "--locked",
+    "--release",
+    "-p",
+    "espanso",
+    "--no-default-features",
+    "--features",
+    "modulo,vendored-tls",
+    "--target-dir",
+    "/home/ryoukaii/data/labs/espanso/target/audit/parent"
+  ],
+  "warmup_s": 11.705664225999499
+}

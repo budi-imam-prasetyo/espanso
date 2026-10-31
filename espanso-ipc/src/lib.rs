@@ -60,7 +60,6 @@ pub fn client<Event: Serialize + DeserializeOwned>(
     Ok(client)
 }
 
-
 #[derive(Error, Debug)]
 pub enum IPCServerError {
     #[error("stream ended")]

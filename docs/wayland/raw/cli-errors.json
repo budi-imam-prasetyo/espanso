@@ -1,0 +1,72 @@
+{
+  "current": {
+    "unknown_command": {
+      "args": [
+        "audit-invalid-command"
+      ],
+      "exit_code": 1,
+      "stdout": "error: Found argument [\"/home/ryoukaii/data/labs/espanso/target/audit/head/release/espanso\", \"audit-invalid-command\"] which wasn't expected, or isn't valid in this context. Error: UnknownArgument\nespanso 3.0.0-dev.1\nFederico Terzi and the espanso contributors\nA Privacy-first, Cross-platform Text Expander\n\nUSAGE:\n    espanso [OPTIONS] [SUBCOMMAND]\n\nOPTIONS:\n    -h, --help       Print help information\n    -v               Sets the level of verbosity\n    -V, --version    Print version information\n\nSUBCOMMANDS:\n    automation    Validate or explicitly execute bounded keyboard automation; never captures\n                      global typing\n    cmd           Send a command to the espanso daemon.\n    edit          Shortcut to open the default text editor to edit config files\n    env-path      Add or remove the 'espanso' command from the PATH\n    help          Print this message or the help of the given subcommand(s)\n    log           Print the daemon logs.\n    match         List and execute matches from the CLI\n    package       package-management commands\n    path          Prints all the espanso directory paths to easily locate configuration and\n                      matches.\n    service       A collection of commands to manage the Espanso service (for example, enabling\n                      auto-start on system boot).\n    stats         Show expansion statistics\n    workaround    A collection of workarounds to solve some common problems.\n",
+      "stderr": ""
+    },
+    "missing_trigger": {
+      "args": [
+        "match",
+        "exec"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "unable to exec match: You need to specify the --trigger 'trigger' option. Run `espanso match exec --help` for more information.\n"
+    },
+    "empty_trigger": {
+      "args": [
+        "match",
+        "exec",
+        "--trigger",
+        ""
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "unable to exec match: You need to specify the --trigger 'trigger' option. Run `espanso match exec --help` for more information.\n"
+    },
+    "missing_worker": {
+      "args": [
+        "cmd",
+        "enable"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "unable to send command, error: Worker process is not running, please start Espanso first.\n"
+    },
+    "missing_worker_expansion": {
+      "args": [
+        "match",
+        "exec",
+        "--trigger",
+        "zztest"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "unable to exec match: Worker process is not running, please start Espanso first.\n"
+    },
+    "malformed_match_yaml": {
+      "args": [
+        "match",
+        "list",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stdout": "[]\n",
+      "stderr": ""
+    },
+    "unreadable_config": {
+      "args": [
+        "match",
+        "list",
+        "--json"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "unable to load config: unable to load config: failed to load default.yml or default.yaml configuration: Permission denied (os error 13)\n"
+    }
+  }
+}

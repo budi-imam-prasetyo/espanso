@@ -1,0 +1,114 @@
+{
+  "kernel": {
+    "system": "Linux",
+    "node": "ryoCachy",
+    "release": "7.3.0-4-cachyos",
+    "version": "#1 SMP PREEMPT_DYNAMIC Fri, 23 Oct 2026 15:59:50 +0000",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "os_release": "NAME=\"CachyOS Linux\"\nPRETTY_NAME=\"CachyOS\"\nID=cachyos\nID_LIKE=arch\nBUILD_ID=rolling\nANSI_COLOR=\"38;2;23;147;209\"\nHOME_URL=\"https://cachyos.org/\"\nDOCUMENTATION_URL=\"https://wiki.cachyos.org/\"\nSUPPORT_URL=\"https://discuss.cachyos.org/\"\nBUG_REPORT_URL=\"https://github.com/cachyos\"\nPRIVACY_POLICY_URL=\"https://terms.archlinux.org/docs/privacy-policy/\"\nLOGO=cachyos\n",
+  "sampled_at": "2026-10-31T07:10:22+07:00",
+  "display_type": "wayland",
+  "build": "release; modulo,vendored-tls; separate Wayland build",
+  "background": "user desktop/worker left running; no governor/cache/global system changes",
+  "binaries": {
+    "parent": {
+      "path": "target/audit/parent/release/espanso",
+      "sha256": "528bd3ea39aef40dff9479be349c2b9e8af9ca1473fe27939266a071e57f465d",
+      "bytes": 22374960
+    },
+    "before": {
+      "path": "target/audit/espanso-pre-wayland-automation",
+      "sha256": "2c107a5dcb4bffbd9a0a2dd217ec20fee14757aa4567dd05ece839b5cb4300ae",
+      "bytes": 22365736
+    },
+    "after": {
+      "path": "target/audit/head/release/espanso",
+      "sha256": "cb98819f8b374bd1d33a7df5f6a0f3dd94544fcbe4871c648193c732bb43b524",
+      "bytes": 24171256
+    },
+    "wayland": {
+      "path": "target/audit/wayland/release/espanso",
+      "sha256": "fdf2ef6365c010657f6eb2979b33a33b8c99a3a2d7ef04011afe04ee848e5d64",
+      "bytes": 25055648
+    }
+  },
+  "rust": {
+    "command": [
+      "rustc",
+      "-Vv"
+    ],
+    "exit": 0,
+    "stdout": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+    "stderr": ""
+  },
+  "cargo": {
+    "command": [
+      "cargo",
+      "-V"
+    ],
+    "exit": 0,
+    "stdout": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)\n",
+    "stderr": ""
+  },
+  "compiler": {
+    "command": [
+      "c++",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "c++ (GCC) 16.2.1 20260810\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": ""
+  },
+  "wxwidgets": {
+    "command": [
+      "wx-config",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "3.2.12\n",
+    "stderr": ""
+  },
+  "xvfb": {
+    "command": [
+      "pacman",
+      "-Q",
+      "xorg-server-xvfb"
+    ],
+    "exit": 0,
+    "stdout": "xorg-server-xvfb 21.1.25-2.1\n",
+    "stderr": ""
+  },
+  "kde": {
+    "command": [
+      "plasmashell",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "plasmashell 6.8.2\n",
+    "stderr": ""
+  },
+  "kwin": {
+    "command": [
+      "kwin_wayland",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "kwin 6.8.2\n",
+    "stderr": ""
+  },
+  "libraries": {
+    "command": [
+      "pkg-config",
+      "--modversion",
+      "x11",
+      "xtst",
+      "xkbcommon",
+      "libei-1.0"
+    ],
+    "exit": 0,
+    "stdout": "1.8.14\n1.2.6\n1.13.2\n1.6.0\n",
+    "stderr": ""
+  }
+}

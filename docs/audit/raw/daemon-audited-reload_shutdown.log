@@ -1,0 +1,44 @@
+16:53:50 [daemon(249454)] [0m[34m[INFO] [0mreading configs from: "/tmp/espanso-daemon-check-rqyfrnrf/config"
+16:53:50 [daemon(249454)] [0m[34m[INFO] [0mreading packages from: "/tmp/espanso-daemon-check-rqyfrnrf/packages"
+16:53:50 [daemon(249454)] [0m[34m[INFO] [0musing runtime dir: "/tmp/espanso-daemon-check-rqyfrnrf/runtime"
+16:53:50 [daemon(249454)] [0m[34m[INFO] [0msystem info: CachyOS Linux vrolling - kernel: 7.3.0-4-cachyos
+16:53:50 [daemon(249454)] [0m[34m[INFO] [0mwatching for changes in path: /tmp/espanso-daemon-check-rqyfrnrf/config
+16:53:50 [daemon(249454)] [0m[34m[INFO] [0mespanso version: 3.0.0-dev.1
+16:53:50 [daemon(249454)] [0m[34m[INFO] [0mspawning the worker process...
+16:53:50 [daemon(249454)] [0m[34m[INFO] [0mbinded to IPC unix socket: /tmp/espanso-daemon-check-rqyfrnrf/runtime/espansodaemonv2.sock
+16:53:50 [worker(249463)] [0m[34m[INFO] [0mreading configs from: "/tmp/espanso-daemon-check-rqyfrnrf/config"
+16:53:50 [worker(249463)] [0m[34m[INFO] [0mreading packages from: "/tmp/espanso-daemon-check-rqyfrnrf/packages"
+16:53:50 [worker(249463)] [0m[34m[INFO] [0musing runtime dir: "/tmp/espanso-daemon-check-rqyfrnrf/runtime"
+16:53:50 [worker(249463)] [0m[34m[INFO] [0msystem info: CachyOS Linux vrolling - kernel: 7.3.0-4-cachyos
+16:53:50 [worker(249463)] [0m[34m[INFO] [0mextracted icon to: /tmp/espanso-daemon-check-rqyfrnrf/runtime/iconv2.png
+16:53:50 [worker(249463)] [0m[34m[INFO] [0mextracted icon to: /tmp/espanso-daemon-check-rqyfrnrf/runtime/search.png
+16:53:50 [worker(249463)] [0m[34m[INFO] [0mextracted icon to: /tmp/espanso-daemon-check-rqyfrnrf/runtime/icon_no_background.png
+16:53:50 [worker(249463)] [0m[34m[INFO] [0mstats recorder disabled by config
+16:53:50 [worker(249463)] [0m[34m[INFO] [0mbinded to IPC unix socket: /tmp/espanso-daemon-check-rqyfrnrf/runtime/espansoworkerv2.sock
+16:53:50 [worker(249463)] [0m[34m[INFO] [0musing X11AppInfoProvider
+16:53:50 [worker(249463)] [0m[34m[INFO] [0mmonitoring the status of the daemon process
+16:53:50 [worker(249463)] [0m[34m[INFO] [0musing X11Source
+16:53:50 [worker(249463)] [0m[34m[INFO] [0musing X11ProxyInjector
+16:53:51 [worker(249463)] [0m[34m[INFO] [0musing X11Clipboard
+16:53:52 [daemon(249454)] [0m[34m[INFO] [0mconfiguration change detected, restarting worker process...
+16:53:52 [worker(249463)] [0m[34m[INFO] [0mengine eventloop has terminated, propagating exit event...
+16:53:52 [worker(249463)] [0m[34m[INFO] [0mwaiting for engine exit mode...
+16:53:52 [worker(249463)] [0m[34m[INFO] [0mexiting worker process...
+16:53:52 [daemon(249454)] [0m[34m[INFO] [0mspawning the worker process...
+16:53:52 [worker(249523)] [0m[34m[INFO] [0mreading configs from: "/tmp/espanso-daemon-check-rqyfrnrf/config"
+16:53:52 [worker(249523)] [0m[34m[INFO] [0mreading packages from: "/tmp/espanso-daemon-check-rqyfrnrf/packages"
+16:53:52 [worker(249523)] [0m[34m[INFO] [0musing runtime dir: "/tmp/espanso-daemon-check-rqyfrnrf/runtime"
+16:53:52 [worker(249523)] [0m[34m[INFO] [0msystem info: CachyOS Linux vrolling - kernel: 7.3.0-4-cachyos
+16:53:52 [worker(249523)] [0m[34m[INFO] [0mstats recorder disabled by config
+16:53:52 [worker(249523)] [0m[34m[INFO] [0mbinded to IPC unix socket: /tmp/espanso-daemon-check-rqyfrnrf/runtime/espansoworkerv2.sock
+16:53:52 [worker(249523)] [0m[34m[INFO] [0musing X11AppInfoProvider
+16:53:52 [worker(249523)] [0m[34m[INFO] [0mmonitoring the status of the daemon process
+16:53:52 [worker(249523)] [0m[34m[INFO] [0musing X11Source
+16:53:52 [worker(249523)] [0m[34m[INFO] [0musing X11ProxyInjector
+16:53:52 [worker(249523)] [0m[34m[INFO] [0musing X11Clipboard
+16:53:53 [worker(249523)] [0m[34m[INFO] [0mtoggled enabled state, is_enabled = false
+16:53:53 [worker(249523)] [0m[34m[INFO] [0mtoggled enabled state, is_enabled = true
+16:53:53 [worker(249523)] [0m[34m[INFO] [0mengine eventloop has terminated, propagating exit event...
+16:53:53 [worker(249523)] [0m[34m[INFO] [0mwaiting for engine exit mode...
+16:53:53 [worker(249523)] [0m[34m[INFO] [0mexiting worker process and daemon...
+16:53:53 [daemon(249454)] [0m[34m[INFO] [0mworker requested a general exit, quitting the daemon

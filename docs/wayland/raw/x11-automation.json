@@ -1,0 +1,471 @@
+{
+  "display": "private Xvfb",
+  "tests": [
+    {
+      "name": "native text, Tab, Ctrl+A, uppercase Shift and deterministic sequencing",
+      "status": "PASS"
+    },
+    {
+      "name": "text and navigation automation leave the private clipboard unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "bounded repeat and Backspace",
+      "status": "PASS"
+    },
+    {
+      "name": "unmapped Unicode rejected before any input",
+      "status": "PASS"
+    },
+    {
+      "name": "interrupt: cancellation releases own modifier",
+      "status": "PASS"
+    },
+    {
+      "name": "timeout: cancellation releases own modifier",
+      "status": "PASS"
+    },
+    {
+      "name": "focus: cancellation releases own modifier",
+      "status": "PASS"
+    },
+    {
+      "name": "physical: cancellation releases own modifier",
+      "status": "PASS"
+    },
+    {
+      "name": "layout: cancellation releases own modifier",
+      "status": "PASS"
+    },
+    {
+      "name": "target closure cancels and releases own modifier",
+      "status": "PASS"
+    },
+    {
+      "name": "worker restart lock held throughout automation",
+      "status": "PASS"
+    },
+    {
+      "name": "overlapping CLI execution rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "active worker lock prevents injected-trigger recursion",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid action diagnostic does not echo input",
+      "status": "PASS"
+    },
+    {
+      "name": "FIFO document rejected without blocking",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe lock permissions rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "symlink lock rejected without creating its target",
+      "status": "PASS"
+    },
+    {
+      "name": "named action match loaded and executed from default config",
+      "status": "PASS"
+    },
+    {
+      "name": "X11 backend rejected under Wayland before injection",
+      "status": "PASS"
+    },
+    {
+      "name": "portal follow-focus acknowledgement required before connection",
+      "status": "PASS"
+    },
+    {
+      "name": "portal backend refuses other-display workers even in an X11 environment",
+      "status": "PASS"
+    },
+    {
+      "name": "short and long native text: no event loss in collected samples",
+      "status": "PASS"
+    }
+  ],
+  "benchmarks": {
+    "10": {
+      "characters": 10,
+      "samples": [
+        {
+          "visible_including_cli_us": 22486.321,
+          "execution_us": 299,
+          "input_submission_us": 258
+        },
+        {
+          "visible_including_cli_us": 22913.602,
+          "execution_us": 346,
+          "input_submission_us": 297
+        },
+        {
+          "visible_including_cli_us": 21328.908,
+          "execution_us": 309,
+          "input_submission_us": 268
+        },
+        {
+          "visible_including_cli_us": 21350.923,
+          "execution_us": 302,
+          "input_submission_us": 260
+        },
+        {
+          "visible_including_cli_us": 21444.972,
+          "execution_us": 427,
+          "input_submission_us": 355
+        },
+        {
+          "visible_including_cli_us": 22746.459,
+          "execution_us": 328,
+          "input_submission_us": 270
+        },
+        {
+          "visible_including_cli_us": 21430.431,
+          "execution_us": 306,
+          "input_submission_us": 264
+        },
+        {
+          "visible_including_cli_us": 21729.417,
+          "execution_us": 330,
+          "input_submission_us": 284
+        },
+        {
+          "visible_including_cli_us": 22922.213,
+          "execution_us": 444,
+          "input_submission_us": 389
+        },
+        {
+          "visible_including_cli_us": 21857.148,
+          "execution_us": 311,
+          "input_submission_us": 269
+        },
+        {
+          "visible_including_cli_us": 22052.901,
+          "execution_us": 493,
+          "input_submission_us": 439
+        },
+        {
+          "visible_including_cli_us": 21556.76,
+          "execution_us": 314,
+          "input_submission_us": 268
+        },
+        {
+          "visible_including_cli_us": 21538.158,
+          "execution_us": 303,
+          "input_submission_us": 257
+        },
+        {
+          "visible_including_cli_us": 22683.042,
+          "execution_us": 310,
+          "input_submission_us": 268
+        },
+        {
+          "visible_including_cli_us": 22298.195,
+          "execution_us": 319,
+          "input_submission_us": 274
+        },
+        {
+          "visible_including_cli_us": 23630.647,
+          "execution_us": 297,
+          "input_submission_us": 257
+        },
+        {
+          "visible_including_cli_us": 22605.675,
+          "execution_us": 318,
+          "input_submission_us": 269
+        },
+        {
+          "visible_including_cli_us": 22790.245,
+          "execution_us": 338,
+          "input_submission_us": 289
+        },
+        {
+          "visible_including_cli_us": 22561.648,
+          "execution_us": 302,
+          "input_submission_us": 258
+        },
+        {
+          "visible_including_cli_us": 21687.27,
+          "execution_us": 299,
+          "input_submission_us": 257
+        },
+        {
+          "visible_including_cli_us": 21606.28,
+          "execution_us": 336,
+          "input_submission_us": 292
+        },
+        {
+          "visible_including_cli_us": 21227.597,
+          "execution_us": 303,
+          "input_submission_us": 261
+        },
+        {
+          "visible_including_cli_us": 21271.485,
+          "execution_us": 301,
+          "input_submission_us": 259
+        },
+        {
+          "visible_including_cli_us": 21327.926,
+          "execution_us": 303,
+          "input_submission_us": 261
+        },
+        {
+          "visible_including_cli_us": 21486.377,
+          "execution_us": 347,
+          "input_submission_us": 299
+        },
+        {
+          "visible_including_cli_us": 22701.728,
+          "execution_us": 358,
+          "input_submission_us": 311
+        },
+        {
+          "visible_including_cli_us": 21394.108,
+          "execution_us": 344,
+          "input_submission_us": 301
+        },
+        {
+          "visible_including_cli_us": 21518.824,
+          "execution_us": 546,
+          "input_submission_us": 424
+        },
+        {
+          "visible_including_cli_us": 21311.889,
+          "execution_us": 305,
+          "input_submission_us": 262
+        },
+        {
+          "visible_including_cli_us": 22592.366,
+          "execution_us": 344,
+          "input_submission_us": 296
+        },
+        {
+          "visible_including_cli_us": 22828.236,
+          "execution_us": 362,
+          "input_submission_us": 320
+        }
+      ],
+      "summary": {
+        "visible_including_cli_us": {
+          "median": 21729.417,
+          "p95": 22922.213,
+          "min": 21227.597,
+          "max": 23630.647,
+          "stdev": 675.3372928643768
+        },
+        "execution_us": {
+          "median": 318,
+          "p95": 493,
+          "min": 297,
+          "max": 546,
+          "stdev": 59.394018742341316
+        },
+        "input_submission_us": {
+          "median": 269,
+          "p95": 424,
+          "min": 257,
+          "max": 439,
+          "stdev": 47.99018716900497
+        }
+      }
+    },
+    "1000": {
+      "characters": 1000,
+      "samples": [
+        {
+          "visible_including_cli_us": 107040.087,
+          "execution_us": 29973,
+          "input_submission_us": 29923
+        },
+        {
+          "visible_including_cli_us": 99348.848,
+          "execution_us": 30518,
+          "input_submission_us": 30471
+        },
+        {
+          "visible_including_cli_us": 102599.821,
+          "execution_us": 31833,
+          "input_submission_us": 31788
+        },
+        {
+          "visible_including_cli_us": 102601.672,
+          "execution_us": 32474,
+          "input_submission_us": 32416
+        },
+        {
+          "visible_including_cli_us": 103300.734,
+          "execution_us": 33036,
+          "input_submission_us": 32989
+        },
+        {
+          "visible_including_cli_us": 99000.901,
+          "execution_us": 31206,
+          "input_submission_us": 30948
+        },
+        {
+          "visible_including_cli_us": 105857.221,
+          "execution_us": 33626,
+          "input_submission_us": 33578
+        },
+        {
+          "visible_including_cli_us": 98305.787,
+          "execution_us": 29911,
+          "input_submission_us": 29864
+        },
+        {
+          "visible_including_cli_us": 101800.915,
+          "execution_us": 31551,
+          "input_submission_us": 31505
+        },
+        {
+          "visible_including_cli_us": 103371.601,
+          "execution_us": 33259,
+          "input_submission_us": 33210
+        },
+        {
+          "visible_including_cli_us": 105755.771,
+          "execution_us": 32552,
+          "input_submission_us": 32499
+        },
+        {
+          "visible_including_cli_us": 111271.246,
+          "execution_us": 50004,
+          "input_submission_us": 49955
+        },
+        {
+          "visible_including_cli_us": 101546.988,
+          "execution_us": 32959,
+          "input_submission_us": 32907
+        },
+        {
+          "visible_including_cli_us": 100251.309,
+          "execution_us": 31732,
+          "input_submission_us": 31684
+        },
+        {
+          "visible_including_cli_us": 108657.655,
+          "execution_us": 30833,
+          "input_submission_us": 30787
+        },
+        {
+          "visible_including_cli_us": 98936.633,
+          "execution_us": 31081,
+          "input_submission_us": 31037
+        },
+        {
+          "visible_including_cli_us": 104359.936,
+          "execution_us": 40273,
+          "input_submission_us": 40219
+        },
+        {
+          "visible_including_cli_us": 115698.155,
+          "execution_us": 39979,
+          "input_submission_us": 39926
+        },
+        {
+          "visible_including_cli_us": 100190.582,
+          "execution_us": 31997,
+          "input_submission_us": 31951
+        },
+        {
+          "visible_including_cli_us": 102120.25,
+          "execution_us": 31634,
+          "input_submission_us": 31591
+        },
+        {
+          "visible_including_cli_us": 99334.493,
+          "execution_us": 32670,
+          "input_submission_us": 32624
+        },
+        {
+          "visible_including_cli_us": 101187.266,
+          "execution_us": 30519,
+          "input_submission_us": 30475
+        },
+        {
+          "visible_including_cli_us": 99322.774,
+          "execution_us": 30856,
+          "input_submission_us": 30804
+        },
+        {
+          "visible_including_cli_us": 102628.746,
+          "execution_us": 35745,
+          "input_submission_us": 35485
+        },
+        {
+          "visible_including_cli_us": 100964.044,
+          "execution_us": 31164,
+          "input_submission_us": 31009
+        },
+        {
+          "visible_including_cli_us": 106138.173,
+          "execution_us": 33048,
+          "input_submission_us": 32957
+        },
+        {
+          "visible_including_cli_us": 109237.071,
+          "execution_us": 32885,
+          "input_submission_us": 32836
+        },
+        {
+          "visible_including_cli_us": 124965.577,
+          "execution_us": 51806,
+          "input_submission_us": 51743
+        },
+        {
+          "visible_including_cli_us": 113057.352,
+          "execution_us": 42354,
+          "input_submission_us": 42309
+        },
+        {
+          "visible_including_cli_us": 109031.781,
+          "execution_us": 38921,
+          "input_submission_us": 38876
+        },
+        {
+          "visible_including_cli_us": 102434.788,
+          "execution_us": 32214,
+          "input_submission_us": 32165
+        }
+      ],
+      "summary": {
+        "visible_including_cli_us": {
+          "median": 102601.672,
+          "p95": 115698.155,
+          "min": 98305.787,
+          "max": 124965.577,
+          "stdev": 5817.138142930105
+        },
+        "execution_us": {
+          "median": 32474,
+          "p95": 50004,
+          "min": 29911,
+          "max": 51806,
+          "stdev": 5428.578236805497
+        },
+        "input_submission_us": {
+          "median": 32416,
+          "p95": 49955,
+          "min": 29864,
+          "max": 51743,
+          "stdev": 5431.290063984779
+        }
+      }
+    }
+  },
+  "clock": "perf_counter_ns",
+  "warmup": 3,
+  "limitations": [
+    "Xvfb/Qt, not physical hardware or Wayland",
+    "Visible latency includes CLI startup, Qt event processing and ~1ms observer polling",
+    "Warm filesystem caches; no cold-cache claim"
+  ],
+  "qt_version": "6.12.0",
+  "xtest_fixture_initialized_before_jobs": true,
+  "status": "PASS"
+}

@@ -1,0 +1,32 @@
+Diff in /home/ryoukaii/data/labs/espanso/espanso-config/src/config/resolve.rs:311:
+     }
+ 
+     fn emulate_alt_codes(&self) -> bool {
+[31m-        self.parsed
+(B[m[31m-            .emulate_alt_codes
+(B[m[31m-            .unwrap_or(false)
+(B[m[32m+        self.parsed.emulate_alt_codes.unwrap_or(false)
+(B[m     }
+ 
+     fn post_form_delay(&self) -> usize {
+Diff in /home/ryoukaii/data/labs/espanso/espanso-inject/src/lib.rs:61:
+ impl Default for InjectionOptions {
+     fn default() -> Self {
+         // #[allow(clippy::if_same_then_else)]
+[31m-        let default_delay = if cfg!(feature = "wayland") {
+(B[m[31m-            1
+(B[m[31m-        } else {
+(B[m[31m-            0
+(B[m[31m-        };
+(B[m[32m+        let default_delay = if cfg!(feature = "wayland") { 1 } else { 0 };
+(B[m 
+         Self {
+             delay: default_delay,
+Diff in /home/ryoukaii/data/labs/espanso/espanso-ipc/src/lib.rs:60:
+     Ok(client)
+ }
+ 
+[31m-
+(B[m #[derive(Error, Debug)]
+ pub enum IPCServerError {
+     #[error("stream ended")]

@@ -197,10 +197,6 @@ bool TroubleshootingApp::OnInit() {
 
 extern "C" void
 interop_show_troubleshooting(TroubleshootingMetadata *_metadata) {
-// Setup high DPI support on Windows
-#ifdef __WXMSW__
-    SetProcessDPIAware();
-#endif
 
     troubleshooting_metadata = _metadata;
 

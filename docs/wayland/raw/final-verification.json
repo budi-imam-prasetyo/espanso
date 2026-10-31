@@ -1,0 +1,127 @@
+{
+  "status": "automated checks passed; desktop acceptance incomplete; dependency security gate failed",
+  "test_suites": {
+    "test-x11-final": {
+      "passed": 252,
+      "failed": 0,
+      "ignored_in_standard_run": 4,
+      "log": "test-x11-final.log"
+    },
+    "test-wayland-final": {
+      "passed": 245,
+      "failed": 0,
+      "ignored_in_standard_run": 4,
+      "log": "test-wayland-final.log"
+    }
+  },
+  "binary_hashes": {
+    "parent": {
+      "expected": "528bd3ea39aef40dff9479be349c2b9e8af9ca1473fe27939266a071e57f465d",
+      "actual": "528bd3ea39aef40dff9479be349c2b9e8af9ca1473fe27939266a071e57f465d",
+      "matches_benchmark": true
+    },
+    "before": {
+      "expected": "2c107a5dcb4bffbd9a0a2dd217ec20fee14757aa4567dd05ece839b5cb4300ae",
+      "actual": "2c107a5dcb4bffbd9a0a2dd217ec20fee14757aa4567dd05ece839b5cb4300ae",
+      "matches_benchmark": true
+    },
+    "after": {
+      "expected": "4c03e8875f16c2eb02369ee06bad6d56844bdb768e3a308af8951b86f8687cd8",
+      "actual": "4c03e8875f16c2eb02369ee06bad6d56844bdb768e3a308af8951b86f8687cd8",
+      "matches_benchmark": true
+    },
+    "wayland": {
+      "expected": "42212bec68288851b7a3676efb726a6144d5b6fdbd95aefaad6cdb6d18e2d2f9",
+      "actual": "42212bec68288851b7a3676efb726a6144d5b6fdbd95aefaad6cdb6d18e2d2f9",
+      "matches_benchmark": true
+    }
+  },
+  "checks": {
+    "format": {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "diff": {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "python_syntax": {
+      "command": [
+        "python3",
+        "-m",
+        "py_compile",
+        "scripts/check_keyboard_automation.py",
+        "scripts/check_automation_schemas.py"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    }
+  },
+  "not_run": [
+    "real portal consent/injection",
+    "GNOME/wlroots/desktop application matrix",
+    "compositor restart and actual hotplug",
+    "physical simultaneous typing",
+    "cold cache and clean full builds",
+    "allocation-frequency and long-term leak profiling"
+  ],
+  "gui": "PASS",
+  "schema": {
+    "passed": 9,
+    "failed": 0,
+    "scope": "schema structure and fixtures; runtime enforces expanded budgets"
+  },
+  "security": {
+    "command": [
+      "cargo",
+      "audit",
+      "--no-fetch",
+      "--target-os",
+      "linux",
+      "--target-arch",
+      "x86_64",
+      "--json"
+    ],
+    "exit_code": 1,
+    "elapsed_s": 0.2527380480000829,
+    "stderr": ""
+  },
+  "opt_in": [
+    {
+      "command": [
+        "target/audit/head/release/deps/espanso_ipc-ca489298a445f5d5",
+        "--ignored",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.0014887410000028467,
+      "log": "docs/wayland/raw/opt-in-espanso_ipc.log"
+    },
+    {
+      "command": [
+        "target/audit/head/release/deps/espanso_package-11224599b9d528d5",
+        "--ignored",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "duration_s": 1.6675195899999835,
+      "log": "docs/wayland/raw/opt-in-espanso_package.log"
+    }
+  ],
+  "clippy": {
+    "x11": true,
+    "wayland": true
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "kernel": {
+    "system": "Linux",
+    "node": "ryoCachy",
+    "release": "7.3.0-4-cachyos",
+    "version": "#1 SMP PREEMPT_DYNAMIC Fri, 23 Oct 2026 15:59:50 +0000",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "os_release": "NAME=\"CachyOS Linux\"\nPRETTY_NAME=\"CachyOS\"\nID=cachyos\nID_LIKE=arch\nBUILD_ID=rolling\nANSI_COLOR=\"38;2;23;147;209\"\nHOME_URL=\"https://cachyos.org/\"\nDOCUMENTATION_URL=\"https://wiki.cachyos.org/\"\nSUPPORT_URL=\"https://discuss.cachyos.org/\"\nBUG_REPORT_URL=\"https://github.com/cachyos\"\nPRIVACY_POLICY_URL=\"https://terms.archlinux.org/docs/privacy-policy/\"\nLOGO=cachyos\n",
+  "sampled_at": "2026-10-31T07:18:09+07:00",
+  "display_type": "wayland",
+  "build": "release; modulo,vendored-tls; separate Wayland build",
+  "background": "user desktop/worker left running; no governor/cache/global system changes",
+  "binaries": {
+    "parent": {
+      "path": "target/audit/parent/release/espanso",
+      "sha256": "528bd3ea39aef40dff9479be349c2b9e8af9ca1473fe27939266a071e57f465d",
+      "bytes": 22374960
+    },
+    "before": {
+      "path": "target/audit/espanso-pre-wayland-automation",
+      "sha256": "2c107a5dcb4bffbd9a0a2dd217ec20fee14757aa4567dd05ece839b5cb4300ae",
+      "bytes": 22365736
+    },
+    "after": {
+      "path": "target/audit/head/release/espanso",
+      "sha256": "4c03e8875f16c2eb02369ee06bad6d56844bdb768e3a308af8951b86f8687cd8",
+      "bytes": 24171616
+    },
+    "wayland": {
+      "path": "target/audit/wayland/release/espanso",
+      "sha256": "42212bec68288851b7a3676efb726a6144d5b6fdbd95aefaad6cdb6d18e2d2f9",
+      "bytes": 25055496
+    }
+  },
+  "rust": {
+    "command": [
+      "rustc",
+      "-Vv"
+    ],
+    "exit": 0,
+    "stdout": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+    "stderr": ""
+  },
+  "cargo": {
+    "command": [
+      "cargo",
+      "-V"
+    ],
+    "exit": 0,
+    "stdout": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)\n",
+    "stderr": ""
+  },
+  "compiler": {
+    "command": [
+      "c++",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "c++ (GCC) 16.2.1 20260810\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": ""
+  },
+  "wxwidgets": {
+    "command": [
+      "wx-config",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "3.2.12\n",
+    "stderr": ""
+  },
+  "xvfb": {
+    "command": [
+      "pacman",
+      "-Q",
+      "xorg-server-xvfb"
+    ],
+    "exit": 0,
+    "stdout": "xorg-server-xvfb 21.1.25-2.1\n",
+    "stderr": ""
+  },
+  "kde": {
+    "command": [
+      "plasmashell",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "plasmashell 6.8.2\n",
+    "stderr": ""
+  },
+  "kwin": {
+    "command": [
+      "kwin_wayland",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "kwin 6.8.2\n",
+    "stderr": ""
+  },
+  "libraries": {
+    "command": [
+      "pkg-config",
+      "--modversion",
+      "x11",
+      "xtst",
+      "xkbcommon",
+      "libei-1.0"
+    ],
+    "exit": 0,
+    "stdout": "1.8.14\n1.2.6\n1.13.2\n1.6.0\n",
+    "stderr": ""
+  },
+  "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           39 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               GenuineIntel\nModel name:                              11th Gen Intel(R) Core(TM) i3-1115G4 @ 3.00GHz\nCPU family:                              6\nModel:                                   140\nThread(s) per core:                      2\nCore(s) per socket:                      2\nSocket(s):                               1\nStepping:                                1\nMicrocode version:                       0xbe\nCPU(s) scaling MHz:                      78%\nCPU max MHz:                             4100.0000\nCPU min MHz:                             400.0000\nBogoMIPS:                                5990.40\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l2 cdp_l2 ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb intel_pt avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves split_lock_detect user_shstk dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid movdiri movdir64b fsrm avx512_vp2intersect md_clear ibt flush_l1d arch_capabilities\nVirtualization:                          VT-x\nL1d cache:                               96 KiB (2 instances)\nL1i cache:                               64 KiB (2 instances)\nL2 cache:                                2.5 MiB (2 instances)\nL3 cache:                                6 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-3\nVulnerability Gather data sampling:      Mitigation; Microcode\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Mitigation; Aligned branch/return thunks\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n"
+}

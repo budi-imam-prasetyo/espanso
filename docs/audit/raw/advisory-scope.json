@@ -1,0 +1,248 @@
+[
+  {
+    "package": "crossbeam-epoch",
+    "version": "0.9.8",
+    "id": "RUSTSEC-2026-0204",
+    "title": "Invalid pointer dereference in `fmt::Pointer` impl for `Atomic` and `Shared` when the underlying pointer is invalid",
+    "in_selected_linux_build_graph": true,
+    "patched_versions": [
+      ">=0.9.20"
+    ],
+    "unaffected_versions": [
+      "<0.9.0"
+    ],
+    "url": "https://github.com/crossbeam-rs/crossbeam/pull/1276",
+    "included_by_linux_x86_64_filter": true
+  },
+  {
+    "package": "h2",
+    "version": "0.3.26",
+    "id": "RUSTSEC-2026-0258",
+    "title": "h2 unbounded empty DATA frames",
+    "in_selected_linux_build_graph": true,
+    "patched_versions": [
+      ">=0.4.16"
+    ],
+    "unaffected_versions": [],
+    "url": "https://github.com/hyperium/h2/pull/935",
+    "included_by_linux_x86_64_filter": true
+  },
+  {
+    "package": "idna",
+    "version": "0.2.3",
+    "id": "RUSTSEC-2024-0421",
+    "title": "`idna` accepts Punycode labels that do not produce any non-ASCII when decoded",
+    "in_selected_linux_build_graph": true,
+    "patched_versions": [
+      ">=1.0.0"
+    ],
+    "unaffected_versions": [],
+    "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1887898",
+    "included_by_linux_x86_64_filter": true
+  },
+  {
+    "package": "mio",
+    "version": "0.8.6",
+    "id": "RUSTSEC-2024-0019",
+    "title": "Tokens for named pipes may be delivered after deregistration",
+    "in_selected_linux_build_graph": true,
+    "patched_versions": [
+      ">=0.8.11"
+    ],
+    "unaffected_versions": [
+      "<0.7.2"
+    ],
+    "url": "https://github.com/tokio-rs/mio/pull/1760",
+    "included_by_linux_x86_64_filter": false
+  },
+  {
+    "package": "pulldown-cmark",
+    "version": "0.13.0",
+    "id": "RUSTSEC-2026-0414",
+    "title": "Exponential event growth with `ENABLE_WIKILINKS`",
+    "in_selected_linux_build_graph": true,
+    "patched_versions": [
+      ">=0.13.5"
+    ],
+    "unaffected_versions": [
+      "<0.13.0"
+    ],
+    "url": "https://github.com/pulldown-cmark/pulldown-cmark/issues/1179",
+    "included_by_linux_x86_64_filter": true
+  },
+  {
+    "package": "quick-xml",
+    "version": "0.36.2",
+    "id": "RUSTSEC-2026-0194",
+    "title": "Quadratic run time when checking a start tag for duplicate attribute names",
+    "in_selected_linux_build_graph": true,
+    "patched_versions": [
+      ">=0.41.0"
+    ],
+    "unaffected_versions": [],
+    "url": "https://github.com/tafia/quick-xml/issues/969",
+    "included_by_linux_x86_64_filter": true
+  },
+  {
+    "package": "quick-xml",
+    "version": "0.36.2",
+    "id": "RUSTSEC-2026-0195",
+    "title": "Unbounded namespace-declaration allocation in `NsReader` enables memory-exhaustion denial of service",
+    "in_selected_linux_build_graph": true,
+    "patched_versions": [
+      ">=0.41.0"
+    ],
+    "unaffected_versions": [],
+    "url": "https://github.com/tafia/quick-xml/issues/970",
+    "included_by_linux_x86_64_filter": true
+  },
+  {
+    "package": "quick-xml",
+    "version": "0.37.5",
+    "id": "RUSTSEC-2026-0194",
+    "title": "Quadratic run time when checking a start tag for duplicate attribute names",
+    "in_selected_linux_build_graph": false,
+    "patched_versions": [
+      ">=0.41.0"
+    ],
+    "unaffected_versions": [],
+    "url": "https://github.com/tafia/quick-xml/issues/969",
+    "included_by_linux_x86_64_filter": true
+  },
+  {
+    "package": "quick-xml",
+    "version": "0.37.5",
+    "id": "RUSTSEC-2026-0195",
+    "title": "Unbounded namespace-declaration allocation in `NsReader` enables memory-exhaustion denial of service",
+    "in_selected_linux_build_graph": false,
+    "patched_versions": [
+      ">=0.41.0"
+    ],
+    "unaffected_versions": [],
+    "url": "https://github.com/tafia/quick-xml/issues/970",
+    "included_by_linux_x86_64_filter": true
+  },
+  {
+    "package": "remove_dir_all",
+    "version": "0.5.3",
+    "id": "RUSTSEC-2023-0018",
+    "title": "Race Condition Enabling Link Following and Time-of-check Time-of-use (TOCTOU)",
+    "in_selected_linux_build_graph": true,
+    "patched_versions": [
+      ">=0.8.0"
+    ],
+    "unaffected_versions": [],
+    "url": "https://github.com/XAMPPRocky/remove_dir_all/commit/7247a8b6ee59fc99bbb69ca6b3ca4bfd8c809ead",
+    "included_by_linux_x86_64_filter": true
+  },
+  {
+    "package": "ring",
+    "version": "0.16.20",
+    "id": "RUSTSEC-2025-0009",
+    "title": "Some AES functions may panic when overflow checking is enabled.",
+    "in_selected_linux_build_graph": true,
+    "patched_versions": [
+      ">=0.17.12"
+    ],
+    "unaffected_versions": [],
+    "url": "https://github.com/briansmith/ring/blob/main/RELEASES.md#version-01712-2025-03-05",
+    "included_by_linux_x86_64_filter": true
+  },
+  {
+    "package": "rustls",
+    "version": "0.20.8",
+    "id": "RUSTSEC-2024-0336",
+    "title": "`rustls::ConnectionCommon::complete_io` could fall into an infinite loop based on network input",
+    "in_selected_linux_build_graph": true,
+    "patched_versions": [
+      ">=0.23.5",
+      ">=0.22.4, <0.23.0",
+      ">=0.21.11, <0.22.0"
+    ],
+    "unaffected_versions": [],
+    "url": "https://github.com/rustls/rustls/commit/2123576840aa31043a31b0770e6572136fbe0c2d",
+    "included_by_linux_x86_64_filter": true
+  },
+  {
+    "package": "rustls",
+    "version": "0.20.8",
+    "id": "RUSTSEC-2026-0349",
+    "title": "Unauthenticated ServerHello can downgrade later connections to classical key exchange",
+    "in_selected_linux_build_graph": true,
+    "patched_versions": [
+      ">=0.23.46"
+    ],
+    "unaffected_versions": [],
+    "url": "https://github.com/rustls/rustls/pull/3355",
+    "included_by_linux_x86_64_filter": true
+  },
+  {
+    "package": "time",
+    "version": "0.3.44",
+    "id": "RUSTSEC-2026-0009",
+    "title": "Denial of Service via Stack Exhaustion",
+    "in_selected_linux_build_graph": false,
+    "patched_versions": [
+      ">=0.3.47"
+    ],
+    "unaffected_versions": [
+      "<0.3.6"
+    ],
+    "url": "https://github.com/time-rs/time/blob/main/CHANGELOG.md#0347-2026-02-05",
+    "included_by_linux_x86_64_filter": true
+  },
+  {
+    "package": "webpki-roots",
+    "version": "0.22.6",
+    "id": "RUSTSEC-2026-0381",
+    "title": "Bundled root certificates allow trust in distrusted emSign intermediates",
+    "in_selected_linux_build_graph": true,
+    "patched_versions": [
+      ">=1.0.10"
+    ],
+    "unaffected_versions": [
+      "=0.26.11"
+    ],
+    "url": "https://github.com/rustls/webpki-roots/pull/133",
+    "included_by_linux_x86_64_filter": true
+  },
+  {
+    "package": "zip",
+    "version": "0.5.13",
+    "id": "RUSTSEC-2026-0367",
+    "title": " Insecure Preservation of SUID/SGID Bits during ZIP Extraction Leading to Potential Privilege Escalation",
+    "in_selected_linux_build_graph": true,
+    "patched_versions": [
+      ">=9.0.0"
+    ],
+    "unaffected_versions": [],
+    "url": null,
+    "included_by_linux_x86_64_filter": true
+  },
+  {
+    "package": "zip",
+    "version": "0.5.13",
+    "id": "RUSTSEC-2026-0368",
+    "title": "zip: `ZipArchive::extract` creates symbolic links whose attacker-controlled targets are outside the destination directory",
+    "in_selected_linux_build_graph": true,
+    "patched_versions": [
+      ">=9.0.0"
+    ],
+    "unaffected_versions": [],
+    "url": null,
+    "included_by_linux_x86_64_filter": true
+  },
+  {
+    "package": "zip",
+    "version": "0.5.13",
+    "id": "RUSTSEC-2026-0369",
+    "title": "ZipStreamReader::extract() and ZipArchive::extract() apply Unix permissions through symlinks without confining the target",
+    "in_selected_linux_build_graph": true,
+    "patched_versions": [
+      ">=9.0.0"
+    ],
+    "unaffected_versions": [],
+    "url": null,
+    "included_by_linux_x86_64_filter": true
+  }
+]

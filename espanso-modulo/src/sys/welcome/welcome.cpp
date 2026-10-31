@@ -54,10 +54,6 @@ DerivedWelcomeFrame::DerivedWelcomeFrame(wxWindow *parent)
             wxBitmap(wxString::FromUTF8(welcome_metadata->tray_image_path),
                      wxBITMAP_TYPE_PNG);
         this->tray_bitmap->SetBitmap(trayBitmap);
-#ifdef __WXOSX__
-        this->tray_info_label->SetLabel(
-            "You should see the espanso icon on the status bar:");
-#endif
     } else {
         this->tray_info_label->Hide();
     }
@@ -95,10 +91,6 @@ bool WelcomeApp::OnInit() {
 }
 
 extern "C" void interop_show_welcome(WelcomeMetadata *_metadata) {
-// Setup high DPI support on Windows
-#ifdef __WXMSW__
-    SetProcessDPIAware();
-#endif
 
     welcome_metadata = _metadata;
 

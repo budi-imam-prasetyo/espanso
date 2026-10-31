@@ -1,0 +1,12 @@
+    Blocking waiting for file lock on artifact directory
+   Compiling serde_derive v1.0.219
+   Compiling itoa v0.4.7
+   Compiling serde v1.0.219
+   Compiling serde_json v1.0.62
+   Compiling espanso-ipc v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-ipc)
+    Finished `release` profile [optimized] target(s) in 47.55s
+     Running unittests src/lib.rs (target/audit/head/release/deps/espanso_ipc-f3146b9b6f3fe6f9)
+
+running 3 tests
+test tests::ipc_async_message ... ok
+test tests::ipc_multiple_clients ... 

@@ -1,0 +1,15 @@
+# Optimization and correctness report
+
+The primary verified performance improvement is repeat-build behavior. The parent unnecessarily recompiles X11 clipboard/app-info code because its build scripts watch nonexistent `.c` files. Tracking the actual `.cpp` implementation and the clipboard native directory reduces unchanged-build median from 12.408 s to 0.151 s. An isolated two-file fix on the parent gives 0.153 s, confirming the cause. Native header invalidation remains functional. No additional build dependency is introduced.
+
+The profiled config-folder middleware canonicalized the config path on unrelated events. An early event-type guard reduces isolated median stage cost from 291.612 to 16.421 ns/event and eliminates 2.2 million path lookups per harness invocation. Linux `xdg-open` errors are handled without a panic. Three tests cover the changed behavior. This does not establish a comparable whole-application latency reduction.
+
+Two libxdo dynamic-array bugs are reproduced with sanitizers against the parent and corrected: wrong reallocation address, and wrong element size. Reallocation failures free/reset the temporary array. Four native regression cases cover successful growth and allocation failure. This is a correctness/security fix, independent of platform specialization.
+
+Permission-denied configuration reads previously panic in both baseline commits. The audited CLI prints the error chain and exits with code 2. Seven black-box CLI cases run in private fixtures; the baseline panic is explicitly recorded as expected historical behavior, while the current binary must not panic. A network test's unconditional five-minute sleep was removed; its real download assertion now completes in the recorded final run.
+
+Obsolete direct Windows dependencies/features, unbuilt Objective-C sources, and owned native Windows/macOS GUI branches are removed. Linux backend abstractions, optional Modulo/TLS selection, legacy Linux paths, shared schema/data models, and vendored code remain where their removal needs a separate compatibility decision. Compiler-inert platform branches are not claimed as runtime optimization.
+
+Tradeoffs and limits: the middleware still waits synchronously for `xdg-open`, preserving its existing successful behavior. GUI/clipboard/native Wayland latency and long-term leaks are not certified. No speculative matcher rewrite, new profiler installation, allocator change, custom CPU flags, global cache flush, or privilege change was introduced. Build samples use release's normal non-incremental code generation. The small observed runtime differences are inconclusive; no confirmed runtime regression is established. Remaining dependency advisories, IPC serialization, first-start welcome shutdown behavior, and native app-property issues remain release risks.
+
+The complete measurements, variance, raw data and reproduction commands are in [BENCHMARKS.md](BENCHMARKS.md); validation is in [TESTS.md](TESTS.md). The next stable release should be 3.0.0; the working tree is 3.0.0-dev.1 and is not published.

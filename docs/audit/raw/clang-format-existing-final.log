@@ -1,0 +1,66 @@
+espanso-inject/src/x11/xdotool/vendor/xdo.c:1715:10: error: code should be clang-formatted [-Wclang-format-violations]
+        }     /* end loop j */
+         ^
+espanso-inject/src/x11/xdotool/vendor/xdo.c:1716:6: error: code should be clang-formatted [-Wclang-format-violations]
+    }         /* end loop i */
+     ^
+espanso-modulo/src/sys/common/common.cpp:20:20: error: code should be clang-formatted [-Wclang-format-violations]
+#include "common.h"
+                   ^
+espanso-modulo/src/sys/common/common.cpp:25:52: error: code should be clang-formatted [-Wclang-format-violations]
+        wxBitmapType imgType = wxICON_DEFAULT_TYPE;
+                                                   ^
+espanso-modulo/src/sys/common/common.cpp:36:32: error: code should be clang-formatted [-Wclang-format-violations]
+void Activate(wxFrame *frame) {
+                               ^
+espanso-modulo/src/sys/common/common.cpp:39:40: error: code should be clang-formatted [-Wclang-format-violations]
+void SetupWindowStyle(wxFrame *frame) {
+                                       ^
+espanso-modulo/src/sys/form/form.cpp:72:34: error: code should be clang-formatted [-Wclang-format-violations]
+    virtual wxString getValue() {
+                                 ^
+espanso-modulo/src/sys/form/form.cpp:73:29: error: code should be clang-formatted [-Wclang-format-violations]
+      wxArrayInt selections;
+                            ^
+espanso-modulo/src/sys/form/form.cpp:74:42: error: code should be clang-formatted [-Wclang-format-violations]
+      control->GetSelections(selections);
+                                         ^
+espanso-modulo/src/sys/form/form.cpp:76:27: error: code should be clang-formatted [-Wclang-format-violations]
+      wxString value = "";
+                          ^
+espanso-modulo/src/sys/form/form.cpp:77:61: error: code should be clang-formatted [-Wclang-format-violations]
+      for (unsigned int i = 0; i < selections.size(); i++) {
+                                                            ^
+espanso-modulo/src/sys/form/form.cpp:78:19: error: code should be clang-formatted [-Wclang-format-violations]
+        if (i > 0) value.Append(separator);
+                  ^
+espanso-modulo/src/sys/form/form.cpp:78:44: error: code should be clang-formatted [-Wclang-format-violations]
+        if (i > 0) value.Append(separator);
+                                           ^
+espanso-modulo/src/sys/form/form.cpp:79:57: error: code should be clang-formatted [-Wclang-format-violations]
+        value.Append(control->GetString(selections[i]));
+                                                        ^
+espanso-modulo/src/sys/form/form.cpp:80:8: error: code should be clang-formatted [-Wclang-format-violations]
+      }
+       ^
+espanso-modulo/src/sys/form/form.cpp:242:21: error: code should be clang-formatted [-Wclang-format-violations]
+            choice = (void *)new wxListBox(parent, wxID_ANY, wxDefaultPosition,
+                    ^
+espanso-modulo/src/sys/form/form.cpp:242:80: error: code should be clang-formatted [-Wclang-format-violations]
+            choice = (void *)new wxListBox(parent, wxID_ANY, wxDefaultPosition,
+                                                                               ^
+espanso-modulo/src/sys/form/form.cpp:243:67: error: code should be clang-formatted [-Wclang-format-violations]
+                                           wxDefaultSize, choices,
+                                                                  ^
+espanso-modulo/src/sys/search/search.cpp:32:18: error: code should be clang-formatted [-Wclang-format-violations]
+#include <vector>
+                 ^
+espanso-modulo/src/sys/search/search.cpp:118:30: error: code should be clang-formatted [-Wclang-format-violations]
+    escaped.Replace(wxT("&"), wxT("&amp;"));  // Must be first to avoid double-escaping
+                             ^
+espanso-modulo/src/sys/search/search.cpp:118:45: error: code should be clang-formatted [-Wclang-format-violations]
+    escaped.Replace(wxT("&"), wxT("&amp;"));  // Must be first to avoid double-escaping
+                                            ^
+espanso-modulo/src/sys/search/search.cpp:304:51: error: code should be clang-formatted [-Wclang-format-violations]
+    } else if (event.GetKeyCode() == WXK_RETURN || event.GetKeyCode() == WXK_NUMPAD_ENTER) {
+                                                  ^

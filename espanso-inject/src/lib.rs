@@ -60,12 +60,7 @@ pub struct InjectionOptions {
 
 impl Default for InjectionOptions {
     fn default() -> Self {
-        // #[allow(clippy::if_same_then_else)]
-        let default_delay = if cfg!(feature = "wayland") {
-            1
-        } else {
-            0
-        };
+        let default_delay = i32::from(cfg!(feature = "wayland"));
 
         Self {
             delay: default_delay,

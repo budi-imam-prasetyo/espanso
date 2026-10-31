@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/ryoukaii/data/labs/espanso/scripts/check_keyboard_automation.py", line 235, in <module>
+    main()
+    ~~~~^^
+  File "/home/ryoukaii/data/labs/espanso/scripts/check_keyboard_automation.py", line 130, in main
+    finish(start(workflow))
+    ~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/ryoukaii/data/labs/espanso/scripts/check_keyboard_automation.py", line 120, in finish
+    assert p.returncode == expected, f'exit {p.returncode}, expected {expected}: {stderr}'
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: exit 2, expected 0: automation: X11 keyboard/keymap changed; automation cancelled
+

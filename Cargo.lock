@@ -923,7 +923,7 @@ dependencies = [
 
 [[package]]
 name = "espanso"
-version = "2.4.1"
+version = "3.0.0-dev.1"
 dependencies = [
  "anyhow",
  "caps",
@@ -934,6 +934,7 @@ dependencies = [
  "dialoguer",
  "dirs",
  "enum-as-inner 0.3.3",
+ "espanso-automation",
  "espanso-clipboard",
  "espanso-config",
  "espanso-detect",
@@ -952,7 +953,6 @@ dependencies = [
  "libc",
  "log",
  "log-panics",
- "named_pipe",
  "notify",
  "opener",
  "regex",
@@ -964,7 +964,21 @@ dependencies = [
  "sysinfo",
  "tempdir",
  "thiserror 1.0.56",
- "winreg 0.9.0",
+]
+
+[[package]]
+name = "espanso-automation"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "async-channel",
+ "async-io",
+ "crossbeam",
+ "futures-lite",
+ "serde",
+ "serde_json",
+ "serde_norway",
+ "zbus",
 ]
 
 [[package]]
@@ -985,6 +999,7 @@ dependencies = [
  "anyhow",
  "dunce",
  "enum-as-inner 0.6.0",
+ "espanso-automation",
  "glob",
  "indoc",
  "log",
@@ -2054,15 +2069,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "named_pipe"
-version = "0.4.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ad9c443cce91fc3e12f017290db75dde490d685cdaaf508d7159d7cf41f0eb2b"
-dependencies = [
- "winapi 0.3.9",
-]
-
-[[package]]
 name = "native-tls"
 version = "0.2.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2849,7 +2855,7 @@ dependencies = [
  "wasm-bindgen-futures",
  "web-sys",
  "webpki-roots",
- "winreg 0.10.1",
+ "winreg",
 ]
 
 [[package]]
@@ -4357,15 +4363,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f3edebf492c8125044983378ecb5766203ad3b4c2f7a922bd7dd207f6d443e95"
 dependencies = [
  "memchr",
-]
-
-[[package]]
-name = "winreg"
-version = "0.9.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "16cdb3898397cf7f624c294948669beafaeebc5577d5ec53d0afb76633593597"
-dependencies = [
- "winapi 0.3.9",
 ]
 
 [[package]]

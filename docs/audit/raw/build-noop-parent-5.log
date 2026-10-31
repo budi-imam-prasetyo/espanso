@@ -1,0 +1,34 @@
+   Compiling espanso-info v0.1.0 (/tmp/espanso-audit-parent/espanso-info)
+warning: espanso-inject@0.1.0: cc1: warning: src/x11/xdotool/vendor/xdo.h: not a directory
+warning: espanso-inject@0.1.0: cc1: warning: src/x11/xdotool/vendor/xdo_util.h: not a directory
+warning: espanso-inject@0.1.0: src/x11/xdotool/vendor/xdo.c: In function 'xdo_get_active_modifiers':
+warning: espanso-inject@0.1.0: src/x11/xdotool/vendor/xdo.c:1773:27: warning: pointer 'keys' used after 'realloc' [-Wuse-after-free=]
+warning: espanso-inject@0.1.0:  1773 |                     *keys = realloc(keys, keys_size * sizeof(charcodemap_t));
+warning: espanso-inject@0.1.0:       |                     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+warning: espanso-inject@0.1.0: src/x11/xdotool/vendor/xdo.c:1773:29: note: call to 'realloc' here
+warning: espanso-inject@0.1.0:  1773 |                     *keys = realloc(keys, keys_size * sizeof(charcodemap_t));
+warning: espanso-inject@0.1.0:       |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Compiling espanso-clipboard v0.1.0 (/tmp/espanso-audit-parent/espanso-clipboard)
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp: In member function 'void SearchFrame::OnCharEvent(wxKeyEvent&)':
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp:303:43: warning: comparison of integer expressions of different signedness: 'size_t' {aka 'long unsigned int'} and 'int' [-Wsign-compare]
+warning: espanso-modulo@0.1.0:   303 |             if (resultBox->GetItemCount() > index) {
+warning: espanso-modulo@0.1.0:       |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp: In member function 'void SearchFrame::SelectNext()':
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp:436:39: warning: comparison of integer expressions of different signedness: 'int' and 'size_t' {aka 'long unsigned int'} [-Wsign-compare]
+warning: espanso-modulo@0.1.0:   436 |         if (resultBox->GetSelection() < (resultBox->GetItemCount() - 1)) {
+warning: espanso-modulo@0.1.0:       |             ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+warning: espanso-info@0.1.0: src/x11/native.cpp: In function 'Window get_active_window(Display*)':
+warning: espanso-info@0.1.0: src/x11/native.cpp:97:25: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+warning: espanso-info@0.1.0:    97 |                         "_NET_ACTIVE_WINDOW", &size);
+warning: espanso-info@0.1.0:       |                         ^~~~~~~~~~~~~~~~~~~~
+warning: espanso-info@0.1.0: src/x11/native.cpp: In function 'char* get_property(Display*, Window, Atom, char*, long unsigned int*)':
+warning: espanso-info@0.1.0: src/x11/native.cpp:67:16: warning: 'size_in_byte' may be used uninitialized [-Wmaybe-uninitialized]
+warning: espanso-info@0.1.0:    67 |     tmp_size = size_in_byte * ret_nitems;
+warning: espanso-info@0.1.0:       |                ^~~~~~~~~~~~
+warning: espanso-info@0.1.0: src/x11/native.cpp:41:9: note: 'size_in_byte' was declared here
+warning: espanso-info@0.1.0:    41 |     int size_in_byte;
+warning: espanso-info@0.1.0:       |         ^~~~~~~~~~~~
+   Compiling espanso-inject v0.1.0 (/tmp/espanso-audit-parent/espanso-inject)
+   Compiling espanso-detect v0.1.0 (/tmp/espanso-audit-parent/espanso-detect)
+   Compiling espanso v2.4.1 (/tmp/espanso-audit-parent/espanso)
+    Finished `release` profile [optimized] target(s) in 12.38s

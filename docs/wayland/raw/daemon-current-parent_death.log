@@ -1,0 +1,26 @@
+07:12:42 [daemon(31475)] [0m[34m[INFO] [0mreading configs from: "/tmp/espanso-daemon-check-h6d55dnd/config"
+07:12:42 [daemon(31475)] [0m[34m[INFO] [0mreading packages from: "/tmp/espanso-daemon-check-h6d55dnd/packages"
+07:12:42 [daemon(31475)] [0m[34m[INFO] [0musing runtime dir: "/tmp/espanso-daemon-check-h6d55dnd/runtime"
+07:12:42 [daemon(31475)] [0m[34m[INFO] [0msystem info: CachyOS Linux vrolling - kernel: 7.3.0-4-cachyos
+07:12:42 [daemon(31475)] [0m[34m[INFO] [0mwatching for changes in path: /tmp/espanso-daemon-check-h6d55dnd/config
+07:12:42 [daemon(31475)] [0m[34m[INFO] [0mespanso version: 3.0.0-dev.1
+07:12:42 [daemon(31475)] [0m[34m[INFO] [0mspawning the worker process...
+07:12:42 [daemon(31475)] [0m[34m[INFO] [0mbinded to IPC unix socket: /tmp/espanso-daemon-check-h6d55dnd/runtime/espansodaemonv2.sock
+07:12:42 [worker(31485)] [0m[34m[INFO] [0mreading configs from: "/tmp/espanso-daemon-check-h6d55dnd/config"
+07:12:42 [worker(31485)] [0m[34m[INFO] [0mreading packages from: "/tmp/espanso-daemon-check-h6d55dnd/packages"
+07:12:42 [worker(31485)] [0m[34m[INFO] [0musing runtime dir: "/tmp/espanso-daemon-check-h6d55dnd/runtime"
+07:12:42 [worker(31485)] [0m[34m[INFO] [0msystem info: CachyOS Linux vrolling - kernel: 7.3.0-4-cachyos
+07:12:42 [worker(31485)] [0m[34m[INFO] [0mextracted icon to: /tmp/espanso-daemon-check-h6d55dnd/runtime/iconv2.png
+07:12:42 [worker(31485)] [0m[34m[INFO] [0mextracted icon to: /tmp/espanso-daemon-check-h6d55dnd/runtime/search.png
+07:12:42 [worker(31485)] [0m[34m[INFO] [0mextracted icon to: /tmp/espanso-daemon-check-h6d55dnd/runtime/icon_no_background.png
+07:12:42 [worker(31485)] [0m[34m[INFO] [0mstats recorder disabled by config
+07:12:42 [worker(31485)] [0m[34m[INFO] [0mbinded to IPC unix socket: /tmp/espanso-daemon-check-h6d55dnd/runtime/espansoworkerv2.sock
+07:12:42 [worker(31485)] [0m[34m[INFO] [0musing X11AppInfoProvider
+07:12:42 [worker(31485)] [0m[34m[INFO] [0musing X11Source
+07:12:42 [worker(31485)] [0m[34m[INFO] [0mmonitoring the status of the daemon process
+07:12:42 [worker(31485)] [0m[34m[INFO] [0musing X11ProxyInjector
+07:12:42 [worker(31485)] [0m[34m[INFO] [0musing X11Clipboard
+07:12:43 [worker(31485)] [0m[33m[WARN] [0mdetected unexpected daemon termination, sending exit signal to the engine
+07:12:43 [worker(31485)] [0m[34m[INFO] [0mengine eventloop has terminated, propagating exit event...
+07:12:43 [worker(31485)] [0m[34m[INFO] [0mwaiting for engine exit mode...
+07:12:43 [worker(31485)] [0m[34m[INFO] [0mexiting worker process...

@@ -1,0 +1,74 @@
+Running modifiers
+=================================================================
+==160748==ERROR: AddressSanitizer: attempting free on address which was not malloc()-ed: 0x7b07158f0040 in thread T0
+    #0 0x7f0718b5f071  (/usr/lib/libasan.so.8+0x15f071) (BuildId: 92e51235e832ccabaa24bc426fe5bd8daa88239e)
+    #1 0x55fccf30b5f4 in xdo_get_active_modifiers /home/ryoukaii/data/labs/espanso/espanso-inject/src/x11/xdotool/vendor/xdo.c:1773
+    #2 0x55fccf3141ba in main /home/ryoukaii/data/labs/espanso/scripts/test_xdo_memory.c:38
+    #3 0x7f0717e27ccd  (/usr/lib/libc.so.6+0x27ccd) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #4 0x7f0717e27e0a in __libc_start_main (/usr/lib/libc.so.6+0x27e0a) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #5 0x55fccf2fe704 in _start (/tmp/tmp.uVYtZaurZs/test_xdo+0x1b704) (BuildId: d758dfad56e2fcfd9a3eb5216fffa84e7317b88c)
+
+Address 0x7b07158f0040 is located in stack of thread T0 at offset 64 in frame
+    #0 0x55fccf313eb2 in main /home/ryoukaii/data/labs/espanso/scripts/test_xdo_memory.c:32
+
+  This frame has 3 object(s):
+    [48, 52) 'count' (line 36)
+    [64, 72) 'keys' (line 35) <== Memory access at offset 64 is inside this variable
+    [96, 152) 'context' (line 34)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: bad-free /home/ryoukaii/data/labs/espanso/espanso-inject/src/x11/xdotool/vendor/xdo.c:1773 in xdo_get_active_modifiers
+==160748==ABORTING
+FAIL modifiers
+Running sequence
+=================================================================
+==160749==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c1d25be0184 at pc 0x5578ed20dd07 bp 0x7ffc55de3e00 sp 0x7ffc55de3df0
+WRITE of size 1 at 0x7c1d25be0184 thread T0
+    #0 0x5578ed20dd06 in _xdo_send_keysequence_window_to_keycode_list /home/ryoukaii/data/labs/espanso/espanso-inject/src/x11/xdotool/vendor/xdo.c:1491
+    #1 0x5578ed2220b7 in main /home/ryoukaii/data/labs/espanso/scripts/test_xdo_memory.c:43
+    #2 0x7fed26e27ccd  (/usr/lib/libc.so.6+0x27ccd) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #3 0x7fed26e27e0a in __libc_start_main (/usr/lib/libc.so.6+0x27e0a) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #4 0x5578ed20c704 in _start (/tmp/tmp.uVYtZaurZs/test_xdo+0x1b704) (BuildId: d758dfad56e2fcfd9a3eb5216fffa84e7317b88c)
+
+0x7c1d25be0184 is located 304 bytes after 20-byte region [0x7c1d25be0040,0x7c1d25be0054)
+allocated by thread T0 here:
+    #0 0x7fed27b5f071  (/usr/lib/libasan.so.8+0x15f071) (BuildId: 92e51235e832ccabaa24bc426fe5bd8daa88239e)
+    #1 0x5578ed20e4c4 in _xdo_send_keysequence_window_to_keycode_list /home/ryoukaii/data/labs/espanso/espanso-inject/src/x11/xdotool/vendor/xdo.c:1507
+    #2 0x5578ed2220b7 in main /home/ryoukaii/data/labs/espanso/scripts/test_xdo_memory.c:43
+    #3 0x7fed26e27ccd  (/usr/lib/libc.so.6+0x27ccd) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #4 0x7ffc55de5078  (<unknown module>)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /home/ryoukaii/data/labs/espanso/espanso-inject/src/x11/xdotool/vendor/xdo.c:1491 in _xdo_send_keysequence_window_to_keycode_list
+Shadow bytes around the buggy address:
+  0x7c1d25bdff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7c1d25bdff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7c1d25be0000: fa fa 00 00 00 fa fa fa 00 00 04 fa fa fa fa fa
+  0x7c1d25be0080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7c1d25be0100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+=>0x7c1d25be0180:[fa]fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7c1d25be0200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7c1d25be0280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7c1d25be0300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7c1d25be0380: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7c1d25be0400: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==160749==ABORTING
+FAIL sequence

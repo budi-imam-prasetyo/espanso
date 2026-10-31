@@ -38,6 +38,7 @@ pub trait Source {
 }
 
 #[allow(dead_code)]
+#[derive(Default)]
 pub struct SourceCreationOptions {
     // Only relevant in X11 Linux systems, use the EVDEV backend instead of X11.
     pub use_evdev: bool,
@@ -61,16 +62,6 @@ pub struct KeyboardConfig {
     pub layout: Option<String>,
     pub variant: Option<String>,
     pub options: Option<String>,
-}
-
-impl Default for SourceCreationOptions {
-    fn default() -> Self {
-        Self {
-            use_evdev: false,
-            evdev_keyboard_rmlvo: None,
-            hotkeys: Vec::new(),
-        }
-    }
 }
 
 #[cfg(not(feature = "wayland"))]

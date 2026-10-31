@@ -356,10 +356,6 @@ extern "C" void interop_show_form(FormMetadata *_metadata,
                                   void (*callback)(ValuePair *values, int size,
                                                    void *data),
                                   void *data) {
-// Setup high DPI support on Windows
-#ifdef __WXMSW__
-    SetProcessDPIAware();
-#endif
 
     formMetadata = _metadata;
 

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/ryoukaii/data/labs/espanso/scripts/check_linux_cli.py", line 70, in <module>
+    main()
+    ~~~~^^
+  File "/home/ryoukaii/data/labs/espanso/scripts/check_linux_cli.py", line 55, in main
+    check("unreadable_config", ["match", "list", "--json"], must_fail=False)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ryoukaii/data/labs/espanso/scripts/check_linux_cli.py", line 42, in check
+    assert "panicked at" not in completed.stderr, (label, name, cases[name])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('parent', 'unreadable_config', {'args': ['match', 'list', '--json'], 'exit_code': 101, 'stdout': '', 'stderr': "\nthread 'main' (217564) panicked at espanso/src/main.rs:612:64:\nunable to load config: unable to load config\n\nCaused by:\n    0: failed to load default.yml or default.yaml configuration\n    1: Permission denied (os error 13)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"})

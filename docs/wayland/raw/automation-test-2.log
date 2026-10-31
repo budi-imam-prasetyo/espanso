@@ -1,0 +1,25 @@
+   Compiling espanso-automation v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-automation)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.50s
+     Running unittests src/lib.rs (target/audit/head/debug/deps/espanso_automation-73f6b50d269fc65b)
+
+running 11 tests
+test model::tests::aliases_and_function_keys ... ok
+test model::tests::bounded_repeat_and_text ... ok
+test model::tests::parses_and_normalizes_workflow ... ok
+test model::tests::rejects_invalid_and_unsafe_sequences ... ok
+test portal::tests::denied_and_cancelled_are_errors ... ok
+test portal::tests::focus_consent_is_required_before_connection ... ok
+test runtime::tests::cancellation_releases_owned_modifiers ... ok
+test runtime::tests::deterministic_shortcut_and_unicode ... ok
+test runtime::tests::failed_press_is_released ... ok
+test runtime::tests::focus_or_input_loss_stops_before_injection ... ok
+test runtime::tests::timeout_releases_owned_modifiers ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+   Doc-tests espanso_automation
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

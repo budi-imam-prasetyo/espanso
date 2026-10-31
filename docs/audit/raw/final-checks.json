@@ -1,0 +1,200 @@
+[
+  {
+    "name": "test-complete-x11",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--release",
+      "--workspace",
+      "--no-default-features",
+      "--features",
+      "espanso/modulo,espanso/vendored-tls",
+      "--target-dir",
+      "target/audit/head",
+      "--no-fail-fast"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_s": 5.782733420999648
+  },
+  {
+    "name": "test-complete-wayland",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--release",
+      "--workspace",
+      "--no-default-features",
+      "--features",
+      "espanso/modulo,espanso/vendored-tls,espanso/wayland",
+      "--target-dir",
+      "target/audit/wayland",
+      "--no-fail-fast"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_s": 10.501983117999771
+  },
+  {
+    "name": "clippy-complete-x11",
+    "command": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--release",
+      "--workspace",
+      "--no-default-features",
+      "--features",
+      "espanso/modulo,espanso/vendored-tls",
+      "--target-dir",
+      "target/audit/head",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_s": 4.175205993000418
+  },
+  {
+    "name": "clippy-complete-wayland",
+    "command": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--release",
+      "--workspace",
+      "--no-default-features",
+      "--features",
+      "espanso/modulo,espanso/vendored-tls,espanso/wayland",
+      "--target-dir",
+      "target/audit/wayland",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_s": 2.019644755000627
+  },
+  {
+    "name": "test-package-complete",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--release",
+      "--workspace",
+      "--no-default-features",
+      "--features",
+      "espanso/modulo,espanso/vendored-tls",
+      "--target-dir",
+      "target/audit/head",
+      "test_download_github_package",
+      "--",
+      "--ignored",
+      "--test-threads=1"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_s": 3.0726299380003184
+  },
+  {
+    "name": "build-complete-x11",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "espanso",
+      "--no-default-features",
+      "--features",
+      "modulo,vendored-tls",
+      "--target-dir",
+      "target/audit/head"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_s": 0.16417936099969666
+  },
+  {
+    "name": "build-complete-wayland",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "espanso",
+      "--no-default-features",
+      "--features",
+      "modulo,vendored-tls,wayland",
+      "--target-dir",
+      "target/audit/wayland"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_s": 8.040936800000054
+  },
+  {
+    "name": "native-memory-complete",
+    "command": [
+      "bash",
+      "scripts/test_xdo_memory.sh"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_s": 1.015676846000133
+  },
+  {
+    "name": "fmt-complete",
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_s": 0.2642053429990483
+  },
+  {
+    "name": "diff-check-complete",
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_s": 0.01572388999920804
+  },
+  {
+    "name": "cli-errors-complete",
+    "command": [
+      "python3",
+      "scripts/check_linux_cli.py",
+      "--binary",
+      "parent=target/audit/parent/release/espanso",
+      "--binary",
+      "linux_only=target/audit/espanso-head-original",
+      "--binary",
+      "audited=target/audit/head/release/espanso",
+      "--known-permission-panic",
+      "parent",
+      "--known-permission-panic",
+      "linux_only",
+      "--output",
+      "docs/audit/raw/cli-errors.json"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_s": 0.514787415999308
+  }
+]

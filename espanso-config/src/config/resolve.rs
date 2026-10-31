@@ -311,9 +311,7 @@ impl Config for ResolvedConfig {
     }
 
     fn emulate_alt_codes(&self) -> bool {
-        self.parsed
-            .emulate_alt_codes
-            .unwrap_or(false)
+        self.parsed.emulate_alt_codes.unwrap_or(false)
     }
 
     fn post_form_delay(&self) -> usize {

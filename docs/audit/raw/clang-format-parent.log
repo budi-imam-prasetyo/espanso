@@ -1,0 +1,54 @@
+/tmp/espanso-audit-parent/espanso-inject/src/x11/xdotool/vendor/xdo.c:1707:10: error: code should be clang-formatted [-Wclang-format-violations]
+        }     /* end loop j */
+         ^
+/tmp/espanso-audit-parent/espanso-inject/src/x11/xdotool/vendor/xdo.c:1708:6: error: code should be clang-formatted [-Wclang-format-violations]
+    }         /* end loop i */
+     ^
+/tmp/espanso-audit-parent/espanso-modulo/src/sys/form/form.cpp:72:34: error: code should be clang-formatted [-Wclang-format-violations]
+    virtual wxString getValue() {
+                                 ^
+/tmp/espanso-audit-parent/espanso-modulo/src/sys/form/form.cpp:73:29: error: code should be clang-formatted [-Wclang-format-violations]
+      wxArrayInt selections;
+                            ^
+/tmp/espanso-audit-parent/espanso-modulo/src/sys/form/form.cpp:74:42: error: code should be clang-formatted [-Wclang-format-violations]
+      control->GetSelections(selections);
+                                         ^
+/tmp/espanso-audit-parent/espanso-modulo/src/sys/form/form.cpp:76:27: error: code should be clang-formatted [-Wclang-format-violations]
+      wxString value = "";
+                          ^
+/tmp/espanso-audit-parent/espanso-modulo/src/sys/form/form.cpp:77:61: error: code should be clang-formatted [-Wclang-format-violations]
+      for (unsigned int i = 0; i < selections.size(); i++) {
+                                                            ^
+/tmp/espanso-audit-parent/espanso-modulo/src/sys/form/form.cpp:78:19: error: code should be clang-formatted [-Wclang-format-violations]
+        if (i > 0) value.Append(separator);
+                  ^
+/tmp/espanso-audit-parent/espanso-modulo/src/sys/form/form.cpp:78:44: error: code should be clang-formatted [-Wclang-format-violations]
+        if (i > 0) value.Append(separator);
+                                           ^
+/tmp/espanso-audit-parent/espanso-modulo/src/sys/form/form.cpp:79:57: error: code should be clang-formatted [-Wclang-format-violations]
+        value.Append(control->GetString(selections[i]));
+                                                        ^
+/tmp/espanso-audit-parent/espanso-modulo/src/sys/form/form.cpp:80:8: error: code should be clang-formatted [-Wclang-format-violations]
+      }
+       ^
+/tmp/espanso-audit-parent/espanso-modulo/src/sys/form/form.cpp:242:21: error: code should be clang-formatted [-Wclang-format-violations]
+            choice = (void *)new wxListBox(parent, wxID_ANY, wxDefaultPosition,
+                    ^
+/tmp/espanso-audit-parent/espanso-modulo/src/sys/form/form.cpp:242:80: error: code should be clang-formatted [-Wclang-format-violations]
+            choice = (void *)new wxListBox(parent, wxID_ANY, wxDefaultPosition,
+                                                                               ^
+/tmp/espanso-audit-parent/espanso-modulo/src/sys/form/form.cpp:243:67: error: code should be clang-formatted [-Wclang-format-violations]
+                                           wxDefaultSize, choices,
+                                                                  ^
+/tmp/espanso-audit-parent/espanso-modulo/src/sys/search/search.cpp:44:27: error: code should be clang-formatted [-Wclang-format-violations]
+const long DEFAULT_STYLE = wxSTAY_ON_TOP | wxFRAME_TOOL_WINDOW | wxRESIZE_BORDER;
+                          ^
+/tmp/espanso-audit-parent/espanso-modulo/src/sys/search/search.cpp:132:30: error: code should be clang-formatted [-Wclang-format-violations]
+    escaped.Replace(wxT("&"), wxT("&amp;"));  // Must be first to avoid double-escaping
+                             ^
+/tmp/espanso-audit-parent/espanso-modulo/src/sys/search/search.cpp:132:45: error: code should be clang-formatted [-Wclang-format-violations]
+    escaped.Replace(wxT("&"), wxT("&amp;"));  // Must be first to avoid double-escaping
+                                            ^
+/tmp/espanso-audit-parent/espanso-modulo/src/sys/search/search.cpp:318:51: error: code should be clang-formatted [-Wclang-format-violations]
+    } else if (event.GetKeyCode() == WXK_RETURN || event.GetKeyCode() == WXK_NUMPAD_ENTER) {
+                                                  ^

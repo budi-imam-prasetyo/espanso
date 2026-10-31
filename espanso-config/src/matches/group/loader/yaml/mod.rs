@@ -200,7 +200,7 @@ pub fn try_convert_into_match(
 
     let force_mode = if yaml_match.force_clipboard == Some(true) {
         Some(TextInjectMode::Clipboard)
-    } else if let Some(mode) = yaml_match.force_mode {
+    } else if let Some(mode) = &yaml_match.force_mode {
         match mode.to_lowercase().as_str() {
             "clipboard" => Some(TextInjectMode::Clipboard),
             "keys" => Some(TextInjectMode::Keys),
@@ -210,7 +210,24 @@ pub fn try_convert_into_match(
         None
     };
 
-    let effect = if yaml_match.replace.is_some()
+    let effect = if let Some(actions) = yaml_match.actions {
+        if yaml_match.replace.is_some()
+            || yaml_match.markdown.is_some()
+            || yaml_match.html.is_some()
+            || yaml_match.form.is_some()
+            || yaml_match.image_path.is_some()
+            || yaml_match.vars.is_some()
+            || yaml_match.force_mode.is_some()
+            || yaml_match.force_clipboard.is_some()
+        {
+            bail!("actions cannot be combined with replace, form, image, formatting, vars, or text injection options");
+        }
+        espanso_automation::Plan::validate(&actions)?;
+        if !matches!(cause, MatchCause::Trigger(_)) {
+            bail!("actions require a named trigger for explicit invocation; regex automation is unsupported");
+        }
+        MatchEffect::Actions(actions)
+    } else if yaml_match.replace.is_some()
         || yaml_match.markdown.is_some()
         || yaml_match.html.is_some()
     {
@@ -372,6 +389,33 @@ mod tests {
             "warnings were detected but not handled: {warnings:?}"
         );
         Ok(m)
+    }
+
+    #[test]
+    fn explicit_automation_match_is_validated() {
+        let m = create_match("trigger: ':workflow'\nactions:\n- type: text\n  value: 'private-text'\n- type: key\n  key: Tab\n").unwrap();
+        assert!(matches!(m.effect, MatchEffect::Actions(_)));
+        assert!(!format!("{m:?}").contains("private-text"));
+    }
+
+    #[test]
+    fn invalid_automation_is_not_silently_accepted_as_text() {
+        for source in [
+            "trigger: ':bad'\nreplace: hello\nactions: [{type: key, key: Tab}]",
+            "trigger: ':bad'\nactions: [{type: key_down, key: Ctrl}]",
+            "regex: foo\nactions: [{type: key, key: Tab}]",
+            "trigger: ':bad'\nactions: [{type: repeat, count: 21, actions: []}]",
+        ] {
+            assert!(create_match(source).is_err());
+        }
+    }
+
+    #[test]
+    fn automation_parse_error_does_not_echo_secrets() {
+        let error =
+            create_match("trigger: ':bad'\nactions: [{type: key, key: private-secret-text}]")
+                .unwrap_err();
+        assert!(!format!("{error:#}").contains("private-secret-text"));
     }
 
     #[test]

@@ -1,0 +1,71 @@
+{
+  "existing_native_clang_format": {
+    "exit_code": 1,
+    "also_fails_parent": true
+  },
+  "yaml": {
+    "exit_code": 0,
+    "files": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/ci-arm.yml"
+    ]
+  },
+  "toml": {
+    "exit_code": 0,
+    "files_checked": 16
+  },
+  "python_syntax": {
+    "exit_code": 0,
+    "command": [
+      "python3",
+      "-m",
+      "py_compile",
+      "scripts/benchmark_linux.py",
+      "scripts/check_linux_cli.py",
+      "scripts/check_linux_daemon.py",
+      "scripts/benchmark_build.py",
+      "scripts/benchmark_worker.py"
+    ]
+  },
+  "shell_syntax": {
+    "exit_code": 0,
+    "command": [
+      "bash",
+      "-n",
+      "scripts/test_xdo_memory.sh",
+      "scripts/format_clang.sh"
+    ]
+  },
+  "new_c_format": {
+    "exit_code": 0
+  },
+  "formatted_probe_binary_identical": {
+    "exit_code": 0
+  },
+  "git_diff_check": {
+    "exit_code": 0
+  },
+  "rustfmt": {
+    "exit_code": 0
+  },
+  "test_worker_cleanup": {
+    "remaining_proc_entries": [],
+    "pids_checked": 31
+  },
+  "runtime_binary_integrity": {
+    "exit_code": 0,
+    "stdout": "/home/ryoukaii/data/labs/espanso/target/audit/parent/release/espanso: OK\n/home/ryoukaii/data/labs/espanso/target/audit/espanso-head-original: OK\n/home/ryoukaii/data/labs/espanso/target/audit/head/release/espanso: OK\n"
+  },
+  "optional_runners": {
+    "pre-commit": null,
+    "biome": null,
+    "nu": null,
+    "perf": null,
+    "valgrind": null,
+    "heaptrack": null
+  },
+  "json_syntax": {
+    "exit_code": 0,
+    "files_checked": 35
+  }
+}

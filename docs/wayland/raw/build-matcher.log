@@ -1,0 +1,5 @@
+    Blocking waiting for file lock on artifact directory
+   Compiling aho-corasick v0.7.19
+   Compiling regex v1.5.5
+   Compiling espanso-match v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-match)
+    Finished `release` profile [optimized] target(s) in 35.08s

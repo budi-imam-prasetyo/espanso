@@ -1504,7 +1504,15 @@ int _xdo_send_keysequence_window_to_keycode_list(const xdo_t *xdo,
         (*nkeys)++;
         if (*nkeys == keys_size) {
             keys_size *= 2;
-            *keys = realloc(*keys, keys_size * sizeof(KeyCode));
+            charcodemap_t *resized = realloc(*keys, keys_size * sizeof(**keys));
+            if (resized == NULL) {
+                free(*keys);
+                *keys = NULL;
+                *nkeys = 0;
+                free(keyseq_copy);
+                return False;
+            }
+            *keys = resized;
         }
     }
 
@@ -1770,7 +1778,16 @@ int xdo_get_active_modifiers(const xdo_t *xdo, charcodemap_t **keys,
 
                 if (*nkeys == keys_size) {
                     keys_size *= 2;
-                    *keys = realloc(keys, keys_size * sizeof(charcodemap_t));
+                    charcodemap_t *resized =
+                        realloc(*keys, keys_size * sizeof(**keys));
+                    if (resized == NULL) {
+                        free(*keys);
+                        *keys = NULL;
+                        *nkeys = 0;
+                        XFreeModifiermap(modifiers);
+                        return XDO_ERROR;
+                    }
+                    *keys = resized;
                 }
             }
         }

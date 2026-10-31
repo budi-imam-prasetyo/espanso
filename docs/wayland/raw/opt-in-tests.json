@@ -1,0 +1,22 @@
+[
+  {
+    "command": [
+      "target/audit/head/release/deps/espanso_ipc-ca489298a445f5d5",
+      "--ignored",
+      "--test-threads=1"
+    ],
+    "exit_code": 0,
+    "duration_s": 0.0014887410000028467,
+    "log": "docs/wayland/raw/opt-in-espanso_ipc.log"
+  },
+  {
+    "command": [
+      "target/audit/head/release/deps/espanso_package-11224599b9d528d5",
+      "--ignored",
+      "--test-threads=1"
+    ],
+    "exit_code": 0,
+    "duration_s": 1.6675195899999835,
+    "log": "docs/wayland/raw/opt-in-espanso_package.log"
+  }
+]

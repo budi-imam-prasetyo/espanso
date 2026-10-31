@@ -20,7 +20,6 @@
 use super::super::Middleware;
 use crate::event::{Event, EventType};
 use log::error;
-use std::env;
 use std::path::Path;
 use std::process::Command;
 
@@ -30,11 +29,15 @@ pub trait ConfigPathProvider {
 
 pub struct ConfigMiddleware<'a> {
     provider: &'a dyn ConfigPathProvider,
+    opener: &'a str,
 }
 
 impl<'a> ConfigMiddleware<'a> {
     pub fn new(provider: &'a dyn ConfigPathProvider) -> Self {
-        Self { provider }
+        Self {
+            provider,
+            opener: "xdg-open",
+        }
     }
 }
 
@@ -44,33 +47,80 @@ impl Middleware for ConfigMiddleware<'_> {
     }
 
     fn next(&self, event: Event, _dispatch: &mut dyn FnMut(Event)) -> Event {
+        if !matches!(event.etype, EventType::ShowConfigFolder) {
+            return event;
+        }
+
         let config_path = match self.provider.get_config_path().canonicalize() {
             Ok(path) => path,
             Err(err) => {
-                error!("unable to canonicalize the config path into the image resolver: {err}");
+                error!("unable to canonicalize the config path: {err}");
                 self.provider.get_config_path().to_owned()
             }
         };
-        if matches!(event.etype, EventType::ShowConfigFolder) {
-            let program: &str;
-            if env::consts::OS == "macos" {
-                program = "open";
-            } else if env::consts::OS == "windows" {
-                program = "explorer";
-            } else if env::consts::OS == "linux" {
-                program = "xdg-open";
-            } else {
-                panic!("Unsupported OS")
+        match Command::new(self.opener).arg(config_path).status() {
+            Ok(status) if !status.success() => {
+                error!("xdg-open returned a non-zero exit status: {status}");
             }
-
-            #[allow(unused_must_use)]
-            Command::new(program)
-                .arg(config_path)
-                .spawn()
-                .unwrap()
-                .wait();
-            return Event::caused_by(event.source_id, EventType::NOOP);
+            Err(err) => error!("unable to execute xdg-open: {err}"),
+            _ => {}
         }
-        event
+        Event::caused_by(event.source_id, EventType::NOOP)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    struct UnusedProvider;
+    impl ConfigPathProvider for UnusedProvider {
+        fn get_config_path(&self) -> &Path {
+            panic!("unrelated events must not access the filesystem");
+        }
+    }
+
+    struct MissingPathProvider;
+    impl ConfigPathProvider for MissingPathProvider {
+        fn get_config_path(&self) -> &Path {
+            Path::new("/nonexistent-espanso-audit/config")
+        }
+    }
+
+    #[test]
+    fn unrelated_event_preserves_type_and_source_without_reading_config_path() {
+        let middleware = ConfigMiddleware::new(&UnusedProvider);
+        let result = middleware.next(Event::caused_by(42, EventType::Heartbeat), &mut |_| {
+            panic!("unrelated events must not dispatch events");
+        });
+        assert_eq!(result.source_id, 42);
+        assert!(matches!(result.etype, EventType::Heartbeat));
+    }
+
+    #[test]
+    fn missing_opener_and_missing_config_directory_do_not_crash_engine() {
+        let middleware = ConfigMiddleware {
+            provider: &MissingPathProvider,
+            opener: "/nonexistent-espanso-audit/xdg-open",
+        };
+        let result = middleware.next(
+            Event::caused_by(42, EventType::ShowConfigFolder),
+            &mut |_| {},
+        );
+        assert_eq!(result.source_id, 42);
+        assert!(matches!(result.etype, EventType::NOOP));
+    }
+
+    #[test]
+    fn failing_opener_does_not_crash_engine() {
+        let middleware = ConfigMiddleware {
+            provider: &MissingPathProvider,
+            opener: "/bin/false",
+        };
+        let result = middleware.next(
+            Event::caused_by(42, EventType::ShowConfigFolder),
+            &mut |_| {},
+        );
+        assert!(matches!(result.etype, EventType::NOOP));
     }
 }

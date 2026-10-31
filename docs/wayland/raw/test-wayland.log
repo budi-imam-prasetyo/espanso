@@ -1,0 +1,437 @@
+   Compiling espanso-automation v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-automation)
+   Compiling espanso-inject v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-inject)
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp: In member function 'void SearchFrame::OnCharEvent(wxKeyEvent&)':
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp:289:43: warning: comparison of integer expressions of different signedness: 'size_t' {aka 'long unsigned int'} and 'int' [-Wsign-compare]
+warning: espanso-modulo@0.1.0:   289 |             if (resultBox->GetItemCount() > index) {
+warning: espanso-modulo@0.1.0:       |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp: In member function 'void SearchFrame::SelectNext()':
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp:412:39: warning: comparison of integer expressions of different signedness: 'int' and 'size_t' {aka 'long unsigned int'} [-Wsign-compare]
+warning: espanso-modulo@0.1.0:   412 |         if (resultBox->GetSelection() < (resultBox->GetItemCount() - 1)) {
+warning: espanso-modulo@0.1.0:       |             ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Compiling espanso-config v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-config)
+   Compiling espanso v3.0.0-dev.1 (/home/ryoukaii/data/labs/espanso/espanso)
+    Finished `release` profile [optimized] target(s) in 26.87s
+warning: the following packages contain code that will be rejected by a future version of Rust: nom v6.1.2
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+     Running unittests src/main.rs (target/audit/wayland/release/deps/espanso-00197600843c2175)
+
+running 13 tests
+test tests::test_preprocess_aliases_install_with_package_name ... ok
+test tests::test_preprocess_aliases_only_program_name ... ok
+test tests::test_preprocess_aliases_package_install ... ok
+test tests::test_preprocess_aliases_no_alias_needed ... ok
+test tests::test_preprocess_aliases_package_uninstall ... ok
+test tests::test_preprocess_aliases_preserves_case ... ok
+test tests::test_preprocess_aliases_service_restart ... ok
+test tests::test_preprocess_aliases_service_start ... ok
+test tests::test_preprocess_aliases_service_status ... ok
+test tests::test_preprocess_aliases_service_stop ... ok
+test tests::test_preprocess_aliases_unknown_command ... ok
+test tests::test_preprocess_aliases_skips_vebose_argument ... ok
+test tests::test_preprocess_aliases_with_additional_args ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_automation-0fee176ae0aad5de)
+
+running 18 tests
+test model::tests::bounded_repeat_and_text ... ok
+test model::tests::parses_and_normalizes_workflow ... ok
+test model::tests::aliases_and_function_keys ... ok
+test model::tests::rejects_invalid_and_unsafe_sequences ... ok
+test portal::tests::denied_and_cancelled_are_errors ... ok
+test portal::tests::focus_consent_is_required_before_connection ... ok
+test portal::tests::closed_session_refuses_input ... ok
+test portal::tests::permission_denial_closes_session_without_input ... ok
+test portal::tests::authorized_dbus_contract_unicode_and_cleanup ... ok
+test runtime::tests::bounded_queue_rejects_overlap_and_cancels_pending_work ... ok
+test runtime::tests::cancellation_releases_owned_modifiers ... ok
+test runtime::tests::deterministic_shortcut_and_unicode ... ok
+test runtime::tests::failed_press_is_released ... ok
+test runtime::tests::focus_or_input_loss_stops_before_injection ... ok
+test portal::tests::revoked_input_attempts_release_then_closes_session ... ok
+test portal::tests::transport_deadline_is_bounded ... ok
+test runtime::tests::timeout_releases_owned_modifiers ... ok
+test portal::tests::cancellation_closes_pending_request ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_clipboard-7b2d5b3fe8b3cbba)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_config-5fdf6115c71d821c)
+
+running 100 tests
+test config::parse::yaml::tests::parse_unquoted_flow_value_in_config_issue_2748 ... ok
+test config::parse::yaml::tests::conversion_to_parsed_config_works_correctly ... ok
+test config::resolve::tests::aggregate_excludes_custom_excludes ... ok
+test config::path::tests::calculate_paths_relative_with_parent_modifier ... ok
+test config::path::tests::calculate_paths_absolute_paths ... ok
+test config::path::tests::calculate_paths_relative_paths ... ok
+test config::resolve::tests::aggregate_excludes_empty_config ... ok
+test config::resolve::tests::aggregate_excludes_excludes_and_extra_excludes ... ok
+test config::resolve::tests::aggregate_excludes_extra_excludes ... ok
+test config::resolve::tests::aggregate_excludes_no_standard ... ok
+test config::resolve::tests::aggregate_includes_custom_includes ... ok
+test config::resolve::tests::aggregate_includes_empty_config ... ok
+test config::resolve::tests::aggregate_includes_extra_includes ... ok
+test config::resolve::tests::aggregate_includes_includes_and_extra_includes ... ok
+test config::resolve::tests::aggregate_includes_no_standard ... ok
+test config::resolve::tests::is_match_filter_os ... ok
+test config::resolve::tests::is_match_filter_class ... ok
+test config::resolve::tests::is_match_filter_exec ... ok
+test config::resolve::tests::is_match_filter_title ... ok
+test config::resolve::tests::is_match_no_filters ... ok
+test config::resolve::tests::match_paths_generated_correctly ... ok
+test config::resolve::tests::merge_parent_field_child_overwrite_parent ... ok
+test config::resolve::tests::merge_parent_field_parent_fallback ... ok
+test config::resolve::tests::is_match_multiple_filters ... ok
+test config::store::tests::config_store_active_fallback_to_default_if_no_match ... ok
+test config::store::tests::config_store_selects_correctly ... ok
+test config::util::tests::os_matches_linux ... ok
+test config::resolve::tests::match_paths_generated_correctly_with_child_config ... ok
+test config::resolve::tests::match_paths_generated_correctly_with_underscore_files ... ok
+test matches::group::loader::tests::load_group_invalid_format ... ok
+test matches::group::loader::tests::load_group_missing_extension ... ok
+test matches::group::loader::tests::load_group_yaml_format ... ok
+test matches::group::loader::tests::load_group_parsing_error ... ok
+test matches::group::loader::yaml::parse::tests::parse_unquoted_flow_arrow_value ... ok
+test matches::group::loader::tests::load_group_yaml_format_casing ... ok
+test matches::group::loader::tests::load_group_yaml_format_2 ... ok
+test matches::group::loader::yaml::parse::tests::parse_unquoted_flow_trigger_with_block_scalar_body ... ok
+test matches::group::loader::yaml::parse::tests::parse_unquoted_flow_triggers_issue_2748 ... ok
+test matches::group::loader::yaml::parse::tests::parse_unquoted_flow_triggers_spaced_emoticons ... ok
+test matches::group::loader::yaml::tests::basic_match_maps_correctly ... ok
+test matches::group::loader::yaml::tests::automation_parse_error_does_not_echo_secrets ... ok
+test matches::group::loader::yaml::tests::explicit_automation_match_is_validated ... ok
+test matches::group::loader::yaml::tests::importer_invalid_syntax ... ok
+test matches::group::loader::yaml::tests::importer_is_supported ... ok
+test matches::group::loader::yaml::tests::importer_works_correctly ... ok
+test matches::group::loader::yaml::tests::invalid_automation_is_not_silently_accepted_as_text ... ok
+test matches::group::loader::yaml::tests::left_word_maps_correctly ... ok
+test matches::group::loader::yaml::tests::multiple_triggers_maps_correctly ... ok
+test matches::group::loader::yaml::tests::propagate_case_maps_correctly ... ok
+test matches::group::loader::yaml::tests::right_word_maps_correctly ... ok
+test matches::group::loader::yaml::tests::uppercase_style_maps_correctly ... ok
+test matches::group::loader::yaml::tests::vars_inject_vars_and_depends_on ... ok
+test matches::group::loader::yaml::tests::vars_maps_correctly ... ok
+test matches::group::loader::yaml::tests::vars_no_params_maps_correctly ... ok
+test matches::group::loader::yaml::tests::word_maps_correctly ... ok
+test matches::group::loader::yaml::util::tests::convert_params_invalid_key_type ... ok
+test matches::group::loader::yaml::util::tests::convert_params_works_correctly ... ok
+test matches::group::loader::yaml::util::tests::convert_value_array ... ok
+test matches::group::loader::yaml::util::tests::convert_value_bool ... ok
+test matches::group::loader::yaml::util::tests::convert_value_null ... ok
+test matches::group::loader::yaml::util::tests::convert_value_number ... ok
+test matches::group::loader::yaml::tests::form_maps_correctly ... ok
+test matches::group::loader::yaml::util::tests::convert_value_params ... ok
+test matches::group::loader::yaml::tests::form_maps_correctly_legacy_format ... ok
+test matches::group::loader::yaml::util::tests::convert_value_string ... ok
+test matches::group::path::tests::resolve_imports_parent_relative_path ... ok
+test matches::group::path::tests::resolve_imports_works_correctly ... ok
+test matches::store::default::tests::match_store_handles_circular_dependency ... ok
+test matches::group::loader::yaml::tests::form_maps_correctly_with_variable_injection ... ok
+test matches::store::default::tests::match_store_loads_correctly ... ok
+test matches::store::default::tests::match_store_query_multiple_paths ... ok
+test matches::store::default::tests::match_store_query_handle_duplicates_when_imports_and_paths_overlap ... ok
+test matches::store::default::tests::match_store_query_handles_circular_depencencies ... ok
+test matches::tests::match_cause_regex_long_description ... ok
+test matches::tests::match_cause_trigger_long_description ... ok
+test matches::tests::match_cause_regex_description ... ok
+test matches::tests::match_cause_trigger_description ... ok
+test matches::store::default::tests::match_store_query_single_path_with_imports ... ok
+test tests::load_fatal_errors ... ok
+test tests::load_without_valid_config_dir ... ok
+test tests::load_non_fatal_errors ... ok
+test util::tests::is_yaml_empty_document_empty ... ok
+test util::tests::is_yaml_empty_document_with_comments_and_content ... ok
+test util::tests::is_yaml_empty_document_with_content ... ok
+test tests::load_non_fatal_match_errors ... ok
+test util::tests::is_yaml_empty_document_with_comments ... ok
+test tests::load_works_correctly ... ok
+test util::tests::lenient_flow_quote_corpus_zero_regression_and_fixes ... ok
+test util::tests::lenient_flow_quote_does_not_change_valid_flow_values ... ok
+test util::tests::lenient_flow_quote_does_not_touch_feature_or_reserved_indicators ... ok
+test util::tests::lenient_flow_quote_escapes_embedded_single_quote ... ok
+test util::tests::lenient_flow_quote_identity_without_flow_collections ... ok
+test util::tests::lenient_flow_quote_keeps_dash_led_scalar_bare ... ok
+test util::tests::lenient_flow_quote_leaves_quoted_scalars_untouched ... ok
+test util::tests::lenient_flow_quote_preserves_block_scalar_bodies ... ok
+test util::tests::lenient_flow_quote_quotes_issue_2748_cases ... ok
+test util::tests::lenient_flow_quote_quotes_literal_value_first_chars ... ok
+test util::tests::parse_lenient_does_not_corrupt_pathological_flow_input ... ok
+test util::tests::parse_lenient_returns_strict_error_for_genuinely_malformed_yaml ... ok
+test util::tests::lenient_flow_quote_is_robust_against_pathological_input ... ok
+
+test result: ok. 100 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_detect-335393121de39e63)
+
+running 7 tests
+test evdev::tests::raw_to_input_event_keyboard_works_correctly ... ok
+test evdev::tests::raw_to_input_event_mouse_works_correctly ... ok
+test hotkey::keys::tests::parse_invalid_keys ... ok
+test hotkey::keys::tests::parse_works_correctly ... ok
+test hotkey::tests::modifies_formatted_correctly ... ok
+test hotkey::tests::modifiers_detected_correcty ... ok
+test hotkey::tests::parse_correctly ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_engine-e3655be59370ee2b)
+
+running 4 tests
+test process::middleware::markdown::tests::test_remove_paragraph_tag_if_single_occurrence ... ok
+test process::middleware::open_config::tests::unrelated_event_preserves_type_and_source_without_reading_config_path ... ok
+test process::middleware::open_config::tests::missing_opener_and_missing_config_directory_do_not_crash_engine ... ok
+test process::middleware::open_config::tests::failing_opener_does_not_crash_engine ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_info-80a4e0fbaf43821b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_inject-896123bd31803c46)
+
+running 2 tests
+test keys::tests::parse_works_correctly ... ok
+test keys::tests::parse_invalid_keys ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_ipc-ca489298a445f5d5)
+
+running 5 tests
+test tests::ipc_async_message ... ignored, flaky test
+test tests::ipc_multiple_clients ... ignored, takes too loong to test this (way over 60 seconds)
+test tests::ipc_sync_message ... ignored, flaky test
+test tests::ipc_sync_big_payload_message ... ok
+test tests::ipc_multiple_sync_with_delay_message ... ok
+
+test result: ok. 2 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.50s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_kvs-3bb4fdc251b9a507)
+
+running 6 tests
+test persistent::tests::test_invalid_key_names ... ok
+test persistent::tests::test_valid_key_names ... ok
+test tests::test_delete_non_existing_key ... ok
+test tests::test_base_types ... ok
+test tests::test_invalid_key_name ... ok
+test tests::test_type_mismatch ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_match-6a16c628ff69c9ad)
+
+running 17 tests
+test rolling::matcher::tests::matcher_process_case_insensitive ... ok
+test rolling::matcher::tests::matcher_process_simple_strings ... ok
+test regex::tests::matcher_max_buffer_size ... ok
+test rolling::matcher::tests::matcher_process_word_matches ... ok
+test regex::tests::matcher_with_variables ... ok
+test rolling::tests::test_match_from_string_base_case ... ok
+test rolling::tests::test_match_from_string_case_insensitive ... ok
+test rolling::tests::test_match_from_string_left_word ... ok
+test rolling::tests::test_match_from_string_right_word ... ok
+test regex::tests::matcher_simple_matches ... ok
+test rolling::tree::tests::generate_tree_from_items_keys ... ok
+test rolling::tree::tests::generate_tree_from_items_mixed ... ok
+test rolling::tree::tests::generate_tree_from_items_simple_strings ... ok
+test rolling::util::tests::extract_string_from_events_all_chars ... ok
+test rolling::util::tests::extract_string_from_events_mixed ... ok
+test rolling::util::tests::extract_string_from_events_no_chars ... ok
+test rolling::util::tests::extract_string_from_events_word_separators ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_modulo-786161f18fde75d1)
+
+running 3 tests
+test form::parser::layout::tests::test_parse_layout ... ok
+test form::parser::layout::tests::test_parse_layout_2 ... ok
+test form::parser::layout::tests::test_parse_layout_legacy_syntax ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_package-11224599b9d528d5)
+
+running 12 tests
+test archive::default::tests::test_delete_package ... ok
+test archive::default::tests::test_package_already_present ... ok
+test provider::github::tests::test_download_github_package ... ignored, requires external GitHub access
+test resolver::tests::test_malformed_manifest ... ok
+test archive::default::tests::test_package_saved_correctly ... ok
+test resolver::tests::test_no_manifest_error ... ok
+test resolver::tests::test_read_manifest_base_dir ... ok
+test archive::default::tests::test_list_packages ... ok
+test resolver::tests::test_read_manifests_nested_dirs ... ok
+test resolver::tests::test_resolve_package ... ok
+test util::github::tests::test_extract_github_url_parts ... ok
+test util::gitlab::tests::test_extract_gitlab_url_parts ... ok
+
+test result: ok. 11 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_render-043678eb60df5972)
+
+running 60 tests
+test extension::clipboard::tests::clipboard_works_correctly ... ok
+test extension::clipboard::tests::none_clipboard_produces_error ... ok
+test extension::date::tests::default_locale_works_correctly ... ok
+test extension::date::tests::date_formatted_correctly ... ok
+test extension::date::tests::invalid_format_should_return_error ... ok
+test extension::date::tests::invalid_locale_should_default_to_en_us ... ok
+test extension::date::tests::invalid_timezone_fallback_to_local ... ok
+test extension::date::tests::named_timezone_works ... ok
+test extension::date::tests::offset_with_invalid_string_is_ignored ... ok
+test extension::date::tests::offset_works_correctly ... ok
+test extension::date::tests::offset_with_string_works ... ok
+test extension::date::tests::override_locale ... ok
+test extension::date::tests::utc_timezone_works ... ok
+test extension::echo::tests::echo_coerces_scalars ... ok
+test extension::echo::tests::echo_rejects_non_scalars ... ok
+test extension::echo::tests::echo_works_correctly ... ok
+test extension::echo::tests::missing_echo_parameter ... ok
+test extension::random::tests::missing_echo_parameter ... ok
+test extension::random::tests::random_works_correctly ... ok
+test extension::script::tests::basic_no_trim ... ok
+test extension::script::tests::basic ... ok
+test extension::script::tests::ignore_error ... ok
+test extension::script::tests::invalid_command ... ok
+test extension::script::tests::exit_error ... ok
+test extension::script::tests::var_injection ... ok
+test extension::shell::tests::exit_error ... ok
+test extension::shell::tests::invalid_command ... ok
+test extension::shell::tests::shell_not_trimmed ... ok
+test extension::shell::tests::pipes ... ok
+test extension::shell::tests::shell_trimmed ... ok
+test extension::util::tests::test_convert_to_env_variables ... ok
+test extension::shell::tests::var_injection ... ok
+test renderer::tests::basic_variable ... ok
+test renderer::tests::escaped_variable_injection ... ok
+test renderer::tests::disable_variable_injection ... ok
+test renderer::tests::extension_aborting_propagates ... ok
+test renderer::tests::extension_error_propagates ... ok
+test renderer::tests::global_variable ... ok
+test renderer::tests::dict_variable_variable ... ok
+test renderer::tests::global_variable_depends_on ... ok
+test renderer::tests::global_dict_variable ... ok
+test renderer::tests::local_variable_explicit_ordering ... ok
+test renderer::tests::missing_nested_match ... ok
+test renderer::tests::global_variable_explicit_ordering ... ok
+test renderer::tests::nested_global_variable_circular_dependency_should_fail ... ok
+test renderer::tests::missing_variable ... ok
+test renderer::tests::nested_global_variable ... ok
+test renderer::tests::nested_match ... ok
+test renderer::tests::no_variable_no_styling ... ok
+test renderer::tests::variable_escape ... ok
+test renderer::tests::no_variable_capitalize ... ok
+test renderer::tests::no_variable_uppercase ... ok
+test renderer::tests::variable_injection ... ok
+test renderer::tests::variable_injection_local_var_takes_precedence_over_global ... ok
+test renderer::tests::variable_injection_missing_var ... ok
+test renderer::util::tests::get_body_variable_names_multiple_vars ... ok
+test renderer::util::tests::test_inject_variables_into_params ... ok
+test renderer::tests::variable_injection_with_global_variable ... ok
+test renderer::util::tests::get_body_variable_names_no_vars ... ok
+test renderer::tests::no_variable_capitalize_words ... ok
+
+test result: ok. 60 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/audit/wayland/release/deps/espanso_ui-dfa43bc8802ca00d)
+
+running 1 test
+test menu::tests::test_context_menu_serializes_correctly ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_automation
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_clipboard
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_config
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_detect
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_info
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_inject
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_ipc
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_kvs
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_match
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_modulo
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_package
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_render
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests espanso_ui
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,154 @@
+espanso/Cargo.toml:35:    "espanso-clipboard/avoid-gdi",
+espanso/Cargo.toml:36:    "espanso-ui/avoid-gdi",
+espanso/Cargo.toml:75:[target.'cfg(windows)'.dependencies]
+espanso/Cargo.toml:79:[target.'cfg(unix)'.dependencies]
+espanso/Cargo.toml:82:[target.'cfg(target_os="linux")'.dependencies]
+espanso/src/main.rs:510:        #[cfg(debug_assertions)]
+espanso/src/main.rs:613:        #[cfg(feature = "wayland")]
+espanso/src/main.rs:634:        // bundle on macos, which will not have a subcommand specified.
+espanso/src/main.rs:719:#[cfg(test)]
+espanso/src/cli/util.rs:57:pub fn prevent_running_as_root_on_macos() {
+espanso/src/cli/util.rs:61:pub fn is_subject_to_app_translocation_on_macos() -> bool {
+espanso/src/cli/worker/mod.rs:25:    cli::util::prevent_running_as_root_on_macos,
+espanso/src/cli/worker/mod.rs:63:    prevent_running_as_root_on_macos();
+espanso/src/cli/worker/ui/welcome.rs:21:#[cfg(feature = "modulo")]
+espanso/src/cli/worker/ui/welcome.rs:30:#[cfg(not(feature = "modulo"))]
+espanso/src/cli/worker/engine/mod.rs:154:            if cfg!(target_os = "macos") {
+espanso-ui/Cargo.toml:11:avoid-gdi = []
+espanso-ui/src/menu.rs:55:#[cfg(test)]
+espanso/src/cli/worker/engine/dispatch/executor/clipboard_injector.rs:83:        } else if cfg!(target_os = "macos") {
+espanso/src/cli/modulo/mod.rs:22:#[cfg(feature = "modulo")]
+espanso/src/cli/modulo/mod.rs:24:#[cfg(feature = "modulo")]
+espanso/src/cli/modulo/mod.rs:26:#[cfg(feature = "modulo")]
+espanso/src/cli/modulo/mod.rs:28:#[cfg(feature = "modulo")]
+espanso/src/cli/modulo/mod.rs:30:#[cfg(feature = "modulo")]
+espanso/src/cli/modulo/mod.rs:44:#[cfg(feature = "modulo")]
+espanso/src/cli/modulo/mod.rs:74:#[cfg(not(feature = "modulo"))]
+espanso/src/cli/launcher/mod.rs:33:#[cfg(feature = "modulo")]
+espanso/src/cli/launcher/mod.rs:49:#[cfg(feature = "modulo")]
+espanso/src/cli/launcher/mod.rs:73:    let is_move_bundle_page_enabled = crate::cli::util::is_subject_to_app_translocation_on_macos();
+espanso/src/cli/launcher/mod.rs:105:            if cfg!(target_os = "macos") {
+espanso/src/cli/launcher/mod.rs:123:    let is_accessibility_page_enabled = if cfg!(target_os = "macos") {
+espanso/src/cli/launcher/mod.rs:196:#[cfg(not(feature = "modulo"))]
+espanso/src/cli/service/stop.rs:95:    let target_process_names = if cfg!(target_os = "windows") {
+espanso/src/cli/service/stop.rs:109:            if cfg!(target_os = "windows") {
+espanso-info/src/lib.rs:23:#[cfg(not(feature = "wayland"))]
+espanso-info/src/lib.rs:26:#[cfg(feature = "wayland")]
+espanso-info/src/lib.rs:40:#[cfg(not(feature = "wayland"))]
+espanso-info/src/lib.rs:46:#[cfg(feature = "wayland")]
+espanso/src/cli/daemon/mod.rs:31:    cli::util::{prevent_running_as_root_on_macos, CommandExt},
+espanso/src/cli/daemon/mod.rs:62:    prevent_running_as_root_on_macos();
+espanso/src/capabilities/mod.rs:20:#[cfg(target_os = "linux")]
+espanso/src/capabilities/mod.rs:22:#[cfg(target_os = "linux")]
+espanso/src/capabilities/mod.rs:25:#[cfg(not(target_os = "linux"))]
+espanso/src/capabilities/mod.rs:27:#[cfg(not(target_os = "linux"))]
+espanso-render/src/renderer/util.rs:148:#[cfg(test)]
+espanso-clipboard/Cargo.toml:15:avoid-gdi = []
+espanso-render/src/renderer/mod.rs:257:#[cfg(test)]
+espanso-clipboard/src/lib.rs:25:#[cfg(not(feature = "wayland"))]
+espanso-clipboard/src/lib.rs:28:#[cfg(feature = "wayland")]
+espanso-clipboard/src/lib.rs:65:#[cfg(not(feature = "wayland"))]
+espanso-clipboard/src/lib.rs:71:#[cfg(feature = "wayland")]
+espanso-render/src/extension/util.rs:48:#[cfg(test)]
+espanso-engine/src/process/middleware/open_config.rs:56:            if env::consts::OS == "macos" {
+espanso-engine/src/process/middleware/open_config.rs:58:            } else if env::consts::OS == "windows" {
+espanso-engine/src/process/middleware/matcher.rs:242:    if cfg!(target_os = "macos") {
+espanso-engine/src/process/middleware/matcher.rs:244:    } else if cfg!(target_os = "windows") {
+espanso-render/src/extension/shell.rs:27:use super::exec_util::{determine_default_macos_shell, MacShell};
+espanso-render/src/extension/shell.rs:51:        override_path_on_macos: bool,
+espanso-render/src/extension/shell.rs:125:        if cfg!(target_os = "macos") && override_path_on_macos {
+espanso-render/src/extension/shell.rs:145:        // https://devblogs.microsoft.com/commandline/share-environment-vars-between-wsl-and-windows/
+espanso-render/src/extension/shell.rs:180:        if cfg!(target_os = "windows") {
+espanso-render/src/extension/shell.rs:182:        } else if cfg!(target_os = "macos") {
+espanso-render/src/extension/shell.rs:184:                LazyLock::new(determine_default_macos_shell);
+espanso-render/src/extension/shell.rs:245:            let macos_override_path = params
+espanso-render/src/extension/shell.rs:246:                .get("macos_override_path")
+espanso-render/src/extension/shell.rs:251:            match shell.execute_cmd(cmd, &env_variables, macos_override_path) {
+espanso-render/src/extension/shell.rs:322:#[cfg(test)]
+espanso-render/src/extension/shell.rs:340:        if cfg!(target_os = "windows") {
+espanso-render/src/extension/shell.rs:380:    #[cfg(not(target_os = "windows"))]
+espanso-render/src/extension/shell.rs:403:        let param = if cfg!(not(target_os = "windows")) {
+espanso-render/src/extension/shell.rs:449:    #[cfg(not(target_os = "windows"))]
+espanso-engine/src/process/middleware/markdown.rs:84:#[cfg(test)]
+espanso-render/src/extension/script.rs:79:                if cfg!(target_os = "windows") {
+espanso-render/src/extension/script.rs:178:#[cfg(test)]
+espanso-render/src/extension/script.rs:183:    #[cfg(not(target_os = "windows"))]
+espanso-render/src/extension/script.rs:191:    #[cfg(not(target_os = "windows"))]
+espanso-render/src/extension/script.rs:214:    #[cfg(not(target_os = "windows"))]
+espanso-render/src/extension/script.rs:230:        if cfg!(target_os = "windows") {
+espanso-render/src/extension/script.rs:250:    #[cfg(not(target_os = "windows"))]
+espanso-render/src/extension/script.rs:292:    #[cfg(not(target_os = "windows"))]
+espanso-render/src/extension/script.rs:313:    #[cfg(not(target_os = "windows"))]
+espanso-engine/src/process/middleware/image_resolve.rs:49:            let path = if cfg!(target_os = "windows") {
+espanso-render/src/extension/random.rs:71:#[cfg(test)]
+espanso-render/src/extension/exec_util.rs:31:    if cfg!(not(target_os = "macos")) {
+espanso-render/src/extension/exec_util.rs:34:    let shell: MacShell = explicit_shell.or_else(determine_default_macos_shell)?;
+espanso-render/src/extension/exec_util.rs:58:pub fn determine_default_macos_shell() -> Option<MacShell> {
+espanso-render/src/extension/exec_util.rs:59:    if cfg!(not(target_os = "macos")) {
+espanso-render/src/extension/echo.rs:75:#[cfg(test)]
+espanso-render/src/extension/date.rs:492:#[cfg(test)]
+espanso-render/src/extension/clipboard.rs:63:#[cfg(test)]
+espanso-package/src/resolver.rs:103:#[cfg(test)]
+espanso-detect/src/lib.rs:28:#[cfg(not(feature = "wayland"))]
+espanso-detect/src/lib.rs:76:#[cfg(not(feature = "wayland"))]
+espanso-detect/src/lib.rs:87:#[cfg(feature = "wayland")]
+espanso-package/src/lib.rs:103:#[cfg(test)]
+espanso-detect/src/event.rs:19:#[cfg(test)]
+espanso-package/src/util/gitlab.rs:103:#[cfg(test)]
+espanso-package/src/util/github.rs:102:#[cfg(test)]
+espanso-detect/src/x11/mod.rs:509:#[cfg(test)]
+espanso-detect/src/layout/mod.rs:20:#[cfg(target_os = "linux")]
+espanso-detect/src/layout/mod.rs:21:#[cfg(not(feature = "wayland"))]
+espanso-detect/src/layout/mod.rs:24:#[cfg(target_os = "linux")]
+espanso-detect/src/layout/mod.rs:25:#[cfg(feature = "wayland")]
+espanso-detect/src/layout/mod.rs:28:#[cfg(target_os = "linux")]
+espanso-detect/src/layout/mod.rs:29:#[cfg(feature = "wayland")]
+espanso-detect/src/layout/mod.rs:32:#[cfg(target_os = "linux")]
+espanso-detect/src/layout/mod.rs:33:#[cfg(not(feature = "wayland"))]
+espanso-detect/src/layout/mod.rs:38:#[cfg(target_os = "linux")]
+espanso-detect/src/layout/mod.rs:39:#[cfg(feature = "wayland")]
+espanso-detect/src/layout/mod.rs:53:#[cfg(not(target_os = "linux"))]
+espanso-package/src/provider/github.rs:68:#[cfg(test)]
+espanso-detect/src/hotkey/mod.rs:114:#[cfg(test)]
+espanso-package/src/archive/default.rs:154:#[cfg(test)]
+espanso-detect/src/hotkey/keys.rs:413:#[cfg(test)]
+espanso-config/src/util.rs:440:#[cfg(test)]
+espanso-match/src/util.rs:20:#[cfg(test)]
+espanso-config/src/lib.rs:67:#[cfg(test)]
+espanso-match/src/rolling/util.rs:53:#[cfg(test)]
+espanso-match/src/rolling/tree.rs:180:#[cfg(test)]
+espanso-config/src/matches/mod.rs:239:#[cfg(test)]
+espanso-match/src/rolling/mod.rs:82:#[cfg(test)]
+espanso-match/src/rolling/matcher.rs:209:#[cfg(test)]
+espanso-config/src/matches/store/default.rs:150:#[cfg(test)]
+espanso-match/src/regex/mod.rs:173:#[cfg(test)]
+espanso-config/src/matches/group/path.rs:94:#[cfg(test)]
+espanso-config/src/matches/group/loader/mod.rs:72:#[cfg(test)]
+espanso-kvs/src/persistent.rs:136:#[cfg(test)]
+espanso-kvs/src/lib.rs:38:#[cfg(test)]
+espanso-config/src/matches/group/loader/yaml/util.rs:85:#[cfg(test)]
+espanso-config/src/matches/group/loader/yaml/parse.rs:145:#[cfg(test)]
+espanso-ipc/src/lib.rs:85:#[cfg(test)]
+espanso-config/src/matches/group/loader/yaml/mod.rs:343:#[cfg(test)]
+espanso-config/src/config/util.rs:45:#[cfg(test)]
+espanso-config/src/config/util.rs:52:        assert!(!os_matches("windows"));
+espanso-config/src/config/util.rs:53:        assert!(!os_matches("macos"));
+espanso-config/src/config/store.rs:137:#[cfg(test)]
+espanso-inject/src/lib.rs:25:#[cfg(target_os = "linux")]
+espanso-inject/src/lib.rs:26:#[cfg(not(feature = "wayland"))]
+espanso-inject/src/lib.rs:29:#[cfg(target_os = "linux")]
+espanso-inject/src/lib.rs:32:#[cfg(target_os = "linux")]
+espanso-inject/src/lib.rs:120:#[cfg(not(feature = "wayland"))]
+espanso-inject/src/lib.rs:131:#[cfg(feature = "wayland")]
+espanso-inject/src/keys.rs:343:#[cfg(test)]
+espanso-config/src/config/resolve.rs:522:#[cfg(test)]
+espanso-config/src/config/resolve.rs:944:        let (current, another) = ("linux", "macos");
+espanso-config/src/config/path.rs:76:#[cfg(test)]
+espanso-modulo/src/form/parser/layout.rs:75:#[cfg(test)]
+espanso-config/src/config/mod.rs:33:#[cfg(test)]
+espanso-config/src/config/parse/yaml.rs:261:#[cfg(test)]
+espanso-detect/src/evdev/sync/mod.rs:30:#[cfg(feature = "wayland")]
+espanso-detect/src/evdev/sync/mod.rs:32:#[cfg(feature = "wayland")]
+espanso-detect/src/evdev/sync/mod.rs:35:#[cfg(not(feature = "wayland"))]
+espanso-detect/src/evdev/sync/wayland.rs:61:    // For desktop platforms, the XDG shell is the standard protocol for creating desktop windows.
+espanso-detect/src/evdev/mod.rs:426:#[cfg(test)]

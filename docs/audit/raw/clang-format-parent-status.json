@@ -1,0 +1,16 @@
+{
+  "command": [
+    "clang-format",
+    "--dry-run",
+    "--Werror",
+    "/tmp/espanso-audit-parent/espanso-inject/src/x11/xdotool/vendor/xdo.c",
+    "/tmp/espanso-audit-parent/espanso-modulo/src/sys/common/common.cpp",
+    "/tmp/espanso-audit-parent/espanso-modulo/src/sys/form/form.cpp",
+    "/tmp/espanso-audit-parent/espanso-modulo/src/sys/search/search.cpp",
+    "/tmp/espanso-audit-parent/espanso-modulo/src/sys/textview/textview.cpp",
+    "/tmp/espanso-audit-parent/espanso-modulo/src/sys/troubleshooting/troubleshooting.cpp",
+    "/tmp/espanso-audit-parent/espanso-modulo/src/sys/welcome/welcome.cpp",
+    "/tmp/espanso-audit-parent/espanso-modulo/src/sys/wizard/wizard.cpp"
+  ],
+  "exit_code": 1
+}

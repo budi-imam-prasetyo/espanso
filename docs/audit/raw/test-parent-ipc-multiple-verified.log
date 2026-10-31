@@ -1,0 +1,125 @@
+   Compiling espanso-info v0.1.0 (/tmp/espanso-audit-parent/espanso-info)
+warning: espanso-inject@0.1.0: cc1: warning: src/x11/xdotool/vendor/xdo.h: not a directory
+warning: espanso-inject@0.1.0: cc1: warning: src/x11/xdotool/vendor/xdo_util.h: not a directory
+warning: espanso-inject@0.1.0: src/x11/xdotool/vendor/xdo.c: In function 'xdo_get_active_modifiers':
+warning: espanso-inject@0.1.0: src/x11/xdotool/vendor/xdo.c:1773:27: warning: pointer 'keys' used after 'realloc' [-Wuse-after-free=]
+warning: espanso-inject@0.1.0:  1773 |                     *keys = realloc(keys, keys_size * sizeof(charcodemap_t));
+warning: espanso-inject@0.1.0:       |                     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+warning: espanso-inject@0.1.0: src/x11/xdotool/vendor/xdo.c:1773:29: note: call to 'realloc' here
+warning: espanso-inject@0.1.0:  1773 |                     *keys = realloc(keys, keys_size * sizeof(charcodemap_t));
+warning: espanso-inject@0.1.0:       |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Compiling espanso-clipboard v0.1.0 (/tmp/espanso-audit-parent/espanso-clipboard)
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp: In member function 'void SearchFrame::OnCharEvent(wxKeyEvent&)':
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp:303:43: warning: comparison of integer expressions of different signedness: 'size_t' {aka 'long unsigned int'} and 'int' [-Wsign-compare]
+warning: espanso-modulo@0.1.0:   303 |             if (resultBox->GetItemCount() > index) {
+warning: espanso-modulo@0.1.0:       |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp: In member function 'void SearchFrame::SelectNext()':
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp:436:39: warning: comparison of integer expressions of different signedness: 'int' and 'size_t' {aka 'long unsigned int'} [-Wsign-compare]
+warning: espanso-modulo@0.1.0:   436 |         if (resultBox->GetSelection() < (resultBox->GetItemCount() - 1)) {
+warning: espanso-modulo@0.1.0:       |             ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+warning: espanso-info@0.1.0: src/x11/native.cpp: In function 'Window get_active_window(Display*)':
+warning: espanso-info@0.1.0: src/x11/native.cpp:97:25: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+warning: espanso-info@0.1.0:    97 |                         "_NET_ACTIVE_WINDOW", &size);
+warning: espanso-info@0.1.0:       |                         ^~~~~~~~~~~~~~~~~~~~
+warning: espanso-info@0.1.0: src/x11/native.cpp: In function 'char* get_property(Display*, Window, Atom, char*, long unsigned int*)':
+warning: espanso-info@0.1.0: src/x11/native.cpp:67:16: warning: 'size_in_byte' may be used uninitialized [-Wmaybe-uninitialized]
+warning: espanso-info@0.1.0:    67 |     tmp_size = size_in_byte * ret_nitems;
+warning: espanso-info@0.1.0:       |                ^~~~~~~~~~~~
+warning: espanso-info@0.1.0: src/x11/native.cpp:41:9: note: 'size_in_byte' was declared here
+warning: espanso-info@0.1.0:    41 |     int size_in_byte;
+warning: espanso-info@0.1.0:       |         ^~~~~~~~~~~~
+   Compiling espanso-detect v0.1.0 (/tmp/espanso-audit-parent/espanso-detect)
+   Compiling espanso-inject v0.1.0 (/tmp/espanso-audit-parent/espanso-inject)
+   Compiling espanso v2.4.1 (/tmp/espanso-audit-parent/espanso)
+    Finished `release` profile [optimized] target(s) in 8.24s
+     Running unittests src/main.rs (/home/ryoukaii/data/labs/espanso/target/audit/parent/release/deps/espanso-761ae90e8faa87ff)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/home/ryoukaii/data/labs/espanso/target/audit/parent/release/deps/espanso_clipboard-7b28ba388eb7dbb1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/home/ryoukaii/data/labs/espanso/target/audit/parent/release/deps/espanso_config-34f23ae9ced4dcf3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 97 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/home/ryoukaii/data/labs/espanso/target/audit/parent/release/deps/espanso_detect-489983cff3a351a8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/home/ryoukaii/data/labs/espanso/target/audit/parent/release/deps/espanso_engine-54515884df13bab7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/home/ryoukaii/data/labs/espanso/target/audit/parent/release/deps/espanso_info-c9b5f952a9cf3df8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/home/ryoukaii/data/labs/espanso/target/audit/parent/release/deps/espanso_inject-d09191a8c2f4fbce)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/home/ryoukaii/data/labs/espanso/target/audit/parent/release/deps/espanso_ipc-ca489298a445f5d5)
+
+running 1 test
+test tests::ipc_multiple_clients ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/home/ryoukaii/data/labs/espanso/target/audit/parent/release/deps/espanso_kvs-3bb4fdc251b9a507)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/home/ryoukaii/data/labs/espanso/target/audit/parent/release/deps/espanso_mac_utils-122c7da10547eba0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/home/ryoukaii/data/labs/espanso/target/audit/parent/release/deps/espanso_match-6a16c628ff69c9ad)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/home/ryoukaii/data/labs/espanso/target/audit/parent/release/deps/espanso_modulo-069e79ed7b9e7788)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/home/ryoukaii/data/labs/espanso/target/audit/parent/release/deps/espanso_package-11224599b9d528d5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/home/ryoukaii/data/labs/espanso/target/audit/parent/release/deps/espanso_render-043678eb60df5972)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 60 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/home/ryoukaii/data/labs/espanso/target/audit/parent/release/deps/espanso_ui-77ef01072bc1d16a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+

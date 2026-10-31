@@ -1,0 +1,447 @@
+{
+  "display": "private Xvfb",
+  "tests": [
+    {
+      "name": "native text, Tab, Ctrl+A, uppercase Shift and deterministic sequencing",
+      "status": "PASS"
+    },
+    {
+      "name": "bounded repeat and Backspace",
+      "status": "PASS"
+    },
+    {
+      "name": "unmapped Unicode rejected before any input",
+      "status": "PASS"
+    },
+    {
+      "name": "interrupt: cancellation releases own modifier",
+      "status": "PASS"
+    },
+    {
+      "name": "timeout: cancellation releases own modifier",
+      "status": "PASS"
+    },
+    {
+      "name": "focus: cancellation releases own modifier",
+      "status": "PASS"
+    },
+    {
+      "name": "physical: cancellation releases own modifier",
+      "status": "PASS"
+    },
+    {
+      "name": "layout: cancellation releases own modifier",
+      "status": "PASS"
+    },
+    {
+      "name": "overlapping CLI execution rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "active worker lock prevents injected-trigger recursion",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid action diagnostic does not echo input",
+      "status": "PASS"
+    },
+    {
+      "name": "FIFO document rejected without blocking",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe lock permissions rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "symlink lock rejected without creating its target",
+      "status": "PASS"
+    },
+    {
+      "name": "named action match loaded and executed from default config",
+      "status": "PASS"
+    },
+    {
+      "name": "short and long native text: no event loss in collected samples",
+      "status": "PASS"
+    }
+  ],
+  "benchmarks": {
+    "10": {
+      "characters": 10,
+      "samples": [
+        {
+          "visible_including_cli_us": 23329.745,
+          "execution_us": 322,
+          "input_submission_us": 281
+        },
+        {
+          "visible_including_cli_us": 22632.607,
+          "execution_us": 375,
+          "input_submission_us": 327
+        },
+        {
+          "visible_including_cli_us": 23613.571,
+          "execution_us": 419,
+          "input_submission_us": 361
+        },
+        {
+          "visible_including_cli_us": 26028.267,
+          "execution_us": 438,
+          "input_submission_us": 383
+        },
+        {
+          "visible_including_cli_us": 22552.577,
+          "execution_us": 381,
+          "input_submission_us": 333
+        },
+        {
+          "visible_including_cli_us": 25529.727,
+          "execution_us": 627,
+          "input_submission_us": 553
+        },
+        {
+          "visible_including_cli_us": 22648.275,
+          "execution_us": 381,
+          "input_submission_us": 334
+        },
+        {
+          "visible_including_cli_us": 29801.92,
+          "execution_us": 402,
+          "input_submission_us": 355
+        },
+        {
+          "visible_including_cli_us": 33325.086,
+          "execution_us": 445,
+          "input_submission_us": 389
+        },
+        {
+          "visible_including_cli_us": 22814.82,
+          "execution_us": 423,
+          "input_submission_us": 365
+        },
+        {
+          "visible_including_cli_us": 21719.03,
+          "execution_us": 305,
+          "input_submission_us": 262
+        },
+        {
+          "visible_including_cli_us": 21425.97,
+          "execution_us": 321,
+          "input_submission_us": 278
+        },
+        {
+          "visible_including_cli_us": 22012.208,
+          "execution_us": 351,
+          "input_submission_us": 305
+        },
+        {
+          "visible_including_cli_us": 21512.466,
+          "execution_us": 300,
+          "input_submission_us": 260
+        },
+        {
+          "visible_including_cli_us": 20324.601,
+          "execution_us": 307,
+          "input_submission_us": 261
+        },
+        {
+          "visible_including_cli_us": 21570.482,
+          "execution_us": 299,
+          "input_submission_us": 258
+        },
+        {
+          "visible_including_cli_us": 21437.246,
+          "execution_us": 340,
+          "input_submission_us": 297
+        },
+        {
+          "visible_including_cli_us": 21429.21,
+          "execution_us": 314,
+          "input_submission_us": 269
+        },
+        {
+          "visible_including_cli_us": 22751.989,
+          "execution_us": 344,
+          "input_submission_us": 301
+        },
+        {
+          "visible_including_cli_us": 28832.444,
+          "execution_us": 378,
+          "input_submission_us": 327
+        },
+        {
+          "visible_including_cli_us": 28414.577,
+          "execution_us": 410,
+          "input_submission_us": 322
+        },
+        {
+          "visible_including_cli_us": 24469.493,
+          "execution_us": 411,
+          "input_submission_us": 359
+        },
+        {
+          "visible_including_cli_us": 22616.68,
+          "execution_us": 312,
+          "input_submission_us": 269
+        },
+        {
+          "visible_including_cli_us": 22489.638,
+          "execution_us": 303,
+          "input_submission_us": 261
+        },
+        {
+          "visible_including_cli_us": 22516.552,
+          "execution_us": 340,
+          "input_submission_us": 297
+        },
+        {
+          "visible_including_cli_us": 21428.954,
+          "execution_us": 312,
+          "input_submission_us": 269
+        },
+        {
+          "visible_including_cli_us": 21237.285,
+          "execution_us": 305,
+          "input_submission_us": 263
+        },
+        {
+          "visible_including_cli_us": 21343.059,
+          "execution_us": 300,
+          "input_submission_us": 259
+        },
+        {
+          "visible_including_cli_us": 21671.569,
+          "execution_us": 346,
+          "input_submission_us": 300
+        },
+        {
+          "visible_including_cli_us": 21453.747,
+          "execution_us": 303,
+          "input_submission_us": 260
+        },
+        {
+          "visible_including_cli_us": 21381.599,
+          "execution_us": 320,
+          "input_submission_us": 275
+        }
+      ],
+      "summary": {
+        "visible_including_cli_us": {
+          "median": 22516.552,
+          "p95": 29801.92,
+          "min": 20324.601,
+          "max": 33325.086,
+          "stdev": 2988.879911473039
+        },
+        "execution_us": {
+          "median": 340,
+          "p95": 445,
+          "min": 299,
+          "max": 627,
+          "stdev": 68.12297545576115
+        },
+        "input_submission_us": {
+          "median": 297,
+          "p95": 389,
+          "min": 258,
+          "max": 553,
+          "stdev": 60.76674953839777
+        }
+      }
+    },
+    "1000": {
+      "characters": 1000,
+      "samples": [
+        {
+          "visible_including_cli_us": 99061.585,
+          "execution_us": 31404,
+          "input_submission_us": 31358
+        },
+        {
+          "visible_including_cli_us": 99854.917,
+          "execution_us": 31657,
+          "input_submission_us": 31609
+        },
+        {
+          "visible_including_cli_us": 101537.633,
+          "execution_us": 30729,
+          "input_submission_us": 30683
+        },
+        {
+          "visible_including_cli_us": 96608.948,
+          "execution_us": 31249,
+          "input_submission_us": 31205
+        },
+        {
+          "visible_including_cli_us": 97767.036,
+          "execution_us": 30267,
+          "input_submission_us": 30220
+        },
+        {
+          "visible_including_cli_us": 100231.691,
+          "execution_us": 31839,
+          "input_submission_us": 31792
+        },
+        {
+          "visible_including_cli_us": 100803.446,
+          "execution_us": 33664,
+          "input_submission_us": 33617
+        },
+        {
+          "visible_including_cli_us": 96159.02,
+          "execution_us": 29263,
+          "input_submission_us": 29217
+        },
+        {
+          "visible_including_cli_us": 102794.91,
+          "execution_us": 32581,
+          "input_submission_us": 32535
+        },
+        {
+          "visible_including_cli_us": 97114.905,
+          "execution_us": 30610,
+          "input_submission_us": 30563
+        },
+        {
+          "visible_including_cli_us": 96386.475,
+          "execution_us": 30255,
+          "input_submission_us": 30211
+        },
+        {
+          "visible_including_cli_us": 132387.953,
+          "execution_us": 66458,
+          "input_submission_us": 66404
+        },
+        {
+          "visible_including_cli_us": 108632.926,
+          "execution_us": 34940,
+          "input_submission_us": 34891
+        },
+        {
+          "visible_including_cli_us": 103280.136,
+          "execution_us": 32957,
+          "input_submission_us": 32905
+        },
+        {
+          "visible_including_cli_us": 103384.123,
+          "execution_us": 33931,
+          "input_submission_us": 33885
+        },
+        {
+          "visible_including_cli_us": 100282.519,
+          "execution_us": 33725,
+          "input_submission_us": 33673
+        },
+        {
+          "visible_including_cli_us": 103425.578,
+          "execution_us": 33615,
+          "input_submission_us": 33569
+        },
+        {
+          "visible_including_cli_us": 104534.572,
+          "execution_us": 34263,
+          "input_submission_us": 34216
+        },
+        {
+          "visible_including_cli_us": 108564.967,
+          "execution_us": 34472,
+          "input_submission_us": 34420
+        },
+        {
+          "visible_including_cli_us": 101713.707,
+          "execution_us": 32613,
+          "input_submission_us": 32567
+        },
+        {
+          "visible_including_cli_us": 105098.575,
+          "execution_us": 35423,
+          "input_submission_us": 35375
+        },
+        {
+          "visible_including_cli_us": 98475.972,
+          "execution_us": 32078,
+          "input_submission_us": 32033
+        },
+        {
+          "visible_including_cli_us": 106743.802,
+          "execution_us": 35949,
+          "input_submission_us": 35896
+        },
+        {
+          "visible_including_cli_us": 107821.281,
+          "execution_us": 36524,
+          "input_submission_us": 36480
+        },
+        {
+          "visible_including_cli_us": 104506.833,
+          "execution_us": 34945,
+          "input_submission_us": 34885
+        },
+        {
+          "visible_including_cli_us": 107159.622,
+          "execution_us": 35274,
+          "input_submission_us": 35230
+        },
+        {
+          "visible_including_cli_us": 101790.384,
+          "execution_us": 31999,
+          "input_submission_us": 31951
+        },
+        {
+          "visible_including_cli_us": 104136.387,
+          "execution_us": 31931,
+          "input_submission_us": 31881
+        },
+        {
+          "visible_including_cli_us": 114293.177,
+          "execution_us": 46225,
+          "input_submission_us": 46169
+        },
+        {
+          "visible_including_cli_us": 104797.658,
+          "execution_us": 34555,
+          "input_submission_us": 34513
+        },
+        {
+          "visible_including_cli_us": 101324.497,
+          "execution_us": 33710,
+          "input_submission_us": 33651
+        }
+      ],
+      "summary": {
+        "visible_including_cli_us": {
+          "median": 102794.91,
+          "p95": 114293.177,
+          "min": 96159.02,
+          "max": 132387.953,
+          "stdev": 6781.300283866563
+        },
+        "execution_us": {
+          "median": 33615,
+          "p95": 46225,
+          "min": 29263,
+          "max": 66458,
+          "stdev": 6649.044001296938
+        },
+        "input_submission_us": {
+          "median": 33569,
+          "p95": 46169,
+          "min": 29217,
+          "max": 66404,
+          "stdev": 6647.301417852582
+        }
+      }
+    }
+  },
+  "clock": "perf_counter_ns",
+  "warmup": 3,
+  "limitations": [
+    "Xvfb/Qt, not physical hardware or Wayland",
+    "Visible latency includes CLI startup, Qt event processing and ~1ms observer polling",
+    "Warm filesystem caches; no cold-cache claim"
+  ],
+  "qt_version": "6.12.0",
+  "xtest_fixture_initialized_before_jobs": true,
+  "status": "PASS"
+}

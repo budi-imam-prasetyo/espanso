@@ -31,22 +31,8 @@
 #include <unordered_map>
 #include <vector>
 
-#ifdef __WXOSX__
-// Implemented in search_mac.mm. Returns true if the key window's first
-// responder currently has marked (uncommitted) text from an IME
-// composition (e.g. selecting a CJK candidate).
-extern bool IsImeComposingInKeyWindow();
-#endif
 
 // Platform-specific styles
-#ifdef __WXMSW__
-const int SEARCH_BAR_FONT_SIZE = 16;
-const long DEFAULT_STYLE = wxSTAY_ON_TOP | wxFRAME_TOOL_WINDOW | wxRESIZE_BORDER;
-#endif
-#ifdef __WXOSX__
-const int SEARCH_BAR_FONT_SIZE = 20;
-const long DEFAULT_STYLE = wxSTAY_ON_TOP | wxRESIZE_BORDER;
-#endif
 #ifdef __LINUX__
 const int SEARCH_BAR_FONT_SIZE = 20;
 const long DEFAULT_STYLE = wxSTAY_ON_TOP | wxRESIZE_BORDER;
@@ -316,16 +302,6 @@ void SearchFrame::OnCharEvent(wxKeyEvent &event) {
     } else if (event.GetKeyCode() == 'P' && event.RawControlDown()) {
         SelectPrevious();
     } else if (event.GetKeyCode() == WXK_RETURN || event.GetKeyCode() == WXK_NUMPAD_ENTER) {
-#ifdef __WXOSX__
-        // Don't consume Enter while an IME composition is in progress —
-        // the user is committing a candidate (e.g. selecting a Chinese
-        // character), not confirming the highlighted match. Let the event
-        // propagate so the IME can finalize its selection.
-        if (IsImeComposingInKeyWindow()) {
-            event.Skip();
-            return;
-        }
-#endif
         Submit();
     } else {
         event.Skip();
@@ -470,10 +446,6 @@ extern "C" void interop_show_search(SearchMetadata *_metadata,
                                     QueryCallback _queryCallback, void *_data,
                                     ResultCallback _resultCallback,
                                     void *_resultData) {
-// Setup high DPI support on Windows
-#ifdef __WXMSW__
-    SetProcessDPIAware();
-#endif
 
     searchMetadata = _metadata;
     queryCallback = _queryCallback;

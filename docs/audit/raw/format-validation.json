@@ -1,0 +1,47 @@
+[
+  {
+    "name": "native-memory-final",
+    "command": [
+      "bash",
+      "scripts/test_xdo_memory.sh"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 0.9424516830003995
+  },
+  {
+    "name": "build-format-final",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "espanso",
+      "--no-default-features",
+      "--features",
+      "modulo,vendored-tls",
+      "--target-dir",
+      "target/audit/head"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 8.927094664999458
+  },
+  {
+    "name": "test-native-format-final",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--release",
+      "--workspace",
+      "--no-default-features",
+      "--features",
+      "espanso/modulo,espanso/vendored-tls",
+      "--target-dir",
+      "target/audit/head",
+      "--no-fail-fast"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 4.650572728998668
+  }
+]

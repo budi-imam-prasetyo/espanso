@@ -1,5 +1,8 @@
 
-# This guide has moved to [the `docs/` folder](https://github.com/espanso/espanso/blob/dev/docs/src/ch02-building-and-compilation.md)
+# Linux compilation
 
-Root of the developer docs is [here](https://github.com/espanso/espanso/tree/dev/docs)
+Use the current [Linux build and test instructions](README.md#linux-fork-support-and-development).
+This fork supports separate X11 and experimental Wayland builds.
+See [benchmark and profiling instructions](docs/audit/BENCHMARKS.md) for release comparisons.
+The [developer book](docs/README.md) includes historical upstream material.
 

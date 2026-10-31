@@ -1,0 +1,44 @@
+{
+  "parent": {
+    "reload_shutdown": {
+      "initial_worker_pid": 249180,
+      "duplicate_daemon_exit": 1,
+      "replacement_worker_pid": 249244,
+      "daemon_exit": 0,
+      "passed": true
+    },
+    "parent_death": {
+      "initial_worker_pid": 249276,
+      "daemon_exit": -15,
+      "passed": true
+    }
+  },
+  "linux_only": {
+    "reload_shutdown": {
+      "initial_worker_pid": 249324,
+      "duplicate_daemon_exit": 1,
+      "replacement_worker_pid": 249388,
+      "daemon_exit": 0,
+      "passed": true
+    },
+    "parent_death": {
+      "initial_worker_pid": 249421,
+      "daemon_exit": -15,
+      "passed": true
+    }
+  },
+  "audited": {
+    "reload_shutdown": {
+      "initial_worker_pid": 249463,
+      "duplicate_daemon_exit": 1,
+      "replacement_worker_pid": 249523,
+      "daemon_exit": 0,
+      "passed": true
+    },
+    "parent_death": {
+      "initial_worker_pid": 249565,
+      "daemon_exit": -15,
+      "passed": true
+    }
+  }
+}

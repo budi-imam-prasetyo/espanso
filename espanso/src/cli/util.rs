@@ -53,11 +53,3 @@ impl CommandExt for Command {
         self
     }
 }
-
-pub fn prevent_running_as_root_on_macos() {
-    // NOOP on Linux
-}
-
-pub fn is_subject_to_app_translocation_on_macos() -> bool {
-    false
-}

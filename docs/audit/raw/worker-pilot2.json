@@ -1,0 +1,142 @@
+{
+  "clock_ticks_per_second": 100,
+  "results": {
+    "head": {
+      "samples": [
+        {
+          "startup_ipc_ready_ms": 329.93650999924284,
+          "idle_before": {
+            "rss_kib": 36616,
+            "peak_rss_kib": 36616,
+            "threads": 5,
+            "fds": 11,
+            "cpu_ticks": 13,
+            "io": {
+              "rchar": 961536,
+              "wchar": 67690,
+              "syscr": 405,
+              "syscw": 177,
+              "read_bytes": 36917248,
+              "write_bytes": 0,
+              "cancelled_write_bytes": 0
+            }
+          },
+          "idle_after": {
+            "rss_kib": 36808,
+            "peak_rss_kib": 36808,
+            "threads": 5,
+            "fds": 11,
+            "cpu_ticks": 13,
+            "io": {
+              "rchar": 961536,
+              "wchar": 67690,
+              "syscr": 405,
+              "syscw": 177,
+              "read_bytes": 36917248,
+              "write_bytes": 0,
+              "cancelled_write_bytes": 0
+            }
+          },
+          "idle_interval_s": 2.0022186470014276,
+          "idle_cpu_percent": 0.0,
+          "expansion_probe_exit": 0,
+          "expansion_probe_stderr": "",
+          "expansion_samples_ms": [
+            7.950595,
+            7.284797,
+            5.369047,
+            7.743477,
+            3.592929,
+            6.416825,
+            7.550589,
+            4.315949,
+            3.754488,
+            12.247321,
+            3.917905,
+            4.315432,
+            5.808907,
+            4.323544,
+            5.398356,
+            14.670038,
+            4.332342,
+            3.268214,
+            15.316909,
+            2.176419,
+            3.205071,
+            4.313966,
+            2.190835,
+            4.351554,
+            3.253624,
+            4.29559,
+            2.181658,
+            4.779625,
+            2.156869,
+            5.390618,
+            14.181647
+          ],
+          "expansion_summary": {
+            "n": 31,
+            "median_ms": 4.332342,
+            "p95_ms": 14.670038,
+            "min_ms": 2.156869,
+            "max_ms": 15.316909,
+            "stdev_ms": 3.636531862305782
+          },
+          "after_workload": {
+            "rss_kib": 37280,
+            "peak_rss_kib": 37280,
+            "threads": 5,
+            "fds": 11,
+            "cpu_ticks": 18,
+            "io": {
+              "rchar": 974472,
+              "wchar": 122574,
+              "syscr": 537,
+              "syscw": 1909,
+              "read_bytes": 36917248,
+              "write_bytes": 0,
+              "cancelled_write_bytes": 0
+            }
+          },
+          "workload_interval_s": 10.545399902999634,
+          "workload_cpu_percent": 0.4741403878460553,
+          "after_10000_toggles": {
+            "rss_kib": 38216,
+            "peak_rss_kib": 38216,
+            "threads": 5,
+            "fds": 11,
+            "cpu_ticks": 42,
+            "io": {
+              "rchar": 974472,
+              "wchar": 1742574,
+              "syscr": 537,
+              "syscw": 101909,
+              "read_bytes": 36917248,
+              "write_bytes": 0,
+              "cancelled_write_bytes": 0
+            }
+          },
+          "exit_code": 0,
+          "shutdown_ms": 16.0499699995853,
+          "socket_retained_after_exit": true
+        }
+      ],
+      "startup": {
+        "n": 1,
+        "median_ms": 329.93650999924284,
+        "p95_ms": 329.93650999924284,
+        "min_ms": 329.93650999924284,
+        "max_ms": 329.93650999924284,
+        "stdev_ms": 0
+      },
+      "shutdown": {
+        "n": 1,
+        "median_ms": 16.0499699995853,
+        "p95_ms": 16.0499699995853,
+        "min_ms": 16.0499699995853,
+        "max_ms": 16.0499699995853,
+        "stdev_ms": 0
+      }
+    }
+  }
+}

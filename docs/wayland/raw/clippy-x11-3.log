@@ -1,0 +1,37 @@
+warning: espanso-info@0.1.0: src/x11/native.cpp: In function 'Window get_active_window(Display*)':
+warning: espanso-info@0.1.0: src/x11/native.cpp:97:25: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+warning: espanso-info@0.1.0:    97 |                         "_NET_ACTIVE_WINDOW", &size);
+warning: espanso-info@0.1.0:       |                         ^~~~~~~~~~~~~~~~~~~~
+warning: espanso-info@0.1.0: src/x11/native.cpp: In function 'char* get_property(Display*, Window, Atom, char*, long unsigned int*)':
+warning: espanso-info@0.1.0: src/x11/native.cpp:67:16: warning: 'size_in_byte' may be used uninitialized [-Wmaybe-uninitialized]
+warning: espanso-info@0.1.0:    67 |     tmp_size = size_in_byte * ret_nitems;
+warning: espanso-info@0.1.0:       |                ^~~~~~~~~~~~
+warning: espanso-info@0.1.0: src/x11/native.cpp:41:9: note: 'size_in_byte' was declared here
+warning: espanso-info@0.1.0:    41 |     int size_in_byte;
+warning: espanso-info@0.1.0:       |         ^~~~~~~~~~~~
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp: In member function 'void SearchFrame::OnCharEvent(wxKeyEvent&)':
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp:289:43: warning: comparison of integer expressions of different signedness: 'size_t' {aka 'long unsigned int'} and 'int' [-Wsign-compare]
+warning: espanso-modulo@0.1.0:   289 |             if (resultBox->GetItemCount() > index) {
+warning: espanso-modulo@0.1.0:       |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp: In member function 'void SearchFrame::SelectNext()':
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp:412:39: warning: comparison of integer expressions of different signedness: 'int' and 'size_t' {aka 'long unsigned int'} [-Wsign-compare]
+warning: espanso-modulo@0.1.0:   412 |         if (resultBox->GetSelection() < (resultBox->GetItemCount() - 1)) {
+warning: espanso-modulo@0.1.0:       |             ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Checking espanso-automation v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-automation)
+    Checking espanso-info v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-info)
+    Checking espanso-package v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-package)
+    Checking espanso-kvs v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-kvs)
+    Checking espanso-ipc v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-ipc)
+    Checking espanso-config v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-config)
+error: redundant closure
+   --> espanso-automation/src/portal.rs:514:41
+    |
+514 |                     header.sender().map(|name| name.as_str()),
+    |                                         ^^^^^^^^^^^^^^^^^^^^ help: replace the closure with the method itself: `zbus::zbus_names::UniqueName::as_str`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#redundant_closure_for_method_calls
+    = note: `-D clippy::redundant-closure-for-method-calls` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::redundant_closure_for_method_calls)]`
+
+error: could not compile `espanso-automation` (lib test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

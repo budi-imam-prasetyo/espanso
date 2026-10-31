@@ -16,7 +16,6 @@ main() {
     espanso-render
     espanso-info
     espanso-modulo
-    espanso-mac-utils
     espanso-kvs
     espanso-engine
     espanso-package

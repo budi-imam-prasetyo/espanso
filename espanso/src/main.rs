@@ -72,6 +72,7 @@ static CLI_HANDLERS: LazyLock<Vec<CliModule>> = LazyLock::new(|| {
         cli::package::new(),
         cli::match_cli::new(),
         cli::cmd::new(),
+        cli::automation::new(),
     ]
 });
 
@@ -129,6 +130,19 @@ fn main() {
         .subcommand(SubCommand::with_name("unregister").about("Remove 'espanso' command from PATH"))
         .about("Add or remove the 'espanso' command from the PATH"),
     )
+    .subcommand(SubCommand::with_name("automation")
+        .about("Validate or explicitly execute bounded keyboard automation; never captures global typing")
+        .subcommand(SubCommand::with_name("doctor").about("Report live portal/backend capabilities without requesting input permission"))
+        .subcommand(SubCommand::with_name("check").about("Validate actions without opening any input backend")
+            .arg(Arg::with_name("file").long("file").takes_value(true).conflicts_with("trigger"))
+            .arg(Arg::with_name("trigger").long("trigger").takes_value(true)))
+        .subcommand(SubCommand::with_name("run").about("Execute after explicit backend authorization; expansion workers must be stopped")
+            .arg(Arg::with_name("file").long("file").takes_value(true).conflicts_with("trigger"))
+            .arg(Arg::with_name("trigger").long("trigger").takes_value(true))
+            .arg(Arg::with_name("backend").long("backend").takes_value(true).possible_values(["auto", "portal", "x11"]).default_value("auto"))
+            .arg(Arg::with_name("follow-focus").long("follow-focus").help("Explicitly accept that portal input follows focus and cannot monitor physical typing"))
+            .arg(Arg::with_name("timeout").long("timeout").takes_value(true).default_value("10000"))
+            .arg(Arg::with_name("start-delay").long("start-delay").takes_value(true).default_value("0"))))
     .subcommand(SubCommand::with_name("cmd")
         .about("Send a command to the espanso daemon.")
         .subcommand(SubCommand::with_name("enable")
@@ -589,7 +603,13 @@ SubCommand::with_name("install")
             log_system_info();
 
             if handler.requires_config {
-                let config_result = load_config(&paths.config).expect("unable to load config");
+                let config_result = match load_config(&paths.config) {
+                    Ok(config) => config,
+                    Err(error) => {
+                        eprintln!("unable to load config: {error:#}");
+                        std::process::exit(exit_code::CONFIG_LOAD_FAILURE);
+                    }
+                };
 
                 cli_args.config_store = Some(config_result.config_store);
                 cli_args.match_store = Some(config_result.match_store);

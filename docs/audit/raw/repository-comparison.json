@@ -1,0 +1,15 @@
+{
+  "HEAD~1": {
+    "tracked_files": 579,
+    "tracked_blob_bytes": 78583954,
+    "lockfile_packages": 477
+  },
+  "HEAD": {
+    "tracked_files": 488,
+    "tracked_blob_bytes": 75559185,
+    "lockfile_packages": 473
+  },
+  "working_tree": {
+    "lockfile_packages": 471
+  }
+}

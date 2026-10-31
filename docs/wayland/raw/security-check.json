@@ -1,0 +1,15 @@
+{
+  "command": [
+    "cargo",
+    "audit",
+    "--no-fetch",
+    "--target-os",
+    "linux",
+    "--target-arch",
+    "x86_64",
+    "--json"
+  ],
+  "exit_code": 1,
+  "elapsed_s": 0.2527380480000829,
+  "stderr": ""
+}

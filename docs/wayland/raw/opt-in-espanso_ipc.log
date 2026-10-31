@@ -1,0 +1,8 @@
+
+running 3 tests
+test tests::ipc_async_message ... ok
+test tests::ipc_multiple_clients ... ok
+test tests::ipc_sync_message ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+

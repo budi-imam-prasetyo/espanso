@@ -1,9 +1,9 @@
 [package]
 name = "espanso"
-version = "2.4.1"
+version = "3.0.0-dev.1"
 authors = ["Federico Terzi <federicoterzi96@gmail.com>"]
 license = "GPL-3.0"
-description = "Cross-platform Text Expander written in Rust"
+description = "Linux Text Expander written in Rust"
 readme = "../README.md"
 homepage = "https://espanso.org/"
 repository = "https://github.com/espanso/espanso"
@@ -22,6 +22,7 @@ vendored-tls = ["espanso-package/rustls-tls"]
 # If the wayland feature is enabled, all X11 dependencies will be dropped
 # and only methods suitable for Wayland will be used
 wayland = [
+    "espanso-automation/wayland",
     "espanso-detect/wayland",
     "espanso-inject/wayland",
     "espanso-clipboard/wayland",
@@ -30,13 +31,10 @@ wayland = [
 
 # Compile modulo and all its dependencies (including wxWidgets). If you don't
 # enable it, features like Forms and Search might not be available.
-modulo = [
-    "espanso-modulo",
-    "espanso-clipboard/avoid-gdi",
-    "espanso-ui/avoid-gdi",
-]
+modulo = ["espanso-modulo"]
 
 [dependencies]
+espanso-automation = { path = "../espanso-automation", features = ["runtime"] }
 espanso-detect = { path = "../espanso-detect" }
 espanso-ui = { path = "../espanso-ui" }
 espanso-inject = { path = "../espanso-inject" }
@@ -72,10 +70,6 @@ opener = "0.5.0"
 sysinfo = "0.28.4"
 rusqlite = { version = "0.29.0", features = ["bundled"] }
 
-[target.'cfg(windows)'.dependencies]
-named_pipe = "0.4.1"
-winreg = "0.9.0"
-
 [target.'cfg(unix)'.dependencies]
 libc = "0.2.98"
 
@@ -107,7 +101,7 @@ assets = [
     ],
 ]
 # If not set uses the entire README as a description
-extended-description = "Cross-platform Text Expander written in Rust"
+extended-description = "Linux Text Expander written in Rust"
 
 [package.metadata.deb.variants.wayland]
 depends = ["wl-clipboard", "$auto"]

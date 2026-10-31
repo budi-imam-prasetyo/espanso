@@ -1,0 +1,1 @@
+{'current': {'unknown_command': 1, 'missing_trigger': 1, 'empty_trigger': 1, 'missing_worker': 2, 'missing_worker_expansion': 1, 'malformed_match_yaml': 0, 'unreadable_config': 2}}

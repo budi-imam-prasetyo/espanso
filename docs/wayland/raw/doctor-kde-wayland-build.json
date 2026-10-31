@@ -1,0 +1,20 @@
+{
+  "automation_transport": "RemoteDesktop D-Bus NotifyKeyboardKeysym; EIS transport not opened",
+  "capture": {
+    "legacy_evdev": "existing expansion backend; privileged device access is not used by automation",
+    "passive_wayland_text": false
+  },
+  "compiled_x11_automation": false,
+  "focus_policy": "X11 checks target/key state; portal requires explicit --follow-focus and cannot attest target/physical typing",
+  "portal": {
+    "consent_required": true,
+    "global_shortcuts_version": 2,
+    "input_capture_version": 2,
+    "keyboard_advertised": true,
+    "passive_global_text_capture": false,
+    "portal_focus_tracking": false,
+    "remote_desktop_version": 2
+  },
+  "portal_error": null,
+  "wayland_session": true
+}

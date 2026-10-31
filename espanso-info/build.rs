@@ -20,7 +20,7 @@
 fn cc_config() {
     if cfg!(not(feature = "wayland")) {
         println!("cargo:rerun-if-changed=src/x11/native.h");
-        println!("cargo:rerun-if-changed=src/x11/native.c");
+        println!("cargo:rerun-if-changed=src/x11/native.cpp");
         cc::Build::new()
             .cpp(true)
             .include("src/x11")

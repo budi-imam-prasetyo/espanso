@@ -1,0 +1,146 @@
+{
+  "display": "private Xvfb",
+  "tests": [
+    {
+      "name": "native text, Tab, Ctrl+A, uppercase Shift and deterministic sequencing",
+      "status": "PASS"
+    },
+    {
+      "name": "bounded repeat and Backspace",
+      "status": "PASS"
+    },
+    {
+      "name": "unmapped Unicode rejected before any input",
+      "status": "PASS"
+    },
+    {
+      "name": "interrupt: cancellation releases own modifier",
+      "status": "PASS"
+    },
+    {
+      "name": "timeout: cancellation releases own modifier",
+      "status": "PASS"
+    },
+    {
+      "name": "focus: cancellation releases own modifier",
+      "status": "PASS"
+    },
+    {
+      "name": "physical: cancellation releases own modifier",
+      "status": "PASS"
+    },
+    {
+      "name": "overlapping CLI execution rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "active worker lock prevents injected-trigger recursion",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid action diagnostic does not echo input",
+      "status": "PASS"
+    },
+    {
+      "name": "short and long native text: no event loss in collected samples",
+      "status": "PASS"
+    }
+  ],
+  "benchmarks": {
+    "10": {
+      "characters": 10,
+      "samples": [
+        {
+          "visible_including_cli_us": 22679.213,
+          "execution_us": 303,
+          "input_submission_us": 261
+        },
+        {
+          "visible_including_cli_us": 25950.582,
+          "execution_us": 380,
+          "input_submission_us": 330
+        },
+        {
+          "visible_including_cli_us": 21833.336,
+          "execution_us": 325,
+          "input_submission_us": 269
+        }
+      ],
+      "summary": {
+        "visible_including_cli_us": {
+          "median": 22679.213,
+          "p95": 25950.582,
+          "min": 21833.336,
+          "max": 25950.582,
+          "stdev": 2174.4377686276357
+        },
+        "execution_us": {
+          "median": 325,
+          "p95": 380,
+          "min": 303,
+          "max": 380,
+          "stdev": 39.66106403010388
+        },
+        "input_submission_us": {
+          "median": 269,
+          "p95": 330,
+          "min": 261,
+          "max": 330,
+          "stdev": 37.74034092762456
+        }
+      }
+    },
+    "1000": {
+      "characters": 1000,
+      "samples": [
+        {
+          "visible_including_cli_us": 107183.701,
+          "execution_us": 43705,
+          "input_submission_us": 43651
+        },
+        {
+          "visible_including_cli_us": 100458.028,
+          "execution_us": 31725,
+          "input_submission_us": 31680
+        },
+        {
+          "visible_including_cli_us": 100228.259,
+          "execution_us": 34473,
+          "input_submission_us": 34427
+        }
+      ],
+      "summary": {
+        "visible_including_cli_us": {
+          "median": 100458.028,
+          "p95": 107183.701,
+          "min": 100228.259,
+          "max": 107183.701,
+          "stdev": 3951.0683051476485
+        },
+        "execution_us": {
+          "median": 34473,
+          "p95": 43705,
+          "min": 31725,
+          "max": 43705,
+          "stdev": 6275.637125689577
+        },
+        "input_submission_us": {
+          "median": 34427,
+          "p95": 43651,
+          "min": 31680,
+          "max": 43651,
+          "stdev": 6270.739270612357
+        }
+      }
+    }
+  },
+  "clock": "perf_counter_ns",
+  "warmup": 3,
+  "limitations": [
+    "Xvfb/Qt, not physical hardware or Wayland",
+    "Visible latency includes CLI startup, Qt event processing and ~1ms observer polling",
+    "Warm filesystem caches; no cold-cache claim"
+  ],
+  "qt_version": "6.12.0",
+  "xtest_fixture_initialized_before_jobs": true
+}

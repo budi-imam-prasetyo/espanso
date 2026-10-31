@@ -58,6 +58,8 @@ impl Match {
             &text_effect.replace
         } else if let MatchEffect::Image(_) = &self.effect {
             "Image content"
+        } else if let MatchEffect::Actions(_) = &self.effect {
+            "Keyboard automation (explicit invocation)"
         } else {
             "No description available for this match"
         }
@@ -156,6 +158,7 @@ pub enum MatchEffect {
     None,
     Text(TextEffect),
     Image(ImageEffect),
+    Actions(Vec<espanso_automation::Action>),
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]

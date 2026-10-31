@@ -70,7 +70,7 @@ impl Multiplexer for MultiplexAdapter<'_> {
                         trigger: detected_match.trigger,
                     }))
                 }
-                MatchEffect::None => None,
+                MatchEffect::None | MatchEffect::Actions(_) => None,
             },
             MatchResult::Builtin(m) => Some((m.action)(self.context)),
         }

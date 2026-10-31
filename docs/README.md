@@ -1,5 +1,10 @@
 # Espanso Developer docs
 
+This fork targets **Linux only**. Use the current [Linux build/test guide](../README.md#linux-fork-support-and-development)
+and [audit/benchmark reports](audit/AUDIT.md). The book retains upstream history,
+including Windows, macOS, Nix, and Snap instructions that are not supported by
+this fork.
+
 This sub folder corresponds to the developer documentation. If you are looking
 to the user documentation it's [on the webpage](https://espanso.org/).
 
@@ -27,8 +32,6 @@ cargo install mdbook
 ```
 cargo binstall mdbook
 ```
-
-- or, you can also install it via `scoop` or Homebrew, or `nix-packages`
 
 ## run the book locally
 

@@ -1,0 +1,140 @@
+   Compiling concurrent-queue v2.5.0
+   Compiling rustix v0.38.32
+   Compiling linux-raw-sys v0.4.13
+   Compiling serde_json v1.0.62
+   Compiling event-listener v5.4.0
+   Compiling async-executor v1.11.0
+   Compiling event-listener-strategy v0.5.4
+   Compiling async-lock v3.4.0
+   Compiling async-channel v2.5.0
+   Compiling blocking v1.6.2
+   Compiling async-broadcast v0.7.2
+   Compiling polling v3.6.0
+   Compiling async-io v2.5.0
+   Compiling async-signal v0.2.12
+   Compiling async-process v2.4.0
+   Compiling zbus v5.9.0
+   Compiling espanso-automation v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-automation)
+error[E0277]: the trait bound `BusName<'_>: From<&UniqueName<'_>>` is not satisfied
+   --> espanso-automation/src/portal.rs:190:23
+    |
+190 |         if emit {conn.emit_signal(Some(from),path.clone(),"org.freedesktop.portal.Request","Response",&(code,values)).await.unwrap();}
+    |                       ^^^^^^^^^^^ the trait `From<&UniqueName<'_>>` is not implemented for `BusName<'_>`
+    |
+    = help: consider casting the `&UniqueName<'_>` value to `&str`
+    = help: the following other types implement trait `From<T>`:
+              `BusName<'_>` implements `From<&BusName<'_>>`
+              `BusName<'_>` implements `From<&OwnedBusName>`
+              `BusName<'_>` implements `From<&OwnedUniqueName>`
+              `BusName<'_>` implements `From<&OwnedWellKnownName>`
+              `BusName<'_>` implements `From<OwnedBusName>`
+              `BusName<'_>` implements `From<OwnedUniqueName>`
+              `BusName<'_>` implements `From<OwnedWellKnownName>`
+              `BusName<'_>` implements `From<UniqueName<'_>>`
+              `BusName<'_>` implements `From<WellKnownName<'_>>`
+    = note: required for `&UniqueName<'_>` to implement `Into<BusName<'_>>`
+    = note: required for `BusName<'_>` to implement `TryFrom<&UniqueName<'_>>`
+
+error[E0277]: the trait bound `BusName<'_>: From<&UniqueName<'_>>` is not satisfied
+   --> espanso-automation/src/portal.rs:190:18
+    |
+190 |         if emit {conn.emit_signal(Some(from),path.clone(),"org.freedesktop.portal.Request","Response",&(code,values)).await.unwrap();}
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<&UniqueName<'_>>` is not implemented for `BusName<'_>`
+    |
+    = help: consider casting the `&UniqueName<'_>` value to `&str`
+    = help: the following other types implement trait `From<T>`:
+              `BusName<'_>` implements `From<&BusName<'_>>`
+              `BusName<'_>` implements `From<&OwnedBusName>`
+              `BusName<'_>` implements `From<&OwnedUniqueName>`
+              `BusName<'_>` implements `From<&OwnedWellKnownName>`
+              `BusName<'_>` implements `From<OwnedBusName>`
+              `BusName<'_>` implements `From<OwnedUniqueName>`
+              `BusName<'_>` implements `From<OwnedWellKnownName>`
+              `BusName<'_>` implements `From<UniqueName<'_>>`
+              `BusName<'_>` implements `From<WellKnownName<'_>>`
+    = note: required for `&UniqueName<'_>` to implement `Into<BusName<'_>>`
+    = note: required for `BusName<'_>` to implement `TryFrom<&UniqueName<'_>>`
+
+error[E0277]: the trait bound `BusName<'_>: From<&UniqueName<'_>>` is not satisfied
+   --> espanso-automation/src/portal.rs:190:119
+    |
+190 |         if emit {conn.emit_signal(Some(from),path.clone(),"org.freedesktop.portal.Request","Response",&(code,values)).await.unwrap();}
+    |                                                                                                                       ^^^^^ the trait `From<&UniqueName<'_>>` is not implemented for `BusName<'_>`
+    |
+    = help: consider casting the `&UniqueName<'_>` value to `&str`
+    = help: the following other types implement trait `From<T>`:
+              `BusName<'_>` implements `From<&BusName<'_>>`
+              `BusName<'_>` implements `From<&OwnedBusName>`
+              `BusName<'_>` implements `From<&OwnedUniqueName>`
+              `BusName<'_>` implements `From<&OwnedWellKnownName>`
+              `BusName<'_>` implements `From<OwnedBusName>`
+              `BusName<'_>` implements `From<OwnedUniqueName>`
+              `BusName<'_>` implements `From<OwnedWellKnownName>`
+              `BusName<'_>` implements `From<UniqueName<'_>>`
+              `BusName<'_>` implements `From<WellKnownName<'_>>`
+    = note: required for `&UniqueName<'_>` to implement `Into<BusName<'_>>`
+    = note: required for `BusName<'_>` to implement `TryFrom<&UniqueName<'_>>`
+
+error[E0277]: the trait bound `BusName<'_>: From<&UniqueName<'_>>` is not satisfied
+   --> espanso-automation/src/portal.rs:212:35
+    |
+212 | ...   if self.mode==4 {conn.emit_signal(header.sender(),session,"org.freedesktop.portal.Session","Closed",&Options::new()).await.un...
+    |                             ^^^^^^^^^^^ the trait `From<&UniqueName<'_>>` is not implemented for `BusName<'_>`
+    |
+    = help: consider casting the `&UniqueName<'_>` value to `&str`
+    = help: the following other types implement trait `From<T>`:
+              `BusName<'_>` implements `From<&BusName<'_>>`
+              `BusName<'_>` implements `From<&OwnedBusName>`
+              `BusName<'_>` implements `From<&OwnedUniqueName>`
+              `BusName<'_>` implements `From<&OwnedWellKnownName>`
+              `BusName<'_>` implements `From<OwnedBusName>`
+              `BusName<'_>` implements `From<OwnedUniqueName>`
+              `BusName<'_>` implements `From<OwnedWellKnownName>`
+              `BusName<'_>` implements `From<UniqueName<'_>>`
+              `BusName<'_>` implements `From<WellKnownName<'_>>`
+    = note: required for `&UniqueName<'_>` to implement `Into<BusName<'_>>`
+    = note: required for `BusName<'_>` to implement `TryFrom<&UniqueName<'_>>`
+
+error[E0277]: the trait bound `BusName<'_>: From<&UniqueName<'_>>` is not satisfied
+   --> espanso-automation/src/portal.rs:212:30
+    |
+212 | ...f.mode==4 {conn.emit_signal(header.sender(),session,"org.freedesktop.portal.Session","Closed",&Options::new()).await.unwrap();}
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<&UniqueName<'_>>` is not implemented for `BusName<'_>`
+    |
+    = help: consider casting the `&UniqueName<'_>` value to `&str`
+    = help: the following other types implement trait `From<T>`:
+              `BusName<'_>` implements `From<&BusName<'_>>`
+              `BusName<'_>` implements `From<&OwnedBusName>`
+              `BusName<'_>` implements `From<&OwnedUniqueName>`
+              `BusName<'_>` implements `From<&OwnedWellKnownName>`
+              `BusName<'_>` implements `From<OwnedBusName>`
+              `BusName<'_>` implements `From<OwnedUniqueName>`
+              `BusName<'_>` implements `From<OwnedWellKnownName>`
+              `BusName<'_>` implements `From<UniqueName<'_>>`
+              `BusName<'_>` implements `From<WellKnownName<'_>>`
+    = note: required for `&UniqueName<'_>` to implement `Into<BusName<'_>>`
+    = note: required for `BusName<'_>` to implement `TryFrom<&UniqueName<'_>>`
+
+error[E0277]: the trait bound `BusName<'_>: From<&UniqueName<'_>>` is not satisfied
+   --> espanso-automation/src/portal.rs:212:130
+    |
+212 | ..."Closed",&Options::new()).await.unwrap();}
+    |                              ^^^^^ the trait `From<&UniqueName<'_>>` is not implemented for `BusName<'_>`
+    |
+    = help: consider casting the `&UniqueName<'_>` value to `&str`
+    = help: the following other types implement trait `From<T>`:
+              `BusName<'_>` implements `From<&BusName<'_>>`
+              `BusName<'_>` implements `From<&OwnedBusName>`
+              `BusName<'_>` implements `From<&OwnedUniqueName>`
+              `BusName<'_>` implements `From<&OwnedWellKnownName>`
+              `BusName<'_>` implements `From<OwnedBusName>`
+              `BusName<'_>` implements `From<OwnedUniqueName>`
+              `BusName<'_>` implements `From<OwnedWellKnownName>`
+              `BusName<'_>` implements `From<UniqueName<'_>>`
+              `BusName<'_>` implements `From<WellKnownName<'_>>`
+    = note: required for `&UniqueName<'_>` to implement `Into<BusName<'_>>`
+    = note: required for `BusName<'_>` to implement `TryFrom<&UniqueName<'_>>`
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `espanso-automation` (lib test) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...

@@ -1,0 +1,332 @@
+   Compiling proc-macro2 v1.0.94
+   Compiling autocfg v1.1.0
+   Compiling unicode-ident v1.0.12
+   Compiling cfg-if v1.0.0
+   Compiling libc v0.2.174
+   Compiling shlex v1.3.0
+   Compiling find-msvc-tools v0.1.4
+   Compiling serde v1.0.219
+   Compiling cc v1.2.45
+   Compiling log v0.4.14
+   Compiling quote v1.0.40
+   Compiling once_cell v1.19.0
+   Compiling syn v2.0.100
+   Compiling pin-project-lite v0.2.14
+   Compiling crossbeam-utils v0.8.19
+   Compiling memchr v2.5.0
+   Compiling pkg-config v0.3.19
+   Compiling futures-core v0.3.31
+   Compiling thiserror v1.0.56
+   Compiling version_check v0.9.5
+   Compiling getrandom v0.2.2
+   Compiling slab v0.4.9
+   Compiling futures-io v0.3.31
+   Compiling lazy_static v1.5.0
+   Compiling tracing-core v0.1.32
+   Compiling bitflags v2.9.1
+   Compiling bzip2-sys v0.1.11+1.0.8
+   Compiling miniz_oxide v0.4.4
+   Compiling scopeguard v1.1.0
+   Compiling getrandom v0.1.16
+   Compiling ppv-lite86 v0.2.10
+   Compiling crc32fast v1.2.1
+   Compiling ring v0.16.20
+   Compiling num_cpus v1.13.0
+   Compiling itoa v0.4.7
+   Compiling ryu v1.0.5
+   Compiling anyhow v1.0.38
+   Compiling parking v2.2.1
+   Compiling concurrent-queue v2.5.0
+   Compiling siphasher v0.3.6
+   Compiling bytes v1.1.0
+   Compiling rand_core v0.5.1
+   Compiling tokio v1.28.2
+   Compiling hashbrown v0.15.4
+   Compiling winnow v0.7.12
+   Compiling untrusted v0.7.1
+   Compiling spin v0.5.2
+   Compiling equivalent v1.0.1
+   Compiling rustix v0.38.32
+   Compiling serde_derive v1.0.219
+   Compiling thiserror-impl v1.0.56
+   Compiling tracing-attributes v0.1.30
+   Compiling indexmap v2.10.0
+   Compiling rand_core v0.6.2
+   Compiling tracing v0.1.40
+   Compiling event-listener v5.4.0
+   Compiling aho-corasick v0.7.19
+   Compiling mio v0.8.6
+   Compiling socket2 v0.4.9
+   Compiling futures-task v0.3.17
+   Compiling regex-syntax v0.6.27
+   Compiling linux-raw-sys v0.4.13
+   Compiling toml_datetime v0.6.11
+   Compiling toml_edit v0.22.27
+   Compiling regex v1.5.5
+   Compiling event-listener-strategy v0.5.4
+   Compiling rand_chacha v0.3.0
+   Compiling enumflags2_derive v0.7.12
+   Compiling rand_pcg v0.2.1
+   Compiling rand_chacha v0.2.2
+   Compiling memoffset v0.6.5
+   Compiling futures-util v0.3.17
+   Compiling static_assertions v1.1.0
+   Compiling cfg_aliases v0.2.1
+   Compiling fnv v1.0.7
+   Compiling fastrand v2.3.0
+   Compiling itoa v1.0.6
+   Compiling typenum v1.14.0
+   Compiling http v0.2.4
+   Compiling zvariant_utils v3.2.0
+   Compiling rand v0.7.3
+   Compiling rand v0.8.6
+   Compiling proc-macro-crate v3.3.0
+   Compiling webpki v0.22.2
+   Compiling phf_shared v0.8.0
+   Compiling phf_shared v0.10.0
+   Compiling generic-array v0.14.4
+   Compiling crossbeam-epoch v0.9.8
+   Compiling rustls v0.20.8
+   Compiling matches v0.1.9
+   Compiling unicode-xid v0.2.1
+   Compiling pin-utils v0.1.0
+   Compiling tinyvec_macros v0.1.0
+   Compiling serde_json v1.0.62
+   Compiling httparse v1.8.0
+   Compiling futures-sink v0.3.17
+   Compiling futures-channel v0.3.17
+   Compiling tokio-util v0.7.3
+   Compiling tinyvec v1.3.1
+   Compiling phf_generator v0.10.0
+   Compiling phf_generator v0.8.0
+   Compiling zvariant_derive v5.6.0
+   Compiling futures-lite v2.6.0
+   Compiling sct v0.7.0
+   Compiling memoffset v0.9.1
+   Compiling num-traits v0.2.14
+   Compiling try-lock v0.2.3
+   Compiling syn v1.0.67
+   Compiling new_debug_unreachable v1.0.4
+   Compiling smallvec v1.13.2
+   Compiling percent-encoding v2.1.0
+   Compiling rustix v1.0.8
+   Compiling form_urlencoded v1.0.1
+   Compiling want v0.3.0
+   Compiling h2 v0.3.26
+   Compiling string_cache_codegen v0.5.1
+   Compiling phf_codegen v0.10.0
+   Compiling unicode-normalization v0.1.19
+   Compiling http-body v0.4.3
+   Compiling linux-raw-sys v0.9.4
+   Compiling tower-service v0.3.1
+   Compiling remove_dir_all v0.5.3
+   Compiling unicode-bidi v0.3.6
+   Compiling adler v1.0.2
+   Compiling httpdate v1.0.1
+   Compiling mac v0.1.1
+   Compiling hex v0.4.3
+   Compiling encoding_rs v0.8.28
+   Compiling futf v0.1.4
+   Compiling hyper v0.14.26
+   Compiling idna v0.2.3
+   Compiling tokio-rustls v0.23.4
+   Compiling markup5ever v0.11.0
+   Compiling crossbeam-deque v0.8.1
+   Compiling enumflags2 v0.7.12
+   Compiling async-lock v3.4.0
+   Compiling polling v3.6.0
+   Compiling crossbeam-channel v0.5.0
+   Compiling utf-8 v0.7.6
+   Compiling zerocopy v0.8.27
+   Compiling precomputed-hash v0.1.1
+   Compiling base64 v0.21.0
+   Compiling unsafe-libyaml-norway v0.2.15
+   Compiling endi v1.1.0
+   Compiling async-task v4.7.1
+   Compiling zvariant v5.6.0
+   Compiling serde_norway v0.9.42
+   Compiling rustls-pemfile v1.0.2
+   Compiling string_cache v0.8.1
+   Compiling tendril v0.4.2
+   Compiling async-io v2.5.0
+   Compiling phf v0.10.1
+   Compiling hyper-rustls v0.23.2
+   Compiling flate2 v1.0.20
+   Compiling bzip2 v0.4.4
+   Compiling url v2.2.2
+   Compiling block-buffer v0.9.0
+   Compiling digest v0.9.0
+   Compiling serde_urlencoded v0.7.1
+   Compiling webpki-roots v0.22.6
+   Compiling nix v0.30.1
+   Compiling async-channel v2.5.0
+   Compiling unicase v2.6.0
+   Compiling ahash v0.8.12
+   Compiling wayland-sys v0.31.5
+   Compiling rand v0.4.6
+   Compiling signal-hook-registry v1.4.5
+   Compiling lock_api v0.4.11
+   Compiling libloading v0.7.0
+   Compiling opaque-debug v0.3.0
+   Compiling glob v0.3.0
+   Compiling atomic-waker v1.1.2
+   Compiling hashbrown v0.12.3
+   Compiling rayon-core v1.9.3
+   Compiling parking_lot_core v0.9.9
+   Compiling bitflags v1.2.1
+   Compiling ipnet v2.3.1
+   Compiling byteorder v1.4.3
+   Compiling crossbeam-queue v0.3.5
+   Compiling cpufeatures v0.2.1
+   Compiling mime v0.3.16
+   Compiling reqwest v0.11.17
+   Compiling sha2 v0.9.6
+   Compiling zip v0.5.13
+   Compiling piper v0.2.4
+   Compiling dlib v0.5.2
+   Compiling async-signal v0.2.12
+   Compiling tempdir v0.3.7
+   Compiling zbus_names v4.2.0
+   Compiling html5ever v0.26.0
+   Compiling toml v0.5.8
+   Compiling espanso-info v0.1.0 (/tmp/espanso-audit-parent/espanso-info)
+   Compiling wayland-backend v0.3.7
+   Compiling either v1.6.1
+   Compiling fs_extra v1.3.0
+   Compiling unicode-width v0.1.8
+   Compiling pure-rust-locales v0.8.1
+   Compiling iana-time-zone v0.1.63
+   Compiling siphasher v1.0.1
+   Compiling cfg-if v0.1.10
+   Compiling vcpkg v0.2.15
+   Compiling natord v1.0.9
+   Compiling espanso-package v0.1.0 (/tmp/espanso-audit-parent/espanso-package)
+   Compiling chrono v0.4.41
+   Compiling libsqlite3-sys v0.26.0
+   Compiling net2 v0.2.37
+   Compiling phf_shared v0.12.1
+   Compiling winres v0.1.11
+warning: espanso-info@0.1.0: src/x11/native.cpp: In function 'Window get_active_window(Display*)':
+warning: espanso-info@0.1.0: src/x11/native.cpp:97:25: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+warning: espanso-info@0.1.0:    97 |                         "_NET_ACTIVE_WINDOW", &size);
+warning: espanso-info@0.1.0:       |                         ^~~~~~~~~~~~~~~~~~~~
+warning: espanso-info@0.1.0: src/x11/native.cpp: In function 'char* get_property(Display*, Window, Atom, char*, long unsigned int*)':
+warning: espanso-info@0.1.0: src/x11/native.cpp:67:16: warning: 'size_in_byte' may be used uninitialized [-Wmaybe-uninitialized]
+warning: espanso-info@0.1.0:    67 |     tmp_size = size_in_byte * ret_nitems;
+warning: espanso-info@0.1.0:       |                ^~~~~~~~~~~~
+warning: espanso-info@0.1.0: src/x11/native.cpp:41:9: note: 'size_in_byte' was declared here
+warning: espanso-info@0.1.0:    41 |     int size_in_byte;
+warning: espanso-info@0.1.0:       |         ^~~~~~~~~~~~
+   Compiling zbus_macros v5.9.0
+   Compiling async-process v2.4.0
+   Compiling blocking v1.6.2
+   Compiling async-executor v1.11.0
+   Compiling quick-xml v0.36.2
+   Compiling nix v0.29.0
+   Compiling async-broadcast v0.7.2
+   Compiling async-trait v0.1.88
+   Compiling serde_repr v0.1.20
+   Compiling ordered-stream v0.2.0
+   Compiling sys-locale v0.1.0
+   Compiling iovec v0.1.4
+   Compiling indexmap v1.9.3
+   Compiling rayon v1.5.3
+   Compiling downcast-rs v1.2.0
+   Compiling unicode-width v0.2.1
+   Compiling allocator-api2 v0.2.21
+   Compiling pulldown-cmark v0.13.0
+   Compiling cty v0.2.2
+   Compiling heck v0.4.1
+   Compiling lazycell v1.3.0
+   Compiling chrono-tz v0.10.4
+   Compiling same-file v1.0.6
+   Compiling scoped-tls v1.0.0
+   Compiling wayland-client v0.31.6
+   Compiling walkdir v2.3.1
+   Compiling espanso-modulo v0.1.0 (/tmp/espanso-audit-parent/espanso-modulo)
+   Compiling hashbrown v0.14.5
+   Compiling enum-as-inner v0.6.0
+   Compiling getopts v0.2.24
+   Compiling cstr_core v0.2.5
+   Compiling zbus v5.9.0
+   Compiling mio v0.6.23
+   Compiling wayland-scanner v0.31.5
+   Compiling crossbeam v0.8.1
+   Compiling dashmap v5.4.0
+   Compiling phf v0.12.1
+   Compiling xml5ever v0.17.0
+   Compiling espanso-inject v0.1.0 (/tmp/espanso-audit-parent/espanso-inject)
+   Compiling espanso-detect v0.1.0 (/tmp/espanso-audit-parent/espanso-detect)
+   Compiling espanso-ui v0.1.0 (/tmp/espanso-audit-parent/espanso-ui)
+   Compiling espanso-clipboard v0.1.0 (/tmp/espanso-audit-parent/espanso-clipboard)
+   Compiling inotify-sys v0.1.5
+   Compiling terminal_size v0.1.17
+   Compiling termcolor v1.1.2
+   Compiling os_str_bytes v6.6.1
+   Compiling pulldown-cmark-escape v0.11.0
+   Compiling unindent v0.1.7
+   Compiling unicode-segmentation v1.12.0
+   Compiling regex-automata v0.1.10
+   Compiling bstr v0.2.15
+   Compiling heck v0.3.2
+   Compiling notify-rust v4.11.7
+   Compiling indoc v1.0.3
+   Compiling clap_lex v0.2.4
+   Compiling console v0.14.1
+   Compiling inotify v0.7.1
+warning: espanso-inject@0.1.0: cc1: warning: src/x11/xdotool/vendor/xdo.h: not a directory
+warning: espanso-inject@0.1.0: cc1: warning: src/x11/xdotool/vendor/xdo_util.h: not a directory
+warning: espanso-inject@0.1.0: src/x11/xdotool/vendor/xdo.c: In function 'xdo_get_active_modifiers':
+warning: espanso-inject@0.1.0: src/x11/xdotool/vendor/xdo.c:1773:27: warning: pointer 'keys' used after 'realloc' [-Wuse-after-free=]
+warning: espanso-inject@0.1.0:  1773 |                     *keys = realloc(keys, keys_size * sizeof(charcodemap_t));
+warning: espanso-inject@0.1.0:       |                     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+warning: espanso-inject@0.1.0: src/x11/xdotool/vendor/xdo.c:1773:29: note: call to 'realloc' here
+warning: espanso-inject@0.1.0:  1773 |                     *keys = realloc(keys, keys_size * sizeof(charcodemap_t));
+warning: espanso-inject@0.1.0:       |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Compiling html2text v0.12.0
+   Compiling mio-extras v2.0.6
+   Compiling hashlink v0.8.4
+   Compiling tempfile v3.2.0
+   Compiling itertools v0.10.0
+   Compiling ordered-float v2.1.1
+   Compiling const_format_proc_macros v0.2.14
+   Compiling errno v0.2.7
+   Compiling atty v0.2.14
+   Compiling dirs-sys v0.3.5
+   Compiling filetime v0.2.14
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling dunce v1.0.1
+   Compiling strsim v0.10.0
+   Compiling textwrap v0.16.1
+   Compiling fallible-iterator v0.2.0
+   Compiling zeroize v1.3.0
+   Compiling dialoguer v0.8.0
+   Compiling clap v3.2.25
+   Compiling espanso-config v0.1.0 (/tmp/espanso-audit-parent/espanso-config)
+   Compiling espanso-engine v0.1.0 (/tmp/espanso-audit-parent/espanso-engine)
+   Compiling notify v4.0.17
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp: In member function 'void SearchFrame::OnCharEvent(wxKeyEvent&)':
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp:303:43: warning: comparison of integer expressions of different signedness: 'size_t' {aka 'long unsigned int'} and 'int' [-Wsign-compare]
+warning: espanso-modulo@0.1.0:   303 |             if (resultBox->GetItemCount() > index) {
+warning: espanso-modulo@0.1.0:       |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp: In member function 'void SearchFrame::SelectNext()':
+warning: espanso-modulo@0.1.0: src/sys/search/search.cpp:436:39: warning: comparison of integer expressions of different signedness: 'int' and 'size_t' {aka 'long unsigned int'} [-Wsign-compare]
+warning: espanso-modulo@0.1.0:   436 |         if (resultBox->GetSelection() < (resultBox->GetItemCount() - 1)) {
+warning: espanso-modulo@0.1.0:       |             ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Compiling dirs v3.0.1
+   Compiling caps v0.5.2
+   Compiling const_format v0.2.14
+   Compiling espanso-render v0.1.0 (/tmp/espanso-audit-parent/espanso-render)
+   Compiling sysinfo v0.28.4
+   Compiling opener v0.5.0
+   Compiling enum-as-inner v0.3.3
+   Compiling simplelog v0.9.0
+   Compiling espanso-match v0.1.0 (/tmp/espanso-audit-parent/espanso-match)
+   Compiling espanso-kvs v0.1.0 (/tmp/espanso-audit-parent/espanso-kvs)
+   Compiling espanso-ipc v0.1.0 (/tmp/espanso-audit-parent/espanso-ipc)
+   Compiling colored v2.1.0
+   Compiling rusqlite v0.29.0
+   Compiling fs2 v0.4.3
+   Compiling log-panics v2.0.0
+   Compiling espanso v2.4.1 (/tmp/espanso-audit-parent/espanso)
+    Finished `release` profile [optimized] target(s) in 4m 39s

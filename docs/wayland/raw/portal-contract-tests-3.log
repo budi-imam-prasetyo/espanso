@@ -1,0 +1,10 @@
+   Compiling espanso-automation v0.1.0 (/home/ryoukaii/data/labs/espanso/espanso-automation)
+error: expected one of `,`, `.`, `?`, `}`, or an operator, found `;`
+   --> espanso-automation/src/model.rs:230:92
+    |
+230 |                 Action::KeyDown { key } => ensure!(held.insert(*key), "duplicate key_down");
+    |                                         -- while parsing the `match` arm starting here     ^ expected one of `,`, `.`, `?`, `}`, or an operator
+
+error: could not compile `espanso-automation` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `espanso-automation` (lib test) due to 1 previous error
