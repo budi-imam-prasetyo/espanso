@@ -2,7 +2,7 @@ FROM debian:bookworm-slim
 
 RUN apt-get update \
     && apt-get install -y \
-    libxkbcommon-dev libdbus-1-dev libwxgtk3.*-dev \
+    libxkbcommon-dev libdbus-1-dev \
     libssl-dev wl-clipboard \
     wget git file build-essential pkg-config
 

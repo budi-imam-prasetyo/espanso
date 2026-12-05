@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.0.0-dev.3 — unreleased
+
+* Remove the entire GUI to make Espanso fully headless: the `espanso-modulo`
+  crate (wxWidgets Forms, Search bar, welcome/wizard, troubleshooter and text
+  viewer), the `modulo` Cargo feature, the hidden `espanso modulo` subcommand,
+  `espanso cmd search`, the GUI-only `espanso-kvs` preferences store and the
+  `#acfg#`/`#detect#`/`#log#` viewer matches. No GUI toolkit is needed to build.
+* `form`/`choice` variables are no longer rendered; `search_trigger` and
+  `search_shortcut` are ignored (ALT+SPACE is no longer grabbed); matches sharing
+  a trigger expand the first match; config errors are reported in the log and a
+  fatal error at startup makes the daemon exit.
+
 ## 3.0.0-dev.2 — unreleased
 
 * Target Linux Wayland exclusively, including builds without default features.

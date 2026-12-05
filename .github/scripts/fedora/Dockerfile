@@ -1,6 +1,6 @@
 FROM fedora:40
 
-RUN dnf -y install @development-tools gcc-c++ wl-clipboard libxkbcommon-devel dbus-devel wxGTK-devel.x86_64
+RUN dnf -y install @development-tools gcc-c++ wl-clipboard libxkbcommon-devel dbus-devel
 
 ENV RUSTUP_HOME=/usr/local/rustup \
     CARGO_HOME=/usr/local/cargo \

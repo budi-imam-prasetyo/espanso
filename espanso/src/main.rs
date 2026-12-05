@@ -44,14 +44,12 @@ mod cli;
 mod common_flags;
 mod config;
 mod exit_code;
-mod gui;
 mod icon;
 mod ipc;
 mod lock;
 #[macro_use]
 mod logging;
 mod path;
-mod preferences;
 mod util;
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -66,7 +64,6 @@ static CLI_HANDLERS: LazyLock<Vec<CliModule>> = LazyLock::new(|| {
         cli::stats::new(),
         cli::worker::new(),
         cli::daemon::new(),
-        cli::modulo::new(),
         cli::env_path::new(),
         cli::service::new(),
         cli::workaround::new(),
@@ -142,8 +139,6 @@ fn main() {
             .about("Disable expansions."))
         .subcommand(SubCommand::with_name("toggle")
             .about("Enable/Disable expansions."))
-        .subcommand(SubCommand::with_name("search")
-            .about("Open the Espanso's search bar."))
     )
     .subcommand(SubCommand::with_name("edit")
         .about("Shortcut to open the default text editor to edit config files")
@@ -201,71 +196,6 @@ For example, specifying 'email' is equivalent to 'match/email.yml'."#))
                 .help("Days to keep (default 180)")
             )
         )
-    )
-    .subcommand(
-      SubCommand::with_name("modulo")
-        .setting(AppSettings::Hidden)
-        .subcommand(
-          SubCommand::with_name("form")
-            .about("Display a customizable form")
-            .arg(
-              Arg::with_name("input_file")
-                .short('i')
-                .takes_value(true)
-                .help("Input file or - for stdin"),
-            )
-            .arg(
-              Arg::with_name("json")
-                .short('j')
-                .required(false)
-                .takes_value(false)
-                .help("Interpret the input data as JSON"),
-            ),
-        )
-        .subcommand(
-          SubCommand::with_name("search")
-            .about("Display a search box")
-            .arg(
-              Arg::with_name("input_file")
-                .short('i')
-                .takes_value(true)
-                .help("Input file or - for stdin"),
-            )
-            .arg(
-              Arg::with_name("json")
-                .short('j')
-                .required(false)
-                .takes_value(false)
-                .help("Interpret the input data as JSON"),
-            ),
-        )
-        .subcommand(
-          SubCommand::with_name("textview")
-            .about("Display a Text View")
-            .arg(
-              Arg::with_name("input_file")
-                .short('i')
-                .takes_value(true)
-                .help("Input file or - for stdin"),
-            )
-            .arg(
-              Arg::with_name("title")
-              .long("title")
-                .required(true)
-                .takes_value(true)
-                .help("Window title to display"),
-            ),
-        )
-        .subcommand(SubCommand::with_name("troubleshoot").about("Display the troubleshooting GUI"))
-        .subcommand(
-          SubCommand::with_name("welcome")
-            .about("Display the welcome screen")
-            .arg(
-              Arg::with_name("already-running")
-                .long("already-running")
-                .takes_value(false),
-            ),
-        ),
     )
     .subcommand(
       SubCommand::with_name("path")

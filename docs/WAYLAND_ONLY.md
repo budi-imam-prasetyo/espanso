@@ -1,4 +1,4 @@
-# Wayland-only text expansion — 3.0.0-dev.2
+# Wayland-only text expansion — 3.0.0-dev.3
 
 This change removes the keyboard automation experiment and makes Linux Wayland
 the only application backend. The previous implementation is preserved in Git
@@ -17,7 +17,13 @@ commit `0991c1f1` and historical reports under `docs/audit/` and `docs/wayland/`
 * macOS login-shell/PATH probing and watcher wiring, Windows cmd/PowerShell/WSL
   launch paths, Windows path/newline branches and unused platform command wrappers.
 * The unused bundled wxWidgets 3.1.5 archive/macOS patch and Windows manifest.
-  Linux builds use the installed wxWidgets through `wx-config`.
+* The entire GUI: the `espanso-modulo` crate (wxWidgets Forms, Search bar,
+  welcome/wizard, troubleshooter and text viewer), the `modulo` Cargo feature
+  and hidden `espanso modulo` subcommand, `espanso cmd search`, the GUI-only
+  `espanso-kvs` preferences store and the `#acfg#`/`#detect#`/`#log#` viewers.
+  `form`/`choice` variables are no longer rendered, `search_trigger` and
+  `search_shortcut` are ignored (ALT+SPACE is no longer grabbed), matches sharing
+  a trigger expand the first match, and config errors are reported in the log.
 * Inactive macOS/X11 configuration fields and IDE build tasks. Old unknown config
   fields retain the parser's normal ignored-field behavior; they cannot select
   an X11 backend. Old `actions` are explicitly rejected instead of ignored.
@@ -35,13 +41,10 @@ test results are not counted as tests of the current backend.
 * libxkbcommon, XKB keysyms and Wayland/Smithay modifier/layout handling. XKB is
   also used by native Wayland; its presence is not an X11 backend.
 * `wl-copy`/`wl-paste`, clipboard preservation, plain/regex matches, dynamic
-  variables, Forms/Search, Linux shell/script extensions and native Linux `pwsh`.
+  variables, Linux shell/script extensions and native Linux `pwsh`.
 * Application title/class filters used by compositor integrations and XWayland
   applications inside Wayland. Those applications do not require maintaining an
   X11 desktop build. Availability still depends on compositor helpers.
-* GTK/wxWidgets GUI libraries. They can link X11 libraries transitively; removing
-  those system toolkit dependencies can break Forms/Search. Shared GUI interop
-  definitions are retained; no new toolkit rewrite is attempted.
 * Foreign `filter_os` values, so imported configurations for other systems remain
   excluded on Linux. They do not enable those platforms.
 

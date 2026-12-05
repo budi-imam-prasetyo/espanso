@@ -30,7 +30,6 @@ pub enum IPCEvent {
     EnableRequest,
     DisableRequest,
     ToggleRequest,
-    OpenSearchBar,
     OpenConfigFolder,
 
     RequestMatchExpansion(RequestMatchExpansionPayload),

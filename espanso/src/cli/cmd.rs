@@ -48,10 +48,6 @@ fn cmd_main(args: CliModuleArgs) -> i32 {
         IPCEvent::DisableRequest
     } else if cli_args.subcommand_matches("toggle").is_some() {
         IPCEvent::ToggleRequest
-    } else if cli_args.subcommand_matches("search").is_some() {
-        IPCEvent::OpenSearchBar
-    } else if let Some(subcommand_matches) = cli_args.subcommand_matches("search") {
-        IPCEvent::OpenConfigFolder
     } else {
         eprintln!("unknown command, please run `espanso cmd --help` to see a list of valid ones.");
         return 1;

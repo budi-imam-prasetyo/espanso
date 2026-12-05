@@ -41,9 +41,9 @@ use crate::{
 
 use super::{CliModule, CliModuleArgs, PathsOverrides};
 
+mod config_check;
 mod ipc;
 mod keyboard_layout_watcher;
-mod troubleshoot;
 mod watcher;
 
 pub fn new() -> CliModule {
@@ -74,15 +74,6 @@ fn daemon_main(args: CliModuleArgs) -> i32 {
 
     // TODO: we might need to check preconditions: presence of binaries on Linux, etc
 
-    // This variable holds the current troubleshooter guard.
-    // When a guard is dropped, the troubleshooting GUI is killed
-    // so this ensures that there is only one troubleshooter running
-    // at a given time.
-    //
-    // it is currently unused
-    // #[allow(unused_variables)]
-    let mut _current_troubleshoot_guard = None;
-
     let (watcher_notify, watcher_signal) = unbounded::<()>();
 
     watcher::initialize_and_spawn(&paths.config, watcher_notify)
@@ -98,21 +89,15 @@ fn daemon_main(args: CliModuleArgs) -> i32 {
     keyboard_layout_watcher::initialize_and_spawn(keyboard_layout_watcher_notify.clone()) // DON'T REMOVE THE CLONE!
         .expect("unable to initialize keyboard layout watcher thread");
 
-    let config_store =
-        match troubleshoot::load_config_or_troubleshoot_until_config_is_correct_or_abort(
-            &paths,
-            &paths_overrides,
-            watcher_signal.clone(),
-        ) {
-            Ok((result, guard)) => {
-                _current_troubleshoot_guard = guard;
-                result.config_store
-            }
-            Err(err) => {
-                error!("critical error while loading config: {err}");
-                return DAEMON_FATAL_CONFIG_ERROR;
-            }
-        };
+    let config_store = match config_check::load_config(&paths) {
+        config_check::LoadResult::Correct(result) | config_check::LoadResult::Warning(result) => {
+            result.config_store
+        }
+        config_check::LoadResult::Fatal => {
+            error!("critical error while loading config, see the log above for details");
+            return DAEMON_FATAL_CONFIG_ERROR;
+        }
+    };
 
     info!("espanso version: {VERSION}");
     // TODO: print os system and version? (with os_info crate)
@@ -139,17 +124,9 @@ fn daemon_main(args: CliModuleArgs) -> i32 {
 
             // Before killing the previous worker, we make sure there is no fatal error
             // in the configs.
-            let should_restart_worker = match troubleshoot::load_config_or_troubleshoot(&paths, &paths_overrides) {
-              troubleshoot::LoadResult::Correct(_) => {
-                _current_troubleshoot_guard = None;
-                true
-              },
-              troubleshoot::LoadResult::Warning(_, guard) => {
-                _current_troubleshoot_guard = guard;
-                true
-              }
-              troubleshoot::LoadResult::Fatal(guard) => {
-                _current_troubleshoot_guard = Some(guard);
+            let should_restart_worker = match config_check::load_config(&paths) {
+              config_check::LoadResult::Correct(_) | config_check::LoadResult::Warning(_) => true,
+              config_check::LoadResult::Fatal => {
                 error!("critical error while loading config, could not restart worker");
                 false
               }

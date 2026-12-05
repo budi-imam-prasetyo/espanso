@@ -50,13 +50,7 @@ use crate::{
                 },
                 multiplex::MultiplexAdapter,
                 open_config::ConfigPathProviderAdapter,
-                render::{
-                    extension::{
-                        choice::ChoiceSelectorAdapter, clipboard::ClipboardAdapter,
-                        form::FormProviderAdapter,
-                    },
-                    RendererAdapter,
-                },
+                render::{extension::clipboard::ClipboardAdapter, RendererAdapter},
             },
         },
         match_cache::{CombinedMatchCache, MatchCache},
@@ -66,7 +60,6 @@ use crate::{
         WORKER_START_REASON_CONFIG_CHANGED, WORKER_START_REASON_KEYBOARD_LAYOUT_CHANGED,
         WORKER_START_REASON_MANUAL,
     },
-    preferences::Preferences,
 };
 
 mod caches;
@@ -90,9 +83,6 @@ pub fn initialize_and_spawn(
         .name("engine thread".to_string())
         .spawn(move || {
             // TODO: properly order the initializations if necessary
-            let preferences = crate::preferences::get_default(&paths.runtime)
-                .expect("unable to load preferences");
-
             let app_info_provider =
                 espanso_info::get_provider().expect("unable to initialize app info provider");
             // TODO: read interval from configs?
@@ -108,18 +98,11 @@ pub fn initialize_and_spawn(
             let match_cache = MatchCache::load(&*config_store, &*match_store);
             let default_config = &*config_manager.default();
 
-            let modulo_manager = crate::gui::modulo::manager::ModuloManager::new();
-            let modulo_form_ui =
-                crate::gui::modulo::form::ModuloFormUI::new(&modulo_manager, &config_manager);
-            let modulo_search_ui =
-                crate::gui::modulo::search::ModuloSearchUI::new(&modulo_manager, &config_manager);
-            let modulo_text_ui = crate::gui::modulo::textview::ModuloTextUI::new(&modulo_manager);
-
             let context: Box<dyn Context> = Box::new(super::context::DefaultContext::new(
                 &config_manager,
                 &cached_app_info_provider,
             ));
-            let builtin_matches = super::builtin::get_builtin_matches(&*config_manager.default());
+            let builtin_matches = super::builtin::get_builtin_matches();
             let combined_match_cache = CombinedMatchCache::load(&match_cache, &builtin_matches);
 
             let match_converter =
@@ -161,7 +144,7 @@ pub fn initialize_and_spawn(
                     super::engine::process::middleware::matcher::MatcherState,
                 >,
             > = vec![&rolling_matcher, &regex_matcher];
-            let selector = MatchSelectorAdapter::new(&modulo_search_ui, &combined_match_cache);
+            let selector = MatchSelectorAdapter::new(&combined_match_cache);
             let multiplexer = MultiplexAdapter::new(&combined_match_cache, &*context);
 
             let injector = espanso_inject::get_injector(InjectorCreationOptions {
@@ -193,11 +176,6 @@ pub fn initialize_and_spawn(
             );
             let shell_extension =
                 espanso_render::extension::shell::ShellExtension::new(&paths.config);
-            let form_adapter = FormProviderAdapter::new(&modulo_form_ui);
-            let form_extension = espanso_render::extension::form::FormExtension::new(&form_adapter);
-            let choice_adapter = ChoiceSelectorAdapter::new(&modulo_search_ui);
-            let choice_extension =
-                espanso_render::extension::choice::ChoiceExtension::new(&choice_adapter);
             let renderer = espanso_render::create(vec![
                 &clipboard_extension,
                 &date_extension,
@@ -205,8 +183,6 @@ pub fn initialize_and_spawn(
                 &random_extension,
                 &script_extension,
                 &shell_extension,
-                &form_extension,
-                &choice_extension,
             ]);
             let renderer_adapter = RendererAdapter::new(&match_cache, &config_manager, &renderer);
             let path_provider = PathProviderAdapter::new(&paths);
@@ -246,7 +222,7 @@ pub fn initialize_and_spawn(
             let context_menu_adapter = ContextMenuHandlerAdapter::new(&*ui_remote);
             let icon_adapter = IconHandlerAdapter::new(&*ui_remote);
             let secure_input_adapter = SecureInputManagerAdapter::new();
-            let text_ui_adapter = TextUIHandlerAdapter::new(&modulo_text_ui, &paths);
+            let text_ui_adapter = TextUIHandlerAdapter::new(&paths);
             let dispatcher = espanso_engine::dispatch::default(
                 &event_injector,
                 &clipboard_injector,
@@ -267,7 +243,6 @@ pub fn initialize_and_spawn(
                 }
             }
 
-            let mut welcome_handle = None;
             match start_reason.as_deref() {
                 Some(flag) if flag == WORKER_START_REASON_CONFIG_CHANGED => {
                     notification_manager.notify_config_reloaded(false);
@@ -280,19 +255,11 @@ pub fn initialize_and_spawn(
                 }
                 _ => {
                     notification_manager.notify_start();
-
-                    if !preferences.has_displayed_welcome() {
-                        welcome_handle = super::ui::welcome::show_welcome_screen();
-                        preferences.set_has_displayed_welcome(true);
-                    }
                 }
             }
 
             let mut engine = espanso_engine::Engine::new(&funnel, &mut processor, &dispatcher);
             let exit_mode = engine.run();
-            if let Some(mut handle) = welcome_handle {
-                handle.wait().expect("welcome screen died");
-            };
 
             info!("engine eventloop has terminated, propagating exit event...");
             ui_remote.exit();

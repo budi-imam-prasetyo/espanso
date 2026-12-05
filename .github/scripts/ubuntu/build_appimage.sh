@@ -12,13 +12,13 @@ main() {
   cargo test \
     --workspace \
     --no-default-features \
-    --features modulo,vendored-tls \
+    --features vendored-tls \
     --release
 
   log "Building espanso and creating AppImage"
   cargo build \
     --no-default-features \
-    --features modulo,vendored-tls \
+    --features vendored-tls \
     --release
   bash ./scripts/create_app_image.sh
 

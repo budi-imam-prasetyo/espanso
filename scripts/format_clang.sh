@@ -15,8 +15,6 @@ main() {
     espanso-clipboard
     espanso-render
     espanso-info
-    espanso-modulo
-    espanso-kvs
     espanso-engine
     espanso-package
   )

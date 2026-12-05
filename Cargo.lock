@@ -917,7 +917,7 @@ dependencies = [
 
 [[package]]
 name = "espanso"
-version = "3.0.0-dev.2"
+version = "3.0.0-dev.3"
 dependencies = [
  "anyhow",
  "caps",
@@ -935,9 +935,7 @@ dependencies = [
  "espanso-info",
  "espanso-inject",
  "espanso-ipc",
- "espanso-kvs",
  "espanso-match",
- "espanso-modulo",
  "espanso-package",
  "espanso-render",
  "espanso-ui",
@@ -1054,35 +1052,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "espanso-kvs"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "serde",
- "serde_json",
- "tempdir",
- "thiserror 1.0.56",
-]
-
-[[package]]
 name = "espanso-match"
 version = "0.1.0"
 dependencies = [
  "log",
  "regex",
  "unicase",
-]
-
-[[package]]
-name = "espanso-modulo"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "cc",
- "glob",
- "regex",
- "serde",
- "thiserror 1.0.56",
 ]
 
 [[package]]

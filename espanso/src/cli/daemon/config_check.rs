@@ -17,21 +17,28 @@
  * along with espanso.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-use espanso_engine::event::EventType;
+use log::error;
 
-use crate::cli::worker::builtin::generate_next_builtin_id;
+use crate::config::ConfigLoadResult;
+use crate::path::Paths;
 
-use super::BuiltInMatch;
+/// Outcome of loading the configuration. Errors are written to the log by
+/// `crate::load_config`, as Espanso has no troubleshooting GUI.
+pub enum LoadResult {
+    Correct(ConfigLoadResult),
+    Warning(ConfigLoadResult),
+    Fatal,
+}
 
-pub fn create_match_trigger_search_bar(
-    trigger: Option<String>,
-    hotkey: Option<String>,
-) -> BuiltInMatch {
-    BuiltInMatch {
-        id: generate_next_builtin_id(),
-        label: "Open search bar",
-        triggers: trigger.map(|trigger| vec![trigger]).unwrap_or_default(),
-        hotkey,
-        action: |_| EventType::ShowSearchBar,
+pub fn load_config(paths: &Paths) -> LoadResult {
+    match crate::load_config(&paths.config) {
+        Ok(load_result) if load_result.non_fatal_errors.is_empty() => {
+            LoadResult::Correct(load_result)
+        }
+        Ok(load_result) => LoadResult::Warning(load_result),
+        Err(err) => {
+            error!("unable to load the configuration: {err:?}");
+            LoadResult::Fatal
+        }
     }
 }

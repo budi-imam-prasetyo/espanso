@@ -19,12 +19,16 @@
 ## Linux Wayland support and development
 
 This fork supports **Linux Wayland only**. Windows, macOS and standalone X11
-sessions are unsupported. The current development version is **3.0.0-dev.2**;
+sessions are unsupported. The current development version is **3.0.0-dev.3**;
 the next stable major remains 3.0.0. Upstream links and archived reports below
 may describe older versions with different platform support.
 
 Espanso focuses on text expansion: plain/regex matches, dynamic variables,
-shell/script extensions, clipboard insertion, Forms and Search. The separate
+shell/script extensions and clipboard insertion. The build is fully headless:
+the wxWidgets GUI (Forms, Search bar, welcome wizard, troubleshooter and text
+viewer) has been removed. `form`/`choice` variables are no longer rendered,
+`search_trigger`/`search_shortcut` are ignored, matches sharing a trigger expand
+the first match, and config errors are reported in the log. The separate
 keyboard automation feature, its `automation` CLI and `actions` match syntax
 have been removed. Existing action matches produce a migration diagnostic;
 convert them to text replacements or remove them.
@@ -43,20 +47,19 @@ set `keyboard_layout` explicitly if automatic detection cannot determine it.
 XWayland applications inside a Wayland session can still receive expansions via
 the compositor; this does not provide an X11 desktop backend.
 
-Build requirements: Rust/Cargo (tested with 1.95.0), C/C++17, libxkbcommon, and
-wxWidgets with `wx-config` for Modulo. Forms and Search require Modulo. The Linux
-UI has no system tray implementation. GTK/wxWidgets may retain transitive X11
-libraries for their UI; libxkbcommon/XKB keysyms remain necessary for Wayland
-keyboard layouts. Espanso has no direct Xlib/XTest/XCB/xdotool/xclip backend.
+Build requirements: Rust/Cargo (tested with 1.95.0), a C compiler and
+libxkbcommon. No GUI toolkit (wxWidgets/GTK) is needed. The Linux UI has no
+system tray implementation; libxkbcommon/XKB keysyms remain necessary for
+Wayland keyboard layouts. Espanso has no direct Xlib/XTest/XCB/xdotool/xclip backend.
 Notifications use a D-Bus session. Systemd is optional for unmanaged execution.
 Default TLS uses OpenSSL; `vendored-tls` is the historical name for Rustls support.
 
 ```sh
 # Wayland is unconditional; there is no --features wayland switch.
-cargo build --locked --release -p espanso --no-default-features --features modulo,vendored-tls
-cargo test --locked --workspace --no-default-features --features espanso/modulo,espanso/vendored-tls
+cargo build --locked --release -p espanso --no-default-features --features vendored-tls
+cargo test --locked --workspace --no-default-features --features espanso/vendored-tls
 cargo fmt --all -- --check
-cargo clippy --locked --workspace --all-targets --no-default-features --features espanso/modulo,espanso/vendored-tls -- -D warnings
+cargo clippy --locked --workspace --all-targets --no-default-features --features espanso/vendored-tls -- -D warnings
 python3 scripts/check_wayland_only.py --binary target/release/espanso --output /tmp/wayland-only.json
 ```
 
@@ -97,12 +100,10 @@ This is useful in many ways:
 * Works with almost **any program**
 * **Emoji** support 😄
 * **Image** support
-* Includes a powerful **Search Bar** 🔎
 * **Date** expansion support
 * **Custom scripts** support
 * **Shell commands** support
 * **App-specific** configurations
-* Support [Forms](https://espanso.org/docs/matches/forms/)
 * Expandable with **packages**
 * Built-in **package manager** for [espanso hub](https://hub.espanso.org/)
 * File based configuration

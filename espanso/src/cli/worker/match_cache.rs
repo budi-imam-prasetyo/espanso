@@ -25,7 +25,7 @@ use espanso_config::{
 };
 use espanso_engine::event::internal::DetectedMatch;
 
-use super::{builtin::BuiltInMatch, engine::process::middleware::match_select::MatchSummary};
+use super::builtin::BuiltInMatch;
 
 pub struct MatchCache<'a> {
     cache: HashMap<i32, &'a Match>,
@@ -120,29 +120,9 @@ impl<'a> CombinedMatchCache<'a> {
     }
 }
 
-impl<'a> super::engine::process::middleware::match_select::MatchProvider<'a>
-    for CombinedMatchCache<'a>
-{
-    fn get_matches(&self, ids: &[i32]) -> Vec<MatchSummary<'a>> {
-        ids.iter()
-            .filter_map(|id| self.get(*id))
-            .map(|m| match m {
-                MatchVariant::User(m) => MatchSummary {
-                    id: m.id,
-                    label: m.description(),
-                    tag: m.cause_description(),
-                    additional_search_terms: m.search_terms(),
-                    is_builtin: false,
-                },
-                MatchVariant::Builtin(m) => MatchSummary {
-                    id: m.id,
-                    label: m.label,
-                    tag: m.triggers.first().map(String::as_ref),
-                    additional_search_terms: vec![],
-                    is_builtin: true,
-                },
-            })
-            .collect()
+impl super::engine::process::middleware::match_select::MatchProvider for CombinedMatchCache<'_> {
+    fn first_existing(&self, ids: &[i32]) -> Option<i32> {
+        ids.iter().copied().find(|id| self.get(*id).is_some())
     }
 }
 

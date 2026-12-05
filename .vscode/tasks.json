@@ -3,7 +3,7 @@
   "tasks": [
     {
       "label": "cargo build binary debug",
-      "detail": "builds the debug Wayland version: modulo, native-tls",
+      "detail": "builds the debug Wayland version: native-tls",
       "type": "cargo",
       "command": "build",
       "args": [
@@ -14,7 +14,7 @@
         "espanso",
         "--no-default-features",
         "--features",
-        "modulo native-tls"
+        "native-tls"
       ],
       "problemMatcher": [
         "$rustc"
@@ -26,7 +26,7 @@
     },
     {
       "label": "cargo build binary release",
-      "detail": "builds the release Wayland version: modulo, native-tls",
+      "detail": "builds the release Wayland version: native-tls",
       "type": "cargo",
       "command": "build",
       "args": [
@@ -38,7 +38,7 @@
         "espanso",
         "--no-default-features",
         "--features",
-        "modulo native-tls"
+        "native-tls"
       ],
       "problemMatcher": [
         "$rustc"
@@ -127,7 +127,7 @@
         "--",
         "--no-default-features",
         "--features",
-        "modulo wayland vendored-tls"
+        "vendored-tls"
       ]
     },
     {

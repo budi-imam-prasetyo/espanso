@@ -22,35 +22,20 @@ use log::{debug, info};
 use std::path::{Path, PathBuf};
 
 const ICON_BINARY: &[u8] = include_bytes!("res/icon.png");
-const LOGO_NO_BACKGROUND_BINARY: &[u8] = include_bytes!("res/logo_no_background.png");
 
 #[allow(dead_code)]
 #[derive(Debug, Default)]
 pub struct IconPaths {
-    pub form_icon: Option<PathBuf>,
-    pub search_icon: Option<PathBuf>,
-    pub wizard_icon: Option<PathBuf>,
-
     pub tray_icon_normal: Option<PathBuf>,
     pub tray_icon_disabled: Option<PathBuf>,
     pub tray_icon_system_disabled: Option<PathBuf>,
 
-    pub accessibility_image_1: Option<PathBuf>,
-    pub accessibility_image_2: Option<PathBuf>,
-    pub tray_explain_image: Option<PathBuf>,
-
     pub logo: Option<PathBuf>,
-    pub logo_no_background: Option<PathBuf>,
 }
 
 pub fn load_icon_paths(runtime_dir: &Path) -> Result<IconPaths> {
     Ok(IconPaths {
         logo: Some(extract_icon(ICON_BINARY, &runtime_dir.join("iconv2.png"))?),
-        search_icon: Some(extract_icon(ICON_BINARY, &runtime_dir.join("search.png"))?),
-        logo_no_background: Some(extract_icon(
-            LOGO_NO_BACKGROUND_BINARY,
-            &runtime_dir.join("icon_no_background.png"),
-        )?),
         ..Default::default()
     })
 }

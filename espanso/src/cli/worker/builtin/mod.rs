@@ -19,21 +19,17 @@
 
 use std::cell::Cell;
 
-use espanso_config::config::Config;
-
 use espanso_engine::event::EventType;
 
 use super::context::Context;
 
 mod debug;
 mod process;
-mod search;
 
 const MIN_BUILTIN_MATCH_ID: i32 = 1_000_000_000;
 
 pub struct BuiltInMatch {
     pub id: i32,
-    pub label: &'static str,
     pub triggers: Vec<String>,
     pub hotkey: Option<String>,
     pub action: fn(context: &dyn Context) -> EventType,
@@ -43,7 +39,6 @@ impl Default for BuiltInMatch {
     fn default() -> Self {
         Self {
             id: 0,
-            label: "",
             triggers: Vec::new(),
             hotkey: None,
             action: |_| EventType::NOOP,
@@ -51,25 +46,13 @@ impl Default for BuiltInMatch {
     }
 }
 
-pub fn get_builtin_matches(config: &dyn Config) -> Vec<BuiltInMatch> {
-    let mut matches = vec![
+pub fn get_builtin_matches() -> Vec<BuiltInMatch> {
+    vec![
         debug::create_match_paste_active_config_info(),
         debug::create_match_paste_active_app_info(),
-        debug::create_match_show_active_config_info(),
-        debug::create_match_show_active_app_info(),
-        debug::create_match_show_logs(),
         process::create_match_exit(),
         process::create_match_restart(),
-    ];
-
-    if config.search_trigger().is_some() || config.search_shortcut().is_some() {
-        matches.push(search::create_match_trigger_search_bar(
-            config.search_trigger(),
-            config.search_shortcut(),
-        ));
-    }
-
-    matches
+    ]
 }
 
 pub fn is_builtin_match(id: i32) -> bool {

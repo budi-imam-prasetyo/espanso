@@ -19,29 +19,31 @@
 
 use crate::path::Paths;
 use espanso_engine::dispatch::TextUIHandler;
+use log::info;
 
-use crate::gui::TextUI;
-
+/// Headless text handler: without a GUI, text is written to the log instead
+/// of being displayed in a window.
 pub struct TextUIHandlerAdapter<'a> {
-    text_ui: &'a dyn TextUI,
     paths: &'a Paths,
 }
 
 impl<'a> TextUIHandlerAdapter<'a> {
-    pub fn new(text_ui: &'a dyn TextUI, paths: &'a Paths) -> Self {
-        Self { text_ui, paths }
+    pub fn new(paths: &'a Paths) -> Self {
+        Self { paths }
     }
 }
 
 impl TextUIHandler for TextUIHandlerAdapter<'_> {
     fn show_text(&self, title: &str, text: &str) -> anyhow::Result<()> {
-        self.text_ui.show_text(title, text)?;
+        info!("{title}:\n{text}");
         Ok(())
     }
 
     fn show_logs(&self) -> anyhow::Result<()> {
-        self.text_ui
-            .show_file("Espanso Logs", &self.paths.runtime.join("espanso.log"))?;
+        info!(
+            "logs are available at: {}",
+            self.paths.runtime.join("espanso.log").display()
+        );
         Ok(())
     }
 }

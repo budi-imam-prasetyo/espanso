@@ -13,7 +13,7 @@ main() {
   pushd espanso
 
   log "Building Wayland deb package"
-  cargo deb --package espanso -- --no-default-features --features modulo,vendored-tls
+  cargo deb --package espanso -- --no-default-features --features vendored-tls
 
   popd
 

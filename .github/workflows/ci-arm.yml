@@ -33,20 +33,19 @@ jobs:
             git \
             libdbus-1-dev \
             libssl-dev \
-            libwxgtk3.*-dev \
             libxkbcommon-dev \
             wl-clipboard
       - name: Build
         run: |
           cargo build --locked \
             --no-default-features \
-            --features modulo,vendored-tls
+            --features vendored-tls
       - name: Test
         run: |
           cargo test --locked \
             --workspace \
             --no-default-features \
-            --features modulo,vendored-tls
+            --features vendored-tls
       - name: Clippy
-        run: cargo clippy --locked --workspace --all-targets --no-default-features --features=modulo,vendored-tls -- --deny warnings
+        run: cargo clippy --locked --workspace --all-targets --no-default-features --features=vendored-tls -- --deny warnings
 

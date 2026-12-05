@@ -1,6 +1,6 @@
 [package]
 name = "espanso"
-version = "3.0.0-dev.2"
+version = "3.0.0-dev.3"
 authors = ["Federico Terzi <federicoterzi96@gmail.com>"]
 license = "GPL-3.0"
 description = "Linux Wayland Text Expander written in Rust"
@@ -10,7 +10,7 @@ repository = "https://github.com/espanso/espanso"
 edition = "2021"
 
 [features]
-default = ["modulo", "native-tls"]
+default = ["native-tls"]
 
 # These features control whether Espanso will use the native TLS functionality
 # or not. On some platforms (currently Linux) we prefer vendoring the SSL
@@ -18,10 +18,6 @@ default = ["modulo", "native-tls"]
 # https://github.com/espanso/espanso/issues/1056
 native-tls = ["espanso-package/default-tls"]
 vendored-tls = ["espanso-package/rustls-tls"]
-
-# Compile modulo and all its dependencies (including wxWidgets). If you don't
-# enable it, features like Forms and Search might not be available.
-modulo = ["espanso-modulo"]
 
 [dependencies]
 espanso-detect = { path = "../espanso-detect" }
@@ -33,8 +29,6 @@ espanso-clipboard = { path = "../espanso-clipboard" }
 espanso-info = { path = "../espanso-info" }
 espanso-render = { path = "../espanso-render" }
 espanso-ipc = { path = "../espanso-ipc" }
-espanso-modulo = { path = "../espanso-modulo", optional = true }
-espanso-kvs = { path = "../espanso-kvs" }
 espanso-engine = { path = "../espanso-engine" }
 espanso-package = { path = "../espanso-package" }
 simplelog = "0.9.0"
